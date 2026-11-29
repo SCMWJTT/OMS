@@ -22,6 +22,8 @@ OMS wheel (with timeline) · Requirements explorer · Gaps · Risks (matrix with
 |---|---|
 | `src/index.html`, `src/style.css`, `src/app.js` | the portal source |
 | `build/build.js` | reads the repository and writes `dist/` |
+| `build/packs.js` | reads the data packs (KPIs, highlights, news), checks them, and takes pictures out of Word files |
+| `dist/media/` | pictures taken from the Word documents and news stories at every build (never edited by hand) |
 | `dist/index.html` | the built portal (self-contained) |
 | `dist/one-data.json` | the data the portal draws from |
 

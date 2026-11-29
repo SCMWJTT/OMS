@@ -4,7 +4,7 @@ name: Build and publish the ONE portal
 on:
   push:
     branches: [main]
-    paths: ["finals/**", "manuals/**", "registers/**", "company/**", "processes/**", "protocol/**", "portal/src/**", "portal/build/**"]
+    paths: ["finals/**", "manuals/**", "registers/**", "company/**", "data/**", "processes/**", "protocol/**", "portal/src/**", "portal/build/**"]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install the Word reader
-        run: npm install --no-save jszip@3
+      - name: Install the Word reader and the picture shrinker
+        run: npm install --no-save jszip@3 sharp@0.33
       - name: Check documents against the ONE Protocol (gateway report)
         run: node protocol/engine/cli.js . finals manuals
       - name: Build the portal from the repository
