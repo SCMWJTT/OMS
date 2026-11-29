@@ -325,8 +325,19 @@ function blockInner(b, text) {
   if (text == null) for (const c of b.c || []) t = t.replace(new RegExp(`\\(?${c}\\)?`), ` ${ctlChip(c)}`);
   return `${BIND.has(b.k) ? kindChip(b.k) + " " : ""}${t}`;
 }
+const tableHTML = (b) => `<table>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${linkRefs(linkRoles(c))}</td>`).join("")}</tr>`).join("")}</table>`;
+// figures and tables in the reader open collapsed, as one bar with their caption (ONE Data Standard, Part E)
+function figHTML(b) {
+  if (b.k === "table" && b.rows.length < 3 && !b.cap) return tableHTML(b); // one- and two-row tables are callouts, not data tables
+  if (b.k === "table") { const cols = Math.max(...b.rows.map((r) => r.length)); const head = b.cap || (b.rows[0] || []).filter(Boolean).slice(0, 3).join(" · ") || "Table";
+    return `<details class="fig"><summary><span class="fic t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 9.5h18M3 14.5h18M9.5 9.5V20" stroke="#fff" stroke-width="2"/></svg></span><span class="fcap">${esc(head)}</span><span class="fmeta">Table · ${plural(b.rows.length, "row")} × ${cols}</span></summary><div class="fbody">${tableHTML(b)}</div></details>`; }
+  const label = b.cap || b.alt || "Figure";
+  if (b.na) return `<details class="fig"><summary><span class="fic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1" fill="#fff"/><rect x="14" y="15" width="7" height="6" rx="1" fill="#fff"/><path d="M6.5 9v5.5H17.5V15" fill="none" stroke="#fff" stroke-width="2"/></svg></span><span class="fcap">${esc(label)}</span><span class="fmeta">Figure</span></summary><div class="fbody muted small">This figure is a Word drawing or chart and is available in the Word document. Paste it as a picture before the next revision to show it here.</div></details>`;
+  return `<details class="fig"><summary><span class="fic"><img src="${esc(b.src)}" alt=""></span><span class="fcap">${esc(label)}</span><span class="fmeta">Figure</span></summary><div class="fbody"><img loading="lazy" src="${esc(b.src)}" alt="${esc(b.alt || b.cap || "")}"${b.w ? ` width="${b.w}" height="${b.h}"` : ""}>${b.cap ? `<p class="small muted">${esc(b.cap)}</p>` : ""}</div></details>`;
+}
 function blockHTML(b) {
-  if (b.k === "table") return `<table>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${linkRefs(linkRoles(c))}</td>`).join("")}</tr>`).join("")}</table>`;
+  if (b.k === "table") return tableHTML(b);
+  if (b.k === "img") return figHTML(b);
   return `<div class="blk k-${b.k}">${blockInner(b)}</div>`;
 }
 
@@ -669,12 +680,13 @@ route(/^\/doc\/([A-Z0-9-]+)(?:\/(.+))?$/, (id, bm) => {
     ${reg.pending_revision ? `<p class="small" style="margin:8px 0 0;color:var(--flare)">Revision ${esc(reg.pending_revision)} in preparation under ${esc(reg.pending_moc)}, target ${fmt(toDate(reg.target_issue))}.</p>` : ""}</div>
     <div style="text-align:center">${fpWheel(d)}<div class="small muted">Which elements this document serves</div></div></div>
   <div class="reader"><nav class="toc panel" aria-label="Sections">${d.sections.map((s) => `<a class="l${s.level}" href="#/doc/${id}/${s.bm}" style="--c:${secCol(s)}"><i></i>${esc(s.title)}</a>`).join("")}</nav>
-    <article class="doc-body" id="body">${d.sections.map((s) => `<section id="${esc(s.bm)}" style="--c:${secCol(s)}">${s.level === 1 ? `<h2>${esc(s.title)}</h2>` : `<h3>${esc(s.title)}</h3>`}<div class="tags">${tagChips(s.tags)}${secProcChips(id, s.bm)}</div>
-      ${s.blocks.map((b, i) => b.k === "table" ? blockHTML(b) : `<div class="para" data-bm="${esc(s.bm)}" data-i="${i}"><div class="blk k-${b.k}">${blockInner(b)}</div><div class="acts"><button class="btn small" data-a="comment">Comment</button><button class="btn small" data-a="suggest">Suggest edit</button></div></div>`).join("")}</section>`).join("")}
+    <article class="doc-body" id="body">${d.sections.some((s) => s.blocks.some((b) => (b.k === "table" && (b.rows.length >= 3 || b.cap)) || b.k === "img")) ? `<div class="figbar"><button class="btn small" id="figall" type="button">Open all figures and tables</button></div>` : ""}${d.sections.map((s) => `<section id="${esc(s.bm)}" style="--c:${secCol(s)}">${s.level === 1 ? `<h2>${esc(s.title)}</h2>` : `<h3>${esc(s.title)}</h3>`}<div class="tags">${tagChips(s.tags)}${secProcChips(id, s.bm)}</div>
+      ${s.blocks.map((b, i) => b.k === "table" || b.k === "img" ? figHTML(b) : b.hid ? "" : `<div class="para" data-bm="${esc(s.bm)}" data-i="${i}"><div class="blk k-${b.k}">${blockInner(b)}</div><div class="acts"><button class="btn small" data-a="comment">Comment</button><button class="btn small" data-a="suggest">Suggest edit</button></div></div>`).join("")}</section>`).join("")}
     ${d.revisions.length ? `<section><h2>Revision history</h2><table>${d.revisions.map((r) => `<tr><td>${esc(r.rev)}</td><td>${esc(r.date)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></section>` : ""}
     ${g && g.findings.length ? `<section><h2>Gateway findings</h2>${g.findings.map((f) => `<div class="blk small"><b>${f.rule}</b> ${esc(f.sev)}${f.fix === "auto" ? " (automatic fix)" : ""}: ${esc(f.msg)}</div>`).join("")}</section>` : ""}</article>
     <aside class="notesbar panel" id="notes" aria-label="Comments and suggested edits"></aside></div>`);
   if (bm) { const t = document.getElementById(bm); if (t) { t.scrollIntoView({ block: "start" }); t.classList.add("hl"); } }
+  const fa = $("#figall"); if (fa) fa.onclick = () => { const all = $$("#body details.fig"); const open = !all.every((x) => x.open); all.forEach((x) => (x.open = open)); fa.textContent = open ? "Close all figures and tables" : "Open all figures and tables"; };
   setupNotes(d);
 });
 
@@ -849,7 +861,7 @@ route(/^\/performance$/, () => {
   const SUM = new Set(["count", "bbl", "MMscf", "hours"]);
   const yr = (k, unit, y) => { const v = (SERIES[k] || []).filter((p) => p[0].startsWith(y)).map((p) => p[1]); if (!v.length) return ""; const stock = ["SCE-OVERDUE", "DEFERRALS", "MOC-OPEN", "ACT-OVERDUE", "TRIR", "DOCS-OVERDUE"].includes(k); const s = stock ? v[v.length - 1] : SUM.has(unit) ? v.reduce((a, b) => a + b, 0) : v.reduce((a, b) => a + b, 0) / v.length;
     return Number.isInteger(s) ? s.toLocaleString() : s >= 100 ? Math.round(s).toLocaleString() : s.toFixed(s < 10 ? 2 : 1); };
-  page([9], head("Performance", "Monthly figures from the performance register, January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.") + `
+  page([9], head("Performance", "Monthly figures from the KPI files (one file per KPI in data/kpi), January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.") + `
   <div class="kpis">${pick.map((k) => { const d = KPIS.find((x) => x.kpi_id === k); const s = SERIES[k]; if (!d || !s) return ""; const last = s[s.length - 1][1]; const n = d.oms_tag ? elOf(d.oms_tag) : 0; const c = n ? ECOL[n] : "#5B6B73";
     return `<div class="kpi" style="--c:${c}"><h3>${esc(d.name)} <span class="small">(${esc(d.unit)})</span></h3><div class="v">${last >= 100 ? Math.round(last).toLocaleString() : last}</div>${spark(s, c)}<div class="years"><span>2024 ${yr(k, d.unit, "2024")}</span><span>2025 ${yr(k, d.unit, "2025")}</span><span>2026 ${yr(k, d.unit, "2026")}</span></div><div class="small muted">${n ? `<a href="#/exp/${d.oms_tag}">${d.oms_tag}</a> ` : ""}${d.target ? `Target ${esc(d.target)}` : ""}</div></div>`; }).join("")}</div>`);
 });

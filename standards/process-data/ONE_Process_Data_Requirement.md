@@ -4,6 +4,8 @@
 
 What ONE needs to know about a process in order to draw it, measure it and show the effect of improvement. This is not a corporate data standard: a company keeps its own systems. It is the **OMS requirement for process data**: the records the company must make available, from the stores it already has, for a process to be managed through ONE. One schema serves every process, so efficiency and improvement can be compared across processes.
 
+This requirement is Part F of the **ONE Data Standard** (`standards/data/ONE_Data_Standard.md`) and follows its common rules: CSV UTF-8, ISO dates, append-only logs with corrections noted, one owner per file, and a build check.
+
 ## 1 Who does what
 
 | Role | Responsibility |
