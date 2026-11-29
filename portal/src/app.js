@@ -121,7 +121,7 @@ const NAV = [
   ["#/", "OMS wheel"], ["#/library", "Library", DOCS.length], ["#/review", "Comments and edits", ""], ["sep"],
   ["#/barriers", "Barriers"], ["#/risk", "Risks", RISKS.length], ["#/controls", "Controls", CTLS.length], ["sep"],
   ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
-  ["#/company", "About ACE"], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
+  ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
 ];
 $("#nav").innerHTML = NAV.map(([h, l, c]) => h === "sep" ? `<li class="sep" aria-hidden="true"></li>` : h === "head" ? `<li class="navhead">${l}</li>` : `<li><a href="${h}">${l}<span class="count" ${h === "#/review" ? 'id="navNotes"' : ""}>${c ?? ""}</span></a></li>`).join("");
 $("#built").textContent = `Built ${fmt(new Date(D.built))} from ${DOCS.length} documents and ${Object.keys(REG).length} registers in the repository.`;
@@ -132,7 +132,7 @@ const timers = []; const stopAll = () => { while (timers.length) clearInterval(t
 function go() {
   const h = decodeURIComponent(location.hash.slice(1) || "/");
   const top = "#" + (h === "/" ? "/" : "/" + h.split("/")[1]);
-  const alias = { "#/el": "#/", "#/exp": "#/", "#/doc": "#/library", "#/control": "#/controls", "#/site": "#/company", "#/role": "#/roles", "#/duty": "#/roles", "#/person": "#/people", "#/value": "#/process" };
+  const alias = { "#/wheel": "#/", "#/kpi": "#/performance", "#/kpis": "#/performance", "#/el": "#/", "#/exp": "#/", "#/doc": "#/library", "#/control": "#/controls", "#/site": "#/company", "#/role": "#/roles", "#/duty": "#/roles", "#/person": "#/people", "#/value": "#/process" };
   for (const a of $$("#nav a")) { if (a.getAttribute("href") === (alias[top] || top)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   for (const [re, fn] of ROUTES) { const m = h.match(re); if (m) { stopAll(); $("#main").innerHTML = ""; fn(...m.slice(1)); $("#main").focus({ preventScroll: true }); if (!/^\/doc\/[^/]+\/./.test(h)) window.scrollTo(0, 0); return; } }
   go404();
@@ -203,46 +203,39 @@ function paintRings(svg, at) {
   return tot;
 }
 
-route(/^\/$/, () => {
+route(/^\/(?:wheel\/(\d+))?$/, (open) => {
   const ctlA = CTLS.filter((c) => c.status === "Active"); const bar = ctlA.filter(isBarrier);
   const covered = [...COV.values()].filter((c) => c.n).length;
-  const months = []; for (let d = new Date(2025, 11, 1); d <= TODAY; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(new Date(d.getFullYear(), d.getMonth() + 1, 0)); months[months.length - 1] = TODAY;
   const recentDocs = [...DOCS].filter((d) => d.eff).sort((a, b) => b.eff - a.eff).slice(0, 6);
   const recentEv = [...EVENTS].sort((a, b) => b.date.localeCompare(a.date)).filter((e) => +e.severity >= 2 || e.controls_failed).slice(0, 6);
   const openMoc = MOCS.filter((m) => !m.closed).sort((a, b) => b.raised.localeCompare(a.raised)).slice(0, 6);
+  const intro = `<div class="intro">
+      <h1 class="display">Acme Caribbean Energy runs on one management system</h1>
+      <p class="lede">Click an element of the wheel to see how it is performing.</p>
+      <div class="figures"><div><b>${DOCS.length}</b><span>documents in force</span></div><div><b>${covered}<small style="font-size:15px;color:var(--ink-3)">/54</small></b><span>expectations written</span></div><div><b>${bar.length}</b><span>barriers watched</span></div><div><b>${Object.keys(KDEF).length}</b><span>KPIs tracked</span></div></div>
+      <div class="replay" style="margin-top:14px"><button class="btn" id="play">Watch the system fill in since launch</button><span class="date-read" id="dread">Today</span></div></div>`;
   page(null, `
   <section class="hero">
-    <div>${bigWheel()}</div>
-    <div>
-      <h1 class="display">Acme Caribbean Energy runs on one management system</h1>
-      <p class="lede">Ten elements tell ACE what good looks like. Every page here is read from the approved Word documents and live registers, so the wheel shows what is written, what it controls and how it is performing today. Choose an element to start.</p>
-      <div class="figures"><div><b>${DOCS.length}</b><span>documents in force</span></div><div><b>${WORK.length.toLocaleString()}</b><span>binding statements</span></div><div><b>${covered}<small style="font-size:15px;color:var(--ink-3)">/54</small></b><span>expectations written</span></div><div><b>${bar.length}</b><span>barriers watched</span></div></div>
-      <div class="replay" style="margin-top:14px"><button class="btn" id="play">Watch the system fill in since launch</button><span class="date-read" id="dread">Today</span></div>
-      <p class="small muted" style="margin-top:6px">The thin inner ring shows how much of each element is written into issued documents.</p>
-    </div>
+    <div class="wheelcol">${bigWheel()}</div>
+    <div class="side" id="side">${intro}</div>
   </section>
-  <h2 style="margin-top:8px">The ten elements today</h2>
-  <div class="tiles">${ELS.map((e) => { const f = ELF[e.id]; const [c, n] = elCovered(e.id); const ca = f.ctls.filter((x) => x.status === "Active");
-    return `<a class="tile" style="--c:${ECOL[e.id]}" href="#/el/${e.id}"><span class="n">${GROUP(e.id)} ${e.id}</span><h3>${esc(e.title)}</h3><div class="head">${esc(firstSentence(elIntro(e.id).desc || ""))}</div>
-      <div class="meter" data-tip="${c} of ${n} expectations written"><i style="width:${100 * c / n}%"></i></div>
-      <div class="sig"><span><b>${c}/${n}</b>expectations</span><span><b>${f.stmts}</b>statements</span><span><b>${ca.length}</b>controls</span></div>
-      ${ca.length ? healthBar(ca) : `<div class="hbar"></div>`}</a>`; }).join("")}</div>
+  ${todayCards()}
+  ${newsStrip(3)}
   <div class="strip">
     <div class="panel"><h2>Newest documents</h2><ul class="feed">${recentDocs.map((d) => `<li><time>${fmt(d.eff)}</time><span>${docLink(d.id, "", d.title)}<div>${fpBar(d.id)}</div></span></li>`).join("")}</ul></div>
     <div class="panel"><h2>Events that tested controls</h2><ul class="feed">${recentEv.map((e) => `<li><time>${fmt(toDate(e.date))}</time><span>${[...evEls(e)].filter((n) => n !== 9).slice(0, 2).map((n) => `<span class="edot" style="--c:${ECOL[n]}"></span>`).join("")}${esc(e.title)}<div class="small muted">${esc(e.type)}, ${esc(D.protocol.sites[e.site] || e.site)}${e.controls_failed ? `. Failed: ${e.controls_failed.split("; ").map(ctlChip).join("")}` : ""}</div></span></li>`).join("")}</ul></div>
     <div class="panel"><h2>Changes in progress</h2><ul class="feed">${openMoc.map((m) => `<li><time>${fmt(toDate(m.raised))}</time><span>${sysEls(m.system).slice(0, 1).map((n) => `<span class="edot" style="--c:${ECOL[n]}"></span>`).join("")}${esc(m.title)}<div class="small muted">${esc(m.moc_id)}, ${esc(m.status)}</div></span></li>`).join("")}</ul></div>
-  </div>`);
+  </div>
+  <details class="panel tilesbox"><summary><b>The ten elements in detail</b> <span class="small muted">written expectations, statements and controls per element</span></summary>
+  <div class="tiles">${ELS.map((e) => { const f = ELF[e.id]; const [c, n] = elCovered(e.id); const ca = f.ctls.filter((x) => x.status === "Active");
+    return `<a class="tile" style="--c:${ECOL[e.id]}" href="#/el/${e.id}"><span class="n">${GROUP(e.id)} ${e.id}</span><h3>${esc(e.title)}</h3><div class="head">${esc(firstSentence(elIntro(e.id).desc || ""))}</div>
+      <div class="meter" data-tip="${c} of ${n} expectations written"><i style="width:${100 * c / n}%"></i></div>
+      <div class="sig"><span><b>${c}/${n}</b>expectations</span><span><b>${f.stmts}</b>statements</span><span><b>${ca.length}</b>controls</span></div>
+      ${ca.length ? healthBar(ca) : `<div class="hbar"></div>`}</a>`; }).join("")}</div></details>`);
   const svg = $(".bigwheel");
   paintRings(svg, TODAY); $("#hubD").textContent = `${covered} written into documents`;
-  svg.addEventListener("mouseover", (e) => { const s = e.target.closest(".seg"); if (!s) return; for (const p of svg.querySelectorAll(".seg")) p.style.transform = ""; const [a0, a1] = segA(+s.dataset.el), am = (a0 + a1) / 2; s.classList.remove("in"); s.style.transform = `translate(${10 * Math.cos(am)}px,${10 * Math.sin(am)}px)`; });
-  svg.addEventListener("mouseleave", () => { for (const p of svg.querySelectorAll(".seg")) p.style.transform = ""; });
-  svg.addEventListener("click", (e) => { const s = e.target.closest(".seg"); if (!s) return; const n = +s.dataset.el; const [a0, a1] = segA(n), am = (a0 + a1) / 2;
-    for (const p of svg.querySelectorAll(".seg")) { p.classList.remove("in"); if (p !== s) p.style.opacity = 0.15; }
-    s.style.transform = `translate(${26 * Math.cos(am)}px,${26 * Math.sin(am)}px) scale(1.06)`;
-    setTimeout(() => (location.hash = `#/el/${n}`), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380); });
-  $("#play").onclick = () => { stopAll(); let i = 0;
-    const step = () => { const t = paintRings(svg, months[i]); $("#dread").textContent = i === months.length - 1 ? "Today" : fmtM(months[i]); $("#hubD").textContent = `${t} written into documents`; };
-    step(); timers.push(setInterval(() => { i++; if (i >= months.length) return stopAll(); step(); }, 900)); };
+  const w = wireWheel(svg, $("#side"), intro);
+  if (open && EL[+open]) w.open(+open, false);
 });
 
 // ---------- element overview ----------
@@ -861,9 +854,9 @@ route(/^\/performance$/, () => {
   const SUM = new Set(["count", "bbl", "MMscf", "hours"]);
   const yr = (k, unit, y) => { const v = (SERIES[k] || []).filter((p) => p[0].startsWith(y)).map((p) => p[1]); if (!v.length) return ""; const stock = ["SCE-OVERDUE", "DEFERRALS", "MOC-OPEN", "ACT-OVERDUE", "TRIR", "DOCS-OVERDUE"].includes(k); const s = stock ? v[v.length - 1] : SUM.has(unit) ? v.reduce((a, b) => a + b, 0) : v.reduce((a, b) => a + b, 0) / v.length;
     return Number.isInteger(s) ? s.toLocaleString() : s >= 100 ? Math.round(s).toLocaleString() : s.toFixed(s < 10 ? 2 : 1); };
-  page([9], head("Performance", "Monthly figures from the KPI files (one file per KPI in data/kpi), January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.") + `
+  page([9], head("Performance", "Monthly figures from the KPI files (one file per KPI in data/kpi), January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.", null, `<a class="btn" href="#/kpis">All ${Object.keys(KDEF).length} KPIs →</a>`) + `
   <div class="kpis">${pick.map((k) => { const d = KPIS.find((x) => x.kpi_id === k); const s = SERIES[k]; if (!d || !s) return ""; const last = s[s.length - 1][1]; const n = d.oms_tag ? elOf(d.oms_tag) : 0; const c = n ? ECOL[n] : "#5B6B73";
-    return `<div class="kpi" style="--c:${c}"><h3>${esc(d.name)} <span class="small">(${esc(d.unit)})</span></h3><div class="v">${last >= 100 ? Math.round(last).toLocaleString() : last}</div>${spark(s, c)}<div class="years"><span>2024 ${yr(k, d.unit, "2024")}</span><span>2025 ${yr(k, d.unit, "2025")}</span><span>2026 ${yr(k, d.unit, "2026")}</span></div><div class="small muted">${n ? `<a href="#/exp/${d.oms_tag}">${d.oms_tag}</a> ` : ""}${d.target ? `Target ${esc(d.target)}` : ""}</div></div>`; }).join("")}</div>`);
+    return `<div class="kpi" style="--c:${c}"><h3><a href="#/kpi/${k}">${esc(d.name)}</a> <span class="small">(${esc(d.unit)})</span></h3><div class="v">${last >= 100 ? Math.round(last).toLocaleString() : last}</div>${spark(s, c)}<div class="years"><span>2024 ${yr(k, d.unit, "2024")}</span><span>2025 ${yr(k, d.unit, "2025")}</span><span>2026 ${yr(k, d.unit, "2026")}</span></div><div class="small muted">${n ? `<a href="#/exp/${d.oms_tag}">${d.oms_tag}</a> ` : ""}${d.target ? `Target ${esc(d.target)}` : ""}</div></div>`; }).join("")}</div>`);
 });
 
 // ---------- search ----------

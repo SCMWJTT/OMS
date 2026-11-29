@@ -19,9 +19,19 @@
 
 The build found 28 pictures in 10 documents (Manual, AIM-STD-002, CON, EMR, ENG-901, ENG-410, OPS-STD-001, PPL-STD-003, WEL-STD-001, LDR-POL-001) that the library never showed before.
 
-## Not yet built (next steps)
+## Part 2 (29 Nov 2026, branch `news-wheel`)
 
-1. **News page** under Company plus the front-page strip of three stories, and automatic "today" cards from the KPI files.
-2. **Wheel panel**: click an element, the wheel slides aside and opens tabs Pulse (headline KPIs with status colour), Wins (highlights), Watch (gaps, overdue actions, degraded controls, red KPIs).
+| Item | Where |
+|---|---|
+| **Wheel panel**: click an element, the wheel shrinks and that slice pops out; a panel opens with tabs Pulse (headline KPIs, status dot, 13-month chart with target line), Wins (highlights), Watch (gaps, overdue actions, weak controls, red KPIs, High risks) and News. Close with ×, Esc or the slice; arrows step to the next element. Address `#/wheel/<n>` opens it directly | `portal/src/engage.js` |
+| Lighter home page: short intro, automatic "today" cards, latest three stories, the three feeds; the ten text tiles folded into "The ten elements in detail" | `app.js` home route |
+| **News page** `#/news` (lead story, features, In brief, Recent wins) and **story page** `#/news/<id>` (picture, body, KPI cards for linked KPIs, related links, source file name) | `engage.js` |
+| **KPI page** `#/kpi/<id>` (full history, yearly target lines with their basis, notes, owner, source, data confidence, file name; site tabs for site KPIs) and **KPI list** `#/kpis` grouped by element | `engage.js` |
+| News added to the menu; Performance links to all KPIs | `app.js` |
+| Phone menu fixed (it squashed into one line) | `engage.css` |
+
+## Earlier "not yet built" list
+
+1. ~~News page~~ and ~~wheel panel~~: done in part 2.
 3. Add the picture rules (Data Standard Part E, rules 1 to 4) to the ONE Document Standard at its next revision.
 4. The two test pictures in ACE-LDR-POL-001 Rev 02 must be removed before the demo: one is a real government website screenshot, the other an unrelated photo contact sheet.
