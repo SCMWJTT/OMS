@@ -8,6 +8,9 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "..", ".."));
 const A = require(path.join(ROOT, "protocol/engine/one-audit.js"));
 const JSZip = require("jszip");
+const PK = require("./packs.js");
+const OUT = path.join(ROOT, "portal/dist");
+const PICS = { found: 0, shown: 0, skipped: 0, unsupported: 0, docs: new Set() };
 
 const P = JSON.parse(fs.readFileSync(path.join(ROOT, "protocol/one-protocol.json"), "utf8"));
 const dec = (s) => (s || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
@@ -25,6 +28,8 @@ async function readDoc(file, folder) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
   const xml = (await zip.file("word/document.xml").async("string")).replace(/<w:txbxContent>[\s\S]*?<\/w:txbxContent>/g, "");
   const cp = (await zip.file("docProps/custom.xml")?.async("string")) || "";
+  const rels = {}; for (const m of ((await zip.file("word/_rels/document.xml.rels")?.async("string")) || "").matchAll(/<Relationship\b[^>]*>/g)) { const i = (m[0].match(/Id="([^"]+)"/) || [])[1], t = (m[0].match(/Target="([^"]+)"/) || [])[1]; if (i && t) rels[i] = t; }
+  let npic = 0;
   const props = {}; for (const m of cp.matchAll(/name="ODS\.([^"]+)"[^>]*>\s*<vt:\w+>([^<]*)</g)) props[m[1]] = dec(m[2]).trim();
   const meta = {}; for (const m of xml.matchAll(/<w:tag w:val="ODS\.Meta\.([^"]+)"\/>[\s\S]*?<w:sdtContent>([\s\S]*?)<\/w:sdtContent>/g)) if (!meta[m[1]]) meta[m[1]] = txt(m[2]);
   const doc = { id: props.DocumentId || meta.DocumentID, title: props.Title || meta.Title, type: props.DocumentType, level: (props.Level || "").replace(/\D/g, ""),
@@ -50,6 +55,22 @@ async function readDoc(file, folder) {
     }
     for (const pm of chunk.matchAll(/<w:p(?=[\s>])[^>]*>[\s\S]*?<\/w:p>/g)) {
       const p = pm[0], raw = (p.match(/<w:pStyle w:val="([^"]+)"/) || [])[1] || "Normal", st = SMAP.get(raw), sid = st ? st.id : raw, t = txt(p);
+      // pictures: taken straight out of the Word file at every build (DrawingML and older VML pictures); nothing to extract by hand
+      const rids = [...p.matchAll(/<a:blip\b[^>]*r:embed="([^"]+)"/g), ...p.matchAll(/<v:imagedata\b[^>]*r:id="([^"]+)"/g)].map((x) => x[1]);
+      const isChart = /<c:chart\b|<dgm:relIds\b|<wpg:wgp\b|<wps:wsp\b/.test(p);
+      if (rids.length || isChart) {
+        PICS.found += rids.length || 1;
+        if (!sec || inFront || !seenTitle) PICS.skipped += rids.length || 1;
+        else {
+          PICS.docs.add(doc.id);
+          for (const rid of rids) { const tgt = rels[rid]; const zf = tgt && zip.file("word/" + tgt.replace(/^\.?\//, "")); if (!zf) continue;
+            const alt = dec((p.match(/<wp:docPr\b[^>]*descr="([^"]*)"/) || [])[1] || (p.match(/<wp:docPr\b[^>]*title="([^"]*)"/) || [])[1] || "");
+            const pic = await PK.savePicture(Buffer.from(await zf.async("uint8array")), path.extname(tgt), path.join(OUT, "media/docs", doc.id), `fig${++npic}`, `media/docs/${doc.id}`);
+            if (pic.unsupported) PICS.unsupported++; else PICS.shown++;
+            sec.blocks.push({ k: "img", t: "", alt, ...(pic.unsupported ? { na: pic.ext } : { src: pic.src, w: pic.w, h: pic.h }) }); }
+          if (!rids.length) { PICS.unsupported++; sec.blocks.push({ k: "img", t: "", alt: "Word drawing or chart", na: "drawing" }); }
+        }
+      }
       if (!t) continue;
       if (SKIP.test(raw)) continue;
       if (sid === "Title") { seenTitle = true; continue; }
@@ -72,10 +93,15 @@ async function readDoc(file, folder) {
     }
   }
   doc.sections = doc.sections.filter((s) => !FRONT.has(s.title));
+  // captions: a Caption line labels the table or picture next to it (tables: usually above; pictures: usually below). Indexes stay as they are.
+  for (const s of doc.sections) s.blocks.forEach((b, i) => { if (b.k !== "cap") return; const nx = s.blocks[i + 1], pv = s.blocks[i - 1];
+    const fig = (x) => x && (x.k === "table" || x.k === "img") && !x.cap;
+    const tgt = pv && pv.k === "img" && fig(pv) ? pv : fig(nx) ? nx : fig(pv) ? pv : null; if (tgt) { tgt.cap = b.t; b.hid = 1; } });
   return doc;
 }
 
 (async () => {
+  fs.rmSync(path.join(OUT, "media/docs"), { recursive: true, force: true }); // pictures are re-taken from the Word files at every build
   const docs = [];
   for (const folder of ["finals", "manuals"]) {
     const dir = path.join(ROOT, folder); if (!fs.existsSync(dir)) continue;
@@ -97,14 +123,24 @@ async function readDoc(file, folder) {
     links: csv("company/org/function_links.csv"), changes: csv("company/org/staff_changes.csv"),
     profile: fs.existsSync(path.join(ROOT, "company/ACE_Company_Profile.md")) ? fs.readFileSync(path.join(ROOT, "company/ACE_Company_Profile.md"), "utf8") : "" };
   const reg = {}; for (const f of fs.readdirSync(path.join(ROOT, "registers"))) if (f.endsWith(".csv")) reg[f.replace(".csv", "")] = csv(`registers/${f}`);
+  // data packs (ONE Data Standard): KPIs, highlights, news
+  const ctx = { tags: new Set(P.expectations.map((e) => e.id)), sites: new Set(["ACE", ...(Array.isArray(P.sites) ? P.sites : Object.keys(P.sites))]), known: {} };
+  const kpi = PK.readKpis(ROOT, ctx); if (kpi) Object.assign(reg, PK.kpiRegisters(kpi));
+  ctx.known = { KPI: new Set(kpi ? kpi.defs.map((d) => d.kpi_id) : []), DOC: new Set(docs.map((d) => d.id)), EV: new Set((reg["INC-REG-001_events"] || []).map((e) => e.event_id)),
+    CI: new Set((reg["CI-REG-001"] || []).map((c) => c.ci_id)), RISK: new Set((reg["RSK-REG-001"] || []).map((r) => r.risk_id)), PERSON: new Set(ppl.map((p) => p.id)) };
   // process models (processes/*.json, ONE-PRS/1 or /2)
   const processes = [];
+  const pdir = path.join(ROOT, "processes"); ctx.known.PRS = new Set([...(reg["BPM-REG-001"] || []).map((r) => r.process_id || r.id).filter(Boolean), ...(fs.existsSync(pdir) ? fs.readdirSync(pdir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", "")) : [])]);
+  fs.rmSync(path.join(OUT, "media/news"), { recursive: true, force: true }); fs.rmSync(path.join(OUT, "media/highlights"), { recursive: true, force: true });
+  const highlights = await PK.readHighlights(ROOT, OUT, ctx); const news = await PK.readNews(ROOT, OUT, ctx, JSZip);
   for (const dir of ["processes"]) { const d = path.join(ROOT, dir); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith(".json")) processes.push(JSON.parse(fs.readFileSync(path.join(d, f), "utf8"))); }
   const data = { built: new Date().toISOString(), protocol: { version: P.version, elements: P.elements, expectations: P.expectations, systems: P.systems, types: P.types,
     sites: P.sites, functions: P.functions, planned: P.document_register.planned }, docs, gate, people: ppl, company, registers: reg, processes,
+    kpi: kpi ? { defs: kpi.defs, targets: kpi.targets, notes: kpi.monthly.filter((m) => m.note).map(({ month, site, kpi_id, note }) => ({ month, site, kpi_id, note })) } : null,
+    highlights: highlights.items, news: news.items,
     icons: fs.existsSync(path.join(ROOT, "standards/icons/one-icons.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "standards/icons/one-icons.json"), "utf8")) : null,
     api: process.env.ONE_API || "https://oms-api.cynmark.app" };
-  const out = path.join(ROOT, "portal/dist"); fs.mkdirSync(out, { recursive: true });
+  const out = OUT; fs.mkdirSync(out, { recursive: true });
   // the original Word files, so the owner's "Download for Word" can write tracked changes into the real document
   fs.mkdirSync(path.join(out, "docs"), { recursive: true });
   const brand = path.join(ROOT, "company/branding"); if (fs.existsSync(brand)) { fs.mkdirSync(path.join(out, "brand"), { recursive: true }); for (const f of fs.readdirSync(brand)) fs.copyFileSync(path.join(brand, f), path.join(out, "brand", f)); }
@@ -124,5 +160,7 @@ async function readDoc(file, folder) {
     fs.writeFileSync(path.join(out, "index.html"), html);
   }
   const nb = docs.reduce((a, d) => a + d.sections.reduce((b, s) => b + s.blocks.filter((x) => ["req", "resp", "appr", "rec", "ctl"].includes(x.k)).length, 0), 0);
+  PK.printReport([kpi && kpi.report, highlights.report, news.report]);
+  console.log(`Document pictures: ${PICS.found} found in ${PICS.docs.size} document(s), ${PICS.shown} shown, ${PICS.skipped} skipped (cover and front pages), ${PICS.unsupported} not web pictures (shown as "available in the Word document")`);
   console.log(`ONE portal data: ${docs.length} documents, ${docs.reduce((a, d) => a + d.sections.length, 0)} sections, ${nb} binding statements, ${Object.keys(reg).length} registers, ${ppl.length} people, ${(json.length / 1048576).toFixed(1)} MB`);
 })();
