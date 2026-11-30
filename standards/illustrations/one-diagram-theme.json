@@ -1,0 +1,59 @@
+{
+  "schema": "ONE-ILL/1",
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "standard": "standards/illustrations/ONE_Illustration_Standard.md",
+  "canvas": {
+    "width": 1600,
+    "word_width_in": 6.6,
+    "note": "Every diagram is drawn on a 1600-unit-wide canvas and placed at the full text width (6.6 in). 32 units on the canvas print at about 9.5 pt."
+  },
+  "font": {
+    "family": "Segoe UI, 'DejaVu Sans', Arial, sans-serif",
+    "label": 30,
+    "small": 25,
+    "heading": 34,
+    "min": 22
+  },
+  "ink": {
+    "ink": "#17262E",
+    "ink2": "#4E5F68",
+    "ink3": "#7D8D95",
+    "line": "#D5DDE0",
+    "line2": "#E8EDEF",
+    "ground": "#EEF1F2",
+    "panel": "#FFFFFF"
+  },
+  "brand": {
+    "teal": "#0B5563",
+    "teal_tint": "#DDEBEE",
+    "navy": "#17262E",
+    "accent": "#E07A1F",
+    "accent_tint": "#FBE9D8"
+  },
+  "elements": {
+    "1": "#0B5563", "2": "#3D4FA1", "3": "#7A4FA0", "4": "#B5427A", "5": "#C8402F",
+    "6": "#E07A1F", "7": "#D6A21E", "8": "#6E9A2E", "9": "#2E9A78", "10": "#2F7FB8"
+  },
+  "functions": {
+    "EXEC": "#0B5563", "OPS": "#2F6F8F", "ENP": "#7A5C9E", "WEL": "#8E5B3A", "EXD": "#2E8A78",
+    "SCM": "#B07A1F", "HSE": "#B5473A", "HR": "#6E9A2E", "FIN": "#5B7F3A", "ITD": "#3D4FA1",
+    "BDM": "#A0527A", "LGA": "#57656C", "CCS": "#6B7B83", "CTR": "#7D8D95"
+  },
+  "risk": {
+    "low": "#9ACFA8", "medium": "#F3D97A", "high": "#F0A86F", "very_high": "#D9605F",
+    "note": "Risk-level fills, the same as the portal risk matrix. Used only for risk level."
+  },
+  "status": {
+    "good": "#3E9A62", "watch": "#E0AE2E", "bad": "#C9473F", "none": "#A8B5BB",
+    "note": "Red, amber and green mean status only. They never identify a thing."
+  },
+  "sequence": ["#0B5563", "#2F7FB8", "#2E9A78", "#6E9A2E", "#D6A21E", "#E07A1F", "#7A4FA0", "#57656C"],
+  "shapes": {
+    "corner_radius": 14,
+    "connector_width": 4,
+    "connector_colour": "ink2",
+    "flow_colour": "accent",
+    "gap": 40
+  }
+}

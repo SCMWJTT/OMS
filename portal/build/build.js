@@ -56,7 +56,9 @@ async function readDoc(file, folder) {
     for (const pm of chunk.matchAll(/<w:p(?=[\s>])[^>]*>[\s\S]*?<\/w:p>/g)) {
       const p = pm[0], raw = (p.match(/<w:pStyle w:val="([^"]+)"/) || [])[1] || "Normal", st = SMAP.get(raw), sid = st ? st.id : raw, t = txt(p);
       // pictures: taken straight out of the Word file at every build (DrawingML and older VML pictures); nothing to extract by hand
-      const rids = [...p.matchAll(/<a:blip\b[^>]*r:embed="([^"]+)"/g), ...p.matchAll(/<v:imagedata\b[^>]*r:id="([^"]+)"/g)].map((x) => x[1]);
+      // a vector diagram is stored as SVG with a small PNG copy for old readers: use the SVG (ONE Illustration Standard)
+      const rids = [...p.matchAll(/<a:blip\b[^>]*r:embed="([^"]+)"[^>]*?(?:\/>|>([\s\S]*?)<\/a:blip>)/g), ...p.matchAll(/<v:imagedata\b[^>]*r:id="([^"]+)"/g)]
+        .map((x) => ((x[2] || "").match(/<asvg:svgBlip\b[^>]*r:embed="([^"]+)"/) || [])[1] || x[1]);
       const isChart = /<c:chart\b|<dgm:relIds\b|<wpg:wgp\b|<wps:wsp\b/.test(p);
       if (rids.length || isChart) {
         PICS.found += rids.length || 1;
@@ -65,7 +67,12 @@ async function readDoc(file, folder) {
           PICS.docs.add(doc.id);
           for (const rid of rids) { const tgt = rels[rid]; const zf = tgt && zip.file("word/" + tgt.replace(/^\.?\//, "")); if (!zf) continue;
             const alt = dec((p.match(/<wp:docPr\b[^>]*descr="([^"]*)"/) || [])[1] || (p.match(/<wp:docPr\b[^>]*title="([^"]*)"/) || [])[1] || "");
-            const pic = await PK.savePicture(Buffer.from(await zf.async("uint8array")), path.extname(tgt), path.join(OUT, "media/docs", doc.id), `fig${++npic}`, `media/docs/${doc.id}`);
+            // photograph slots: a placeholder named IMAGE-NNNN is replaced by finals/images/IMAGE-NNNN.jpg (or .png/.webp) when that file exists
+            const slot = ((p.match(/<wp:docPr\b[^>]*name="(IMAGE-\d{4})"/) || [])[1]) || "";
+            const photo = slot && [".jpg", ".jpeg", ".png", ".webp"].map((e) => path.join(ROOT, "finals/images", slot + e)).find((x) => fs.existsSync(x));
+            if (slot) PICS[photo ? "photos" : "slots"] = (PICS[photo ? "photos" : "slots"] || 0) + 1;
+            const pic = photo ? await PK.savePicture(fs.readFileSync(photo), path.extname(photo), path.join(OUT, "media/docs", doc.id), `fig${++npic}`, `media/docs/${doc.id}`)
+              : await PK.savePicture(Buffer.from(await zf.async("uint8array")), path.extname(tgt), path.join(OUT, "media/docs", doc.id), `fig${++npic}`, `media/docs/${doc.id}`);
             if (pic.unsupported) PICS.unsupported++; else PICS.shown++;
             sec.blocks.push({ k: "img", t: "", alt, ...(pic.unsupported ? { na: pic.ext } : { src: pic.src, w: pic.w, h: pic.h }) }); }
           if (!rids.length) { PICS.unsupported++; sec.blocks.push({ k: "img", t: "", alt: "Word drawing or chart", na: "drawing" }); }
@@ -163,5 +170,6 @@ async function readDoc(file, folder) {
   const nb = docs.reduce((a, d) => a + d.sections.reduce((b, s) => b + s.blocks.filter((x) => ["req", "resp", "appr", "rec", "ctl"].includes(x.k)).length, 0), 0);
   PK.printReport([kpi && kpi.report, highlights.report, news.report]);
   console.log(`Document pictures: ${PICS.found} found in ${PICS.docs.size} document(s), ${PICS.shown} shown, ${PICS.skipped} skipped (cover and front pages), ${PICS.unsupported} not web pictures (shown as "available in the Word document")`);
+  console.log(`Photograph slots: ${(PICS.photos || 0) + (PICS.slots || 0)} in documents, ${PICS.photos || 0} filled from finals/images, ${PICS.slots || 0} still showing the placeholder`);
   console.log(`ONE portal data: ${docs.length} documents, ${docs.reduce((a, d) => a + d.sections.length, 0)} sections, ${nb} binding statements, ${Object.keys(reg).length} registers, ${ppl.length} people, ${(json.length / 1048576).toFixed(1)} MB`);
 })();

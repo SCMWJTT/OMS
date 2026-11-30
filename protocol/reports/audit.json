@@ -1,7 +1,7 @@
 {
  "protocol": "1.0.0",
  "engine": "1.0.0",
- "date": "2026-11-24T18:23:21.232Z",
+ "date": "2026-11-30T17:13:40.125Z",
  "results": [
   {
    "file": "ACE-AIM-PRA-001_Risk-Based_Inspection_and_Corrosion_Management_Practice_Rev01.docx",
@@ -71,7 +71,7 @@
      "ACE-LOG-PRS-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 113,
+    "sizeKB": 205,
     "plannedRefs": [
      "ACE-LOG-PRA-001",
      "ACE-AIM-PRS-001",
@@ -243,7 +243,7 @@
      "ACE-OPS-STD-001",
      "ACE-COW-STD-001"
     ],
-    "sizeKB": 137,
+    "sizeKB": 153,
     "plannedRefs": [
      "ACE-AIM-REG-001"
     ]
@@ -278,6 +278,13 @@
      "where": ""
     },
     {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Reviewer: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    },
+    {
      "rule": "G9",
      "severity": "warning",
      "fix": "manual",
@@ -301,7 +308,7 @@
    ],
    "counts": {
     "errors": 0,
-    "warnings": 7
+    "warnings": 8
    }
   },
   {
@@ -366,7 +373,7 @@
      "ACE-DOC-STD-001",
      "ACE-DOC-STD-002"
     ],
-    "sizeKB": 258,
+    "sizeKB": 274,
     "plannedRefs": []
    },
    "findings": [
@@ -396,6 +403,20 @@
      "severity": "warning",
      "fix": "auto",
      "msg": "Word built-in subject is 'ACE-AIM-STD-002 | ONE management system', should be 'ACE-AIM-STD-002'",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Reviewer: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "ProcessOwner: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
      "where": ""
     },
     {
@@ -429,7 +450,7 @@
    ],
    "counts": {
     "errors": 0,
-    "warnings": 8
+    "warnings": 10
    }
   },
   {
@@ -517,7 +538,7 @@
      "ACE-DOC-PRC-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 119,
+    "sizeKB": 224,
     "plannedRefs": [
      "ACE-BPM-REG-001",
      "ACE-AIM-PRS-001",
@@ -684,11 +705,92 @@
      "ACE-PRF-STD-002",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 114,
+    "sizeKB": 171,
     "plannedRefs": [
      "ACE-BPM-REG-001",
      "ACE-BPM-PRS-002",
      "ACE-RSK-REG-002"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "ACE-CON-POL-001_Supply_Chain_Logistics_and_Local_Content_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-CON-POL-001",
+    "title": "Supply Chain, Logistics and Local Content Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "CON",
+    "type": "POL",
+    "headings": 25,
+    "tagControls": 26,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_CON_POL_001_H001",
+     "ACE_CON_POL_001_H002",
+     "COM_PEOPLE_MOVEMENT",
+     "COM_MATERIAL_MOVEMENT",
+     "COM_TRANSPORT_AUTHORITY",
+     "COM_PRIORITY",
+     "COM_CONTRACTORS",
+     "COM_LOCAL_CONTENT",
+     "COM_SUPPLIER_QUALITY",
+     "ACE_CON_POL_001_H003",
+     "ACE_CON_POL_001_H004",
+     "DR_CONTRACT_RISK",
+     "DR_PRIORITY_ORDER",
+     "DR_MANIFEST_CUTOFF",
+     "DR_LOCAL_CONTENT",
+     "ACE_CON_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_CON_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 3,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-LOG-PRS-001",
+     "ACE-CON-PRS-001",
+     "ACE-CON-STD-002",
+     "ACE-LOG-PRA-001"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-FIN-POL-001",
+     "ACE-CON-STD-001",
+     "ACE-LOG-PRS-001",
+     "ACE-CON-PRS-001",
+     "ACE-LDR-POL-002",
+     "ACE-SEC-POL-001",
+     "ACE-CON-STD-002",
+     "ACE-LOG-PRA-001"
+    ],
+    "sizeKB": 128,
+    "plannedRefs": [
+     "ACE-LOG-PRS-001",
+     "ACE-CON-PRS-001",
+     "ACE-CON-STD-002",
+     "ACE-LOG-PRA-001"
     ]
    },
    "findings": [],
@@ -769,7 +871,7 @@
      "ACE-DOC-STD-001",
      "ACE-DOC-STD-002"
     ],
-    "sizeKB": 305,
+    "sizeKB": 322,
     "plannedRefs": []
    },
    "findings": [
@@ -904,7 +1006,7 @@
      "ACE-MNT-PRA-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 113,
+    "sizeKB": 247,
     "plannedRefs": [
      "ACE-COW-PRS-001",
      "ACE-RSK-REG-002"
@@ -917,11 +1019,25 @@
      "fix": "manual",
      "msg": "1 section(s) carry more than 3 tags",
      "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Author: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Custodian: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
     }
    ],
    "counts": {
     "errors": 0,
-    "warnings": 1
+    "warnings": 3
    }
   },
   {
@@ -988,7 +1104,7 @@
      "ACE-COW-PRS-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 113,
+    "sizeKB": 330,
     "plannedRefs": [
      "ACE-COW-PRS-001",
      "ACE-RSK-REG-002"
@@ -1001,11 +1117,32 @@
      "fix": "manual",
      "msg": "1 section(s) carry more than 3 tags",
      "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Reviewer: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Approver: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "DocumentOwner: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
     }
    ],
    "counts": {
     "errors": 0,
-    "warnings": 1
+    "warnings": 4
    }
   },
   {
@@ -1104,7 +1241,7 @@
      "ACE-DOC-STD-001",
      "ACE-DOC-STD-002"
     ],
-    "sizeKB": 119,
+    "sizeKB": 134,
     "plannedRefs": []
    },
    "findings": [
@@ -1137,6 +1274,27 @@
      "where": ""
     },
     {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Author: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "ProcessOwner: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Custodian: Adrian Rodriguez is now Offshore Production Supervisor; name the current Permit to Work Coordinator (Offshore) at the next revision",
+     "where": ""
+    },
+    {
      "rule": "G10",
      "severity": "warning",
      "fix": "manual",
@@ -1153,11 +1311,11 @@
    ],
    "counts": {
     "errors": 0,
-    "warnings": 6
+    "warnings": 9
    }
   },
   {
-   "file": "ACE-DOC-POL-001_Document_and_Records_Management_Policy_Rev01.docx",
+   "file": "ACE-DOC-POL-001_Document_and_Records_Management_Policy_Rev02.docx",
    "folder": "finals",
    "engine": "1.0.0",
    "protocol": "1.0.0",
@@ -1165,15 +1323,15 @@
    "facts": {
     "docId": "ACE-DOC-POL-001",
     "title": "Document and Records Management Policy",
-    "revision": "01",
+    "revision": "02",
     "status": "Approved",
     "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
     "legacy": false,
     "format": "STRICT",
     "system": "DOC",
     "type": "POL",
-    "headings": 24,
-    "tagControls": 25,
+    "headings": 27,
+    "tagControls": 28,
     "bookmarks": [
      "doc_title",
      "front_document_control",
@@ -1191,6 +1349,7 @@
      "ACE_DOC_POL_001_H009",
      "ACE_DOC_POL_001_H010",
      "ACE_DOC_POL_001_H011",
+     "COM_PERIODIC_REVIEW",
      "ACE_DOC_POL_001_H012",
      "ACE_DOC_POL_001_H013",
      "ACE_DOC_POL_001_H014",
@@ -1199,22 +1358,34 @@
      "ACE_DOC_POL_001_H017",
      "ACE_DOC_POL_001_H018",
      "ACE_DOC_POL_001_H019",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS",
      "ACE_DOC_POL_001_H020"
     ],
     "binding": 27,
     "controls": [],
     "parent": "ACE-LDR-POL-001",
-    "declaredPlanned": [],
+    "declaredPlanned": [
+     "ACE-DOC-PRS-001",
+     "ACE-DOC-STD-003"
+    ],
     "references": [
      "ACE-LDR-POL-001",
      "ACE-OMS-MAN-001",
      "ACE-DOC-STD-002",
-     "ACE-DOC-PRC-001",
      "ACE-DOC-STD-001",
-     "ACE-OMS-STD-002"
+     "ACE-DOC-PRC-001",
+     "ACE-OMS-STD-002",
+     "ACE-DOC-PRS-001",
+     "ACE-BPM-REG-001",
+     "ACE-DOC-STD-003"
     ],
-    "sizeKB": 113,
-    "plannedRefs": []
+    "sizeKB": 130,
+    "plannedRefs": [
+     "ACE-DOC-PRS-001",
+     "ACE-BPM-REG-001",
+     "ACE-DOC-STD-003"
+    ]
    },
    "findings": [],
    "counts": {
@@ -1302,7 +1473,7 @@
      "ACE-MOC-PRC-001",
      "ACE-OMS-STD-002"
     ],
-    "sizeKB": 124,
+    "sizeKB": 140,
     "plannedRefs": [
      "ACE-EMR-PLN-001-CPF"
     ]
@@ -1396,7 +1567,7 @@
      "ACE-MNT-WIN-001-PAP",
      "ACE-ENG-SPC-410"
     ],
-    "sizeKB": 117,
+    "sizeKB": 261,
     "plannedRefs": [
      "ACE-EMR-PLN-001-CPF",
      "ACE-MNT-WIN-001-PAP"
@@ -1686,7 +1857,7 @@
      "ACE-DOC-STD-001",
      "ACE-DOC-STD-002"
     ],
-    "sizeKB": 283,
+    "sizeKB": 314,
     "plannedRefs": []
    },
    "findings": [
@@ -1832,7 +2003,7 @@
      "ACE-CON-STD-001",
      "ACE-PPL-STD-003"
     ],
-    "sizeKB": 268,
+    "sizeKB": 285,
     "plannedRefs": []
    },
    "findings": [
@@ -1979,7 +2150,7 @@
      "ACE-OMS-STD-002",
      "ACE-RSK-STD-001"
     ],
-    "sizeKB": 288,
+    "sizeKB": 289,
     "plannedRefs": []
    },
    "findings": [
@@ -2036,6 +2207,227 @@
    "counts": {
     "errors": 0,
     "warnings": 7
+   }
+  },
+  {
+   "file": "ACE-ENV-POL-001_Environment_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-ENV-POL-001",
+    "title": "Environment Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "ENV",
+    "type": "POL",
+    "headings": 21,
+    "tagControls": 22,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_ENV_POL_001_H001",
+     "ACE_ENV_POL_001_H002",
+     "COM_PERMITS",
+     "COM_FLARING",
+     "COM_SPILLS",
+     "COM_WASTE",
+     "COM_REPORTING",
+     "ACE_ENV_POL_001_H003",
+     "ACE_ENV_POL_001_H004",
+     "DR_SPILL_TIERS",
+     "DR_EXCEEDANCE",
+     "ACE_ENV_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_ENV_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 1,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-ENV-STD-001",
+     "ACE-EMR-PLN-003"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-OPS-STD-001",
+     "ACE-EMR-STD-001",
+     "ACE-INC-STD-001",
+     "ACE-RSK-POL-001",
+     "ACE-OPS-PRS-001",
+     "ACE-ENV-STD-001",
+     "ACE-EMR-PLN-003"
+    ],
+    "sizeKB": 126,
+    "plannedRefs": [
+     "ACE-OPS-PRS-001",
+     "ACE-ENV-STD-001",
+     "ACE-EMR-PLN-003"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "ACE-FIN-POL-001_Financial_Control_and_Delegation_of_Authority_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-FIN-POL-001",
+    "title": "Financial Control and Delegation of Authority Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "FIN",
+    "type": "POL",
+    "headings": 22,
+    "tagControls": 23,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_FIN_POL_001_H001",
+     "ACE_FIN_POL_001_H002",
+     "COM_BUDGET_AUTHORITY",
+     "COM_SEGREGATION",
+     "COM_JV_ACCOUNTING",
+     "COM_REVENUE",
+     "COM_RECORDS",
+     "ACE_FIN_POL_001_H003",
+     "ACE_FIN_POL_001_H004",
+     "DR_DOA",
+     "DR_UNBUDGETED",
+     "DR_INDIVIDUAL",
+     "ACE_FIN_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_FIN_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 3,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-PPL-STD-001",
+     "ACE-OMS-STD-004"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-HMA-POL-001",
+     "ACE-MOC-PRS-001",
+     "ACE-CON-POL-001",
+     "ACE-PPL-STD-001",
+     "ACE-OMS-STD-004"
+    ],
+    "sizeKB": 126,
+    "plannedRefs": [
+     "ACE-MOC-PRS-001",
+     "ACE-PPL-STD-001",
+     "ACE-OMS-STD-004"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "ACE-HMA-POL-001_Hydrocarbon_Measurement_Product_Quality_and_Commercial_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-HMA-POL-001",
+    "title": "Hydrocarbon Measurement, Product Quality and Commercial Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "HMA",
+    "type": "POL",
+    "headings": 23,
+    "tagControls": 24,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_HMA_POL_001_H001",
+     "ACE_HMA_POL_001_H002",
+     "COM_METERS",
+     "COM_ALLOCATION",
+     "COM_MISMEASUREMENT",
+     "COM_QUALITY",
+     "COM_NOMINATIONS",
+     "ACE_HMA_POL_001_H003",
+     "ACE_HMA_POL_001_H004",
+     "DR_MISMEASUREMENT",
+     "DR_SHORTFALL",
+     "DR_METER_INTERVALS",
+     "DR_ALLOCATION_CHANGE",
+     "ACE_HMA_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_HMA_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 2,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-HMA-PRS-001",
+     "ACE-HMA-PRA-001",
+     "ACE-STK-STD-002",
+     "ACE-OMS-STD-004"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-HMA-PRS-001",
+     "ACE-HMA-PRA-001",
+     "ACE-FIN-POL-001",
+     "ACE-STK-STD-002",
+     "ACE-OMS-STD-004"
+    ],
+    "sizeKB": 126,
+    "plannedRefs": [
+     "ACE-HMA-PRS-001",
+     "ACE-HMA-PRA-001",
+     "ACE-STK-STD-002",
+     "ACE-OMS-STD-004"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -2126,7 +2518,7 @@
      "ACE-INC-STD-002",
      "ACE-PRF-STD-001"
     ],
-    "sizeKB": 117,
+    "sizeKB": 236,
     "plannedRefs": [
      "ACE-INC-STD-002",
      "ACE-PRF-STD-001"
@@ -2203,109 +2595,226 @@
    }
   },
   {
-   "file": "ACE-LDR-POL-001_OMS_Policy_Rev01.docx",
+   "file": "ACE-LDR-POL-001_OMS_Policy_Rev02.docx",
    "folder": "finals",
    "engine": "1.0.0",
    "protocol": "1.0.0",
-   "outcome": "PASS_AFTER_FIX",
+   "outcome": "PASS",
    "facts": {
     "docId": "ACE-LDR-POL-001",
     "title": "OMS Policy — Health, Safety, Environment and Operating Integrity",
-    "revision": "01",
+    "revision": "02",
     "status": "Approved",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 03",
-    "legacy": true,
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
     "format": "STRICT",
     "system": "LDR",
     "type": "POL",
-    "headings": 19,
-    "tagControls": 20,
+    "headings": 33,
+    "tagControls": 34,
     "bookmarks": [
      "doc_title",
-     "sec_document_control",
-     "sec_revision_history",
-     "sec_approval_and_issue",
-     "sec_policy_statement",
-     "sec_1_our_commitment",
-     "sec_1_1_leadership_ownership",
-     "sec_1_2_one_consistent_system",
-     "sec_2_what_we_will_do",
-     "sec_2_1_protect_people_and_prevent_se",
-     "sec_2_2_maintain_the_integrity_and_re",
-     "sec_2_3_meet_legal_environmental_and",
-     "sec_2_4_use_competence_controlled_wo",
-     "sec_3_what_we_expect_of_everyone",
-     "sec_3_1_employees_and_contractors",
-     "sec_3_2_managers_area_authorities_an",
-     "sec_4_how_we_will_know",
-     "sec_4_1_objectives_and_transparent_pe",
-     "sec_4_2_assurance_review_and_continu",
-     "sec_controlled_references"
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_LDR_POL_001_H001",
+     "MISSION_VISION",
+     "VAL_SAFETY",
+     "VAL_INTEGRITY",
+     "VAL_CARE",
+     "VAL_ONE_TEAM",
+     "VAL_LEARN",
+     "SCOPE",
+     "ACE_LDR_POL_001_H002",
+     "COM_LEADERSHIP",
+     "COM_ONE_SYSTEM",
+     "COM_PROTECT_PEOPLE",
+     "COM_STOP_WORK",
+     "COM_CONTROL_OF_WORK",
+     "COM_OPERATING_LIMITS",
+     "COM_ASSET_INTEGRITY",
+     "COM_TECHNICAL_AUTHORITY",
+     "COM_OBLIGATIONS",
+     "COM_REPORT_LEARN",
+     "ACE_LDR_POL_001_H003",
+     "ACE_LDR_POL_001_H004",
+     "ACE_LDR_POL_001_H005",
+     "KNOW_OBJECTIVES",
+     "KNOW_REVIEW",
+     "ACE_LDR_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS",
+     "CHILD_POLICIES",
+     "REFERENCES"
     ],
-    "binding": 28,
+    "binding": 29,
     "controls": [],
-    "parent": "",
-    "declaredPlanned": [],
+    "parent": "Not applicable",
+    "declaredPlanned": [
+     "ACE-WEL-PRS-001",
+     "ACE-WEL-PRS-002",
+     "ACE-OPS-PRS-001",
+     "ACE-COW-PRS-001",
+     "ACE-MNT-PRS-001",
+     "ACE-AIM-PRS-001",
+     "ACE-ENG-PRS-410",
+     "ACE-AIM-PRS-002",
+     "ACE-LDR-STD-003",
+     "ACE-LEG-STD-001",
+     "ACE-OPS-STD-002",
+     "ACE-OPS-STD-003",
+     "ACE-OPS-STD-004",
+     "ACE-AIM-REG-001",
+     "ACE-OMS-POL-001",
+     "ACE-RSK-POL-001",
+     "ACE-CON-POL-001",
+     "ACE-PPL-POL-001",
+     "ACE-HMA-POL-001",
+     "ACE-FIN-POL-001",
+     "ACE-LDR-POL-002",
+     "ACE-ENV-POL-001",
+     "ACE-SEC-POL-001",
+     "ACE-STK-POL-001"
+    ],
     "references": [
      "ACE-OMS-MAN-001",
+     "ACE-COW-STD-001",
+     "ACE-OPS-STD-001",
+     "ACE-OMS-STD-002",
+     "ACE-ENG-STD-901",
+     "ACE-OMS-POL-001",
+     "ACE-BPM-REG-001",
+     "ACE-COW-PRS-001",
+     "ACE-OPS-PRS-001",
+     "ACE-AIM-PRS-001",
+     "ACE-AIM-PRS-002",
+     "ACE-MNT-PRS-001",
+     "ACE-ENG-PRS-410",
+     "ACE-WEL-PRS-001",
+     "ACE-WEL-PRS-002",
+     "ACE-RSK-POL-001",
+     "ACE-FIN-POL-001",
+     "ACE-AIM-STD-001",
+     "ACE-AIM-STD-002",
+     "ACE-AIM-PRA-001",
+     "ACE-ENG-SPC-410",
+     "ACE-MNT-STD-001",
+     "ACE-MNT-PRA-001",
+     "ACE-OPS-PRA-001",
+     "ACE-WEL-STD-001",
+     "ACE-WEL-PRA-001",
+     "ACE-LDR-STD-003",
+     "ACE-LEG-STD-001",
+     "ACE-OPS-STD-002",
+     "ACE-OPS-STD-003",
+     "ACE-OPS-STD-004",
+     "ACE-AIM-REG-001",
+     "ACE-DOC-POL-001",
+     "ACE-CON-POL-001",
+     "ACE-PPL-POL-001",
+     "ACE-HMA-POL-001",
+     "ACE-LDR-POL-002",
+     "ACE-ENV-POL-001",
+     "ACE-SEC-POL-001",
+     "ACE-STK-POL-001",
      "ACE-DOC-STD-001",
      "ACE-DOC-STD-002",
      "ACE-RSK-STD-001",
-     "ACE-AIM-STD-001",
      "ACE-MOC-PRC-001",
-     "ACE-COW-STD-001",
      "ACE-PRF-STD-002"
     ],
-    "sizeKB": 135,
-    "plannedRefs": []
+    "sizeKB": 247,
+    "plannedRefs": [
+     "ACE-BPM-REG-001",
+     "ACE-COW-PRS-001",
+     "ACE-OPS-PRS-001",
+     "ACE-AIM-PRS-001",
+     "ACE-AIM-PRS-002",
+     "ACE-MNT-PRS-001",
+     "ACE-ENG-PRS-410",
+     "ACE-WEL-PRS-001",
+     "ACE-WEL-PRS-002",
+     "ACE-LDR-STD-003",
+     "ACE-LEG-STD-001",
+     "ACE-OPS-STD-002",
+     "ACE-OPS-STD-003",
+     "ACE-OPS-STD-004",
+     "ACE-AIM-REG-001"
+    ]
    },
-   "findings": [
-    {
-     "rule": "G3",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Property ODS.Parent missing (added in template v5)",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Control table values not in Meta controls: TitleOMSTags",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Control table lacks v5 rows: Level, RoleRegister, Parent",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Word built-in subject is 'ONE | Policy (Level 1) | ACE-LDR-POL-001', should be 'ACE-LDR-POL-001'",
-     "where": ""
-    },
-    {
-     "rule": "G8",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Reviewer: 'Sharda Bissoon — VP Legal & Government Affairs' — register title is 'VP Legal & Government Affairs (General Counsel)'",
-     "where": ""
-    },
-    {
-     "rule": "G9",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "RiskControl paragraph without a Control ID",
-     "where": "Everyone has authority and a duty to stop or suspend work wh"
-    }
-   ],
+   "findings": [],
    "counts": {
-    "errors": 1,
-    "warnings": 5
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "ACE-LDR-POL-002_Code_of_Conduct_and_Business_Ethics_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-LDR-POL-002",
+    "title": "Code of Conduct and Business Ethics Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "LDR",
+    "type": "POL",
+    "headings": 22,
+    "tagControls": 23,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_LDR_POL_002_H001",
+     "ACE_LDR_POL_002_H002",
+     "COM_INTEGRITY",
+     "COM_CONFLICTS",
+     "COM_GIFTS",
+     "COM_SPEAK_UP",
+     "COM_RESPECT",
+     "ACE_LDR_POL_002_H003",
+     "ACE_LDR_POL_002_H004",
+     "DR_CONFLICTS",
+     "DR_GIFTS",
+     "DR_CONCERNS",
+     "ACE_LDR_POL_002_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_LDR_POL_002_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 3,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-LDR-STD-001"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-LDR-STD-001",
+     "ACE-OMS-POL-001",
+     "ACE-CON-POL-001",
+     "ACE-PPL-POL-001"
+    ],
+    "sizeKB": 126,
+    "plannedRefs": [
+     "ACE-LDR-STD-001"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -2376,7 +2885,7 @@
      "ACE-MNT-WIN-001-PAP",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 113,
+    "sizeKB": 205,
     "plannedRefs": [
      "ACE-AIM-REG-001",
      "ACE-MNT-PRS-001",
@@ -2385,10 +2894,18 @@
      "ACE-RSK-REG-002"
     ]
    },
-   "findings": [],
+   "findings": [
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Reviewer: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    }
+   ],
    "counts": {
     "errors": 0,
-    "warnings": 0
+    "warnings": 1
    }
   },
   {
@@ -2493,7 +3010,7 @@
      "ACE-COW-PRC-002",
      "ACE-PSM-STD-001"
     ],
-    "sizeKB": 122,
+    "sizeKB": 137,
     "plannedRefs": []
    },
    "findings": [
@@ -2533,6 +3050,20 @@
      "where": ""
     },
     {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "ProcessOwner: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    },
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Custodian: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    },
+    {
      "rule": "G10",
      "severity": "warning",
      "fix": "manual",
@@ -2549,7 +3080,7 @@
    ],
    "counts": {
     "errors": 0,
-    "warnings": 7
+    "warnings": 9
    }
   },
   {
@@ -2642,7 +3173,7 @@
      "ACE-DOC-STD-002",
      "ACE-OPS-STD-001"
     ],
-    "sizeKB": 116,
+    "sizeKB": 342,
     "plannedRefs": []
    },
    "findings": [
@@ -2713,6 +3244,109 @@
    "counts": {
     "errors": 1,
     "warnings": 8
+   }
+  },
+  {
+   "file": "ACE-OMS-POL-001_Governance_Assurance_and_Continuous_Improvement_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-OMS-POL-001",
+    "title": "Governance, Assurance and Continuous Improvement Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "OMS",
+    "type": "POL",
+    "headings": 27,
+    "tagControls": 28,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_OMS_POL_001_H001",
+     "ACE_OMS_POL_001_H002",
+     "COM_PROCESS_APPROACH",
+     "COM_OBJECTIVES",
+     "COM_ASSURANCE",
+     "COM_CI_DUTY",
+     "COM_CI_SOURCES",
+     "COM_CI_METHOD",
+     "COM_CI_BENEFIT",
+     "COM_CI_STANDARDISE",
+     "COM_CI_RECOGNITION",
+     "COM_MATURITY",
+     "COM_MANAGEMENT_REVIEW",
+     "ACE_OMS_POL_001_H003",
+     "ACE_OMS_POL_001_H004",
+     "DR_CI_APPROVAL",
+     "DR_CI_REJECT",
+     "ACE_OMS_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_OMS_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 6,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-PRF-PRS-001",
+     "ACE-BPM-PRS-001",
+     "ACE-BPM-PRS-002",
+     "ACE-BPM-PRS-003",
+     "ACE-PRF-STD-001",
+     "ACE-PRF-STD-003",
+     "ACE-PRF-STD-004",
+     "ACE-OMS-STD-001",
+     "ACE-OMS-STD-003"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-BPM-REG-001",
+     "ACE-BPM-PRA-001",
+     "ACE-PRF-STD-002",
+     "ACE-INC-STD-001",
+     "ACE-MOC-PRC-001",
+     "ACE-BPM-PRA-003",
+     "ACE-PRF-PRS-001",
+     "ACE-FIN-POL-001",
+     "ACE-BPM-PRS-001",
+     "ACE-BPM-PRS-002",
+     "ACE-BPM-PRS-003",
+     "ACE-BPM-PRA-002",
+     "ACE-PRF-STD-001",
+     "ACE-PRF-STD-003",
+     "ACE-PRF-STD-004",
+     "ACE-OMS-STD-001",
+     "ACE-OMS-STD-003"
+    ],
+    "sizeKB": 128,
+    "plannedRefs": [
+     "ACE-BPM-REG-001",
+     "ACE-PRF-PRS-001",
+     "ACE-BPM-PRS-001",
+     "ACE-BPM-PRS-002",
+     "ACE-BPM-PRS-003",
+     "ACE-PRF-STD-001",
+     "ACE-PRF-STD-003",
+     "ACE-PRF-STD-004",
+     "ACE-OMS-STD-001",
+     "ACE-OMS-STD-003"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -2802,7 +3436,7 @@
      "ACE-DOC-STD-002",
      "ACE-LDR-POL-001"
     ],
-    "sizeKB": 148,
+    "sizeKB": 238,
     "plannedRefs": [
      "ACE-AIM-REG-001"
     ]
@@ -2963,7 +3597,7 @@
      "ACE-AIM-PRA-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 114,
+    "sizeKB": 192,
     "plannedRefs": [
      "ACE-OPS-PRS-001",
      "ACE-RSK-REG-002"
@@ -3029,7 +3663,7 @@
      "ACE-COW-STD-001",
      "ACE-ENG-SPC-410"
     ],
-    "sizeKB": 252,
+    "sizeKB": 268,
     "plannedRefs": []
    },
    "findings": [
@@ -3100,6 +3734,93 @@
    "counts": {
     "errors": 0,
     "warnings": 9
+   }
+  },
+  {
+   "file": "ACE-PPL-POL-001_People_and_Competence_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-PPL-POL-001",
+    "title": "People and Competence Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "PPL",
+    "type": "POL",
+    "headings": 23,
+    "tagControls": 24,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_PPL_POL_001_H001",
+     "ACE_PPL_POL_001_H002",
+     "COM_ROLE_PROFILES",
+     "COM_COMPETENCE",
+     "COM_APPOINTMENTS",
+     "COM_PROCESS_TRAINING",
+     "COM_CONSULTATION",
+     "COM_RECOGNITION",
+     "COM_RECRUITMENT",
+     "ACE_PPL_POL_001_H003",
+     "ACE_PPL_POL_001_H004",
+     "DR_APPOINTMENTS",
+     "DR_REVERIFICATION",
+     "ACE_PPL_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_PPL_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 1,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-PPL-STD-001",
+     "ACE-PPL-STD-002",
+     "ACE-PPL-STD-004",
+     "ACE-LDR-STD-004",
+     "ACE-OHH-STD-001"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-FIN-POL-001",
+     "ACE-PPL-STD-003",
+     "ACE-BPM-PRA-003",
+     "ACE-ENG-STD-901",
+     "ACE-BPM-PRA-001",
+     "ACE-COW-PRS-001",
+     "ACE-LOG-PRS-001",
+     "ACE-PPL-STD-001",
+     "ACE-PPL-STD-002",
+     "ACE-PPL-STD-004",
+     "ACE-LDR-STD-004",
+     "ACE-OHH-STD-001"
+    ],
+    "sizeKB": 126,
+    "plannedRefs": [
+     "ACE-COW-PRS-001",
+     "ACE-LOG-PRS-001",
+     "ACE-PPL-STD-001",
+     "ACE-PPL-STD-002",
+     "ACE-PPL-STD-004",
+     "ACE-LDR-STD-004",
+     "ACE-OHH-STD-001"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -3177,7 +3898,7 @@
      "ACE-PRF-STD-002",
      "ACE-INC-STD-001"
     ],
-    "sizeKB": 237,
+    "sizeKB": 253,
     "plannedRefs": [
      "ACE-PPL-STD-001"
     ]
@@ -3334,7 +4055,7 @@
      "ACE-PRF-STD-003",
      "ACE-OMS-STD-003"
     ],
-    "sizeKB": 117,
+    "sizeKB": 238,
     "plannedRefs": [
      "ACE-PRF-STD-001",
      "ACE-PRF-STD-003",
@@ -3509,7 +4230,7 @@
      "ACE-AIM-STD-001",
      "ACE-MOC-PRC-001"
     ],
-    "sizeKB": 121,
+    "sizeKB": 316,
     "plannedRefs": []
    },
    "findings": [
@@ -3573,6 +4294,114 @@
    "counts": {
     "errors": 0,
     "warnings": 8
+   }
+  },
+  {
+   "file": "ACE-RSK-POL-001_Operational_Risk_Management_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-RSK-POL-001",
+    "title": "Operational Risk Management Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "RSK",
+    "type": "POL",
+    "headings": 26,
+    "tagControls": 27,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_RSK_POL_001_H001",
+     "ACE_RSK_POL_001_H002",
+     "COM_ASSESS",
+     "COM_BARRIERS",
+     "COM_CHANGE",
+     "COM_DEVIATIONS",
+     "COM_LEARN",
+     "COM_EARLY_WARNING",
+     "COM_EMERGENCY",
+     "ACE_RSK_POL_001_H003",
+     "ACE_RSK_POL_001_H004",
+     "DR_APPETITE",
+     "DR_ACCEPTANCE",
+     "DR_MOC_CLASS",
+     "DR_DEVIATION",
+     "DR_EMERGENCY_LEVELS",
+     "ACE_RSK_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_RSK_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 4,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-RSK-PRS-001",
+     "ACE-MOC-PRS-001",
+     "ACE-MNT-PRS-002",
+     "ACE-INC-PRS-001",
+     "ACE-EMR-PRS-001",
+     "ACE-MOC-STD-001",
+     "ACE-INC-STD-002",
+     "ACE-PSM-STD-002",
+     "ACE-RSK-REG-001",
+     "ACE-RSK-REG-002"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-RSK-STD-001",
+     "ACE-RSK-PRA-001",
+     "ACE-MOC-PRC-001",
+     "ACE-OMS-STD-002",
+     "ACE-OMS-POL-001",
+     "ACE-EMR-STD-001",
+     "ACE-MOC-PRS-001",
+     "ACE-MNT-PRS-002",
+     "ACE-PSM-STD-001",
+     "ACE-RSK-PRS-001",
+     "ACE-INC-PRS-001",
+     "ACE-EMR-PRS-001",
+     "ACE-ENG-PRS-410",
+     "ACE-OPS-PRS-001",
+     "ACE-INC-STD-001",
+     "ACE-MOC-STD-001",
+     "ACE-INC-STD-002",
+     "ACE-PSM-STD-002",
+     "ACE-RSK-REG-001",
+     "ACE-RSK-REG-002"
+    ],
+    "sizeKB": 130,
+    "plannedRefs": [
+     "ACE-MOC-PRS-001",
+     "ACE-MNT-PRS-002",
+     "ACE-RSK-PRS-001",
+     "ACE-INC-PRS-001",
+     "ACE-EMR-PRS-001",
+     "ACE-ENG-PRS-410",
+     "ACE-OPS-PRS-001",
+     "ACE-MOC-STD-001",
+     "ACE-INC-STD-002",
+     "ACE-PSM-STD-002",
+     "ACE-RSK-REG-001",
+     "ACE-RSK-REG-002"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -3644,17 +4473,25 @@
      "ACE-INC-STD-001",
      "ACE-BPM-PRA-002"
     ],
-    "sizeKB": 116,
+    "sizeKB": 176,
     "plannedRefs": [
      "ACE-RSK-REG-002",
      "ACE-AIM-PRS-001",
      "ACE-RSK-PRS-001"
     ]
    },
-   "findings": [],
+   "findings": [
+    {
+     "rule": "G8",
+     "severity": "warning",
+     "fix": "manual",
+     "msg": "Reviewer: Marc Gomes left ACE on 2026-08-31; name the current Maintenance & Integrity Manager at the next revision",
+     "where": ""
+    }
+   ],
    "counts": {
     "errors": 0,
-    "warnings": 0
+    "warnings": 1
    }
   },
   {
@@ -3746,7 +4583,7 @@
      "ACE-MOC-PRC-001",
      "ACE-COW-STD-001"
     ],
-    "sizeKB": 117,
+    "sizeKB": 307,
     "plannedRefs": []
    },
    "findings": [
@@ -3803,6 +4640,143 @@
    "counts": {
     "errors": 0,
     "warnings": 7
+   }
+  },
+  {
+   "file": "ACE-SEC-POL-001_Security_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-SEC-POL-001",
+    "title": "Security Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "SEC",
+    "type": "POL",
+    "headings": 19,
+    "tagControls": 20,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_SEC_POL_001_H001",
+     "ACE_SEC_POL_001_H002",
+     "COM_ACCESS",
+     "COM_OT",
+     "COM_INCIDENTS",
+     "COM_PORT",
+     "COM_RISK",
+     "ACE_SEC_POL_001_H003",
+     "ACE_SEC_POL_001_H004",
+     "ACE_SEC_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_SEC_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 2,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-SEC-STD-001"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-INC-STD-001",
+     "ACE-ENG-PRS-410",
+     "ACE-MOC-PRS-001",
+     "ACE-SEC-STD-001",
+     "ACE-ENG-SPC-410"
+    ],
+    "sizeKB": 125,
+    "plannedRefs": [
+     "ACE-ENG-PRS-410",
+     "ACE-MOC-PRS-001",
+     "ACE-SEC-STD-001"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "file": "ACE-STK-POL-001_Stakeholder_Community_and_Grievance_Policy_Rev01.docx",
+   "folder": "finals",
+   "engine": "1.0.0",
+   "protocol": "1.0.0",
+   "outcome": "PASS",
+   "facts": {
+    "docId": "ACE-STK-POL-001",
+    "title": "Stakeholder, Community and Grievance Policy",
+    "revision": "01",
+    "status": "Approved",
+    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
+    "legacy": false,
+    "format": "STRICT",
+    "system": "STK",
+    "type": "POL",
+    "headings": 21,
+    "tagControls": 22,
+    "bookmarks": [
+     "doc_title",
+     "front_document_control",
+     "front_revision_history",
+     "front_approval",
+     "front_document_map",
+     "ACE_STK_POL_001_H001",
+     "ACE_STK_POL_001_H002",
+     "COM_ENGAGE",
+     "COM_GRIEVANCES",
+     "COM_FISHERS",
+     "COM_EMERGENCY",
+     "COM_COMMUNICATION",
+     "ACE_STK_POL_001_H003",
+     "ACE_STK_POL_001_H004",
+     "DR_GRIEVANCE",
+     "DR_FISHERS_NOTICE",
+     "ACE_STK_POL_001_H005",
+     "KNOW_KPIS",
+     "KNOW_CYCLES",
+     "ACE_STK_POL_001_H006",
+     "GOVERNED_PROCESSES",
+     "IMPLEMENTING_DOCUMENTS"
+    ],
+    "binding": 1,
+    "controls": [],
+    "parent": "ACE-LDR-POL-001",
+    "declaredPlanned": [
+     "ACE-STK-STD-001",
+     "ACE-STK-PRC-001"
+    ],
+    "references": [
+     "ACE-LDR-POL-001",
+     "ACE-OMS-MAN-001",
+     "ACE-HMA-POL-001",
+     "ACE-EMR-STD-001",
+     "ACE-STK-STD-001",
+     "ACE-STK-PRC-001"
+    ],
+    "sizeKB": 125,
+    "plannedRefs": [
+     "ACE-STK-STD-001",
+     "ACE-STK-PRC-001"
+    ]
+   },
+   "findings": [],
+   "counts": {
+    "errors": 0,
+    "warnings": 0
    }
   },
   {
@@ -3871,7 +4845,7 @@
      "ACE-MOC-PRC-001",
      "ACE-RSK-REG-002"
     ],
-    "sizeKB": 115,
+    "sizeKB": 279,
     "plannedRefs": [
      "ACE-WEL-PRS-001",
      "ACE-WEL-PRS-002",
@@ -3974,7 +4948,7 @@
      "ACE-OPS-STD-001",
      "ACE-COW-STD-001"
     ],
-    "sizeKB": 239,
+    "sizeKB": 255,
     "plannedRefs": []
    },
    "findings": [
@@ -4313,7 +5287,6 @@
      "ACE-PRF-STD-004",
      "ACE-ENG-PRS-410",
      "ACE-ENV-STD-001",
-     "ACE-RSK-POL-001",
      "ACE-SEC-STD-001"
     ]
    },
@@ -4434,2191 +5407,6 @@
    "counts": {
     "errors": 1,
     "warnings": 15
-   }
-  },
-  {
-   "file": "ACE-AIM-PRA-001_Risk-Based_Inspection_and_Corrosion_Management_Practice_RevA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-AIM-PRA-001",
-    "title": "Risk-Based Inspection and Corrosion Management Practice",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "AIM",
-    "type": "PRA",
-    "headings": 12,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 0,
-    "controls": [],
-    "parent": "ACE-AIM-STD-001 Asset Integrity Management Standard",
-    "declaredPlanned": [
-     "ACE-AIM-PRS-001",
-     "ACE-AIM-PRS-002",
-     "ACE-OPS-PRS-001",
-     "ACE-LOG-PRS-001"
-    ],
-    "references": [
-     "ACE-AIM-STD-001",
-     "ACE-OMS-MAN-001",
-     "ACE-OPS-PRA-001",
-     "ACE-AIM-PRS-001",
-     "ACE-AIM-PRS-002",
-     "ACE-OPS-PRS-001",
-     "ACE-LOG-PRS-001"
-    ],
-    "sizeKB": 133,
-    "plannedRefs": [
-     "ACE-AIM-PRS-001",
-     "ACE-AIM-PRS-002",
-     "ACE-OPS-PRS-001",
-     "ACE-LOG-PRS-001"
-    ]
-   },
-   "findings": [
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.DocumentId empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Title empty; Fix will set 'Risk-Based Inspection and Corrosion Management Practice'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.DocumentType empty; Fix will set 'Practice'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Level empty; Fix will set '2'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Revision empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Status empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.Author has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.DocumentOwner has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ProcessOwner empty; Fix will set 'Not applicable'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.PrimaryFunction has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Framework empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.TitleOMSTags empty; Fix will set '6.5, 6.4, 5.4'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Classification empty; Fix will set 'Internal'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.Applicability has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ReviewInterval empty; Fix will set 'Three years; earlier if triggered'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Parent empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Word built-in keywords is 'Standard Practice; Draft Revision A; ONE; OMS', should be '6.5, 6.4, 5.4'",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "1 Purpose and scope"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "2 Roles and technical authority"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "3 Damage mechanisms and corrosion loops"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "4 Risk-based inspection method"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "5 Inspection intervals and strategy"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "6 Corrosion monitoring and mitigation"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "7 Pipeline integrity and surveillance"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "8 Deferral, anomalies and fitness for service"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "9 Data, records and systems"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "10 Performance, assurance and implementing processes"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "11 Implementing processes and procedures"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Controls established by this Practice"
-    },
-    {
-     "rule": "G9",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Controls appendix and body differ (appendix only: C-AIM-001, C-AIM-002, C-AIM-003, C-AIM-004, C-AIM-005, C-AIM-006, C-AIM-007, C-AIM-008, C-AIM-009, C-AIM-010; body only: -)",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 31,
-    "warnings": 3
-   }
-  },
-  {
-   "file": "ACE-COW-PRC-001_Permit_to_Work_Procedure_DraftA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-COW-PRC-001",
-    "title": "Permit to Work Procedure",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "COW",
-    "type": "PRC",
-    "headings": 12,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 0,
-    "controls": [],
-    "parent": "ACE-COW-STD-001 Control of Work Standard",
-    "declaredPlanned": [],
-    "references": [
-     "ACE-OMS-MAN-001",
-     "ACE-COW-PRC-002"
-    ],
-    "sizeKB": 135,
-    "plannedRefs": []
-   },
-   "findings": [
-    {
-     "rule": "G1",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "File name does not follow ACE-COW-PRC-001_Title_RevNN.docx",
-     "where": "ACE-COW-PRC-001_Permit_to_Work_Procedure_DraftA.docx"
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ProcessOwner empty; Fix will set 'Not applicable'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "ODS.Level 'Level 3' is not a number 1–5",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Classification 'Controlled document — draft' not one of Public, Internal, Confidential",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Primary function 'Control of Work permit authorization' is not one of the 13 ACE functions",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Word built-in keywords is 'ONE; ACE; ACE-COW-PRC-001; OMS 8.2, 8.1, 5.1, 3.6', should be '8.2, 8.1, 5.1, 3.6'",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "1 Purpose, scope and permit principles"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "2 Permit applicability and work classification"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "3 Roles and authorization"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "4 Request and work preparation"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "5 Field verification and issue"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "6 Execution and monitoring"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "7 SIMOPS and coordination"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "8 Suspension, shift handover and extension"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "9 Completion, hand-back and closure"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "10 Records, assurance and process interfaces"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "11 Processes and procedures implementing this Procedure"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Controls established by this Procedure"
-    },
-    {
-     "rule": "G6",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "1 section(s) carry more than 3 tags",
-     "where": ""
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Permit type and supplemental certificates are selected by hazard and t"
-    },
-    {
-     "rule": "G8",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Approver: 'Arjun Gittens — Offshore Operations Manager' — register title is 'Offshore Operations Manager (Gulf of Paria)'",
-     "where": ""
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "Malformed Control IDs in the controls table: C-C-COW-PTW-001, C-C-COW-PTW-002, C-C-COW-PTW-003…",
-     "where": ""
-    },
-    {
-     "rule": "G9",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Controls appendix and body differ (appendix only: C-C-COW-PTW-001, C-C-COW-PTW-002, C-C-COW-PTW-003, C-C-COW-PTW-004, C-C-COW-PTW-005, C-C-COW-PTW-006, C-C-COW-PTW-007, C-C-COW-PTW-008, C-C-COW-PTW-009; body only: -)",
-     "where": ""
-    },
-    {
-     "rule": "G15",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "5 table(s) with the header split one letter per column (damaged table)",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 22,
-    "warnings": 6
-   }
-  },
-  {
-   "file": "ACE-COW-PRC-002_Isolation_and_Reinstatement_Procedure_DraftA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-COW-PRC-002",
-    "title": "Isolation and Reinstatement Procedure",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "COW",
-    "type": "PRC",
-    "headings": 14,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 0,
-    "controls": [],
-    "parent": "ACE-COW-STD-001 Control of Work Standard",
-    "declaredPlanned": [],
-    "references": [
-     "ACE-OMS-MAN-001"
-    ],
-    "sizeKB": 135,
-    "plannedRefs": []
-   },
-   "findings": [
-    {
-     "rule": "G1",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "File name does not follow ACE-COW-PRC-002_Title_RevNN.docx",
-     "where": "ACE-COW-PRC-002_Isolation_and_Reinstatement_Procedure_DraftA.docx"
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ProcessOwner empty; Fix will set 'Not applicable'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "ODS.Level 'Level 3' is not a number 1–5",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Classification 'Controlled document — draft' not one of Public, Internal, Confidential",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Primary function 'Isolation and reinstatement' is not one of the 13 ACE functions",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Word built-in keywords is 'ONE; ACE; ACE-COW-PRC-002; OMS 8.2, 6.5, 8.1, 7.1', should be '8.2, 6.5, 8.1, 7.1'",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "1 Purpose, scope and isolation principles"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "2 Roles and responsibilities"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "3 Planning and source identification"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "4 Method selection and design"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "5 Certificate, locks, tags and register"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "6 Apply, secure and verify"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "7 Personal and group lock protection"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "8 Maintain isolation and respond to change"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "9 Clearance and reinstatement planning"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "10 Removal, restoration and return to service"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "11 Complex, emergency and non-standard isolations"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "12 Records, assurance and performance"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "13 Processes and procedures implementing this Procedure"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Controls established by this Procedure"
-    },
-    {
-     "rule": "G6",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "1 section(s) carry more than 3 tags",
-     "where": ""
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "Malformed Control IDs in the controls table: C-C-COW-ISO-001, C-C-COW-ISO-002, C-C-COW-ISO-003…",
-     "where": ""
-    },
-    {
-     "rule": "G9",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Controls appendix and body differ (appendix only: C-C-COW-ISO-001, C-C-COW-ISO-002, C-C-COW-ISO-003, C-C-COW-ISO-004, C-C-COW-ISO-005, C-C-COW-ISO-006, C-C-COW-ISO-007, C-C-COW-ISO-008, C-C-COW-ISO-009, C-C-COW-ISO-010; body only: -)",
-     "where": ""
-    },
-    {
-     "rule": "G15",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "3 table(s) with the header split one letter per column (damaged table)",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 22,
-    "warnings": 6
-   }
-  },
-  {
-   "file": "ACE-MNT-PRA-001_Equipment_Criticality_and_SCE_Maintenance_Practice_RevA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-MNT-PRA-001",
-    "title": "Equipment Criticality and Safety-Critical Element Maintenance Practice",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "MNT",
-    "type": "PRA",
-    "headings": 14,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 0,
-    "controls": [],
-    "parent": "ACE-MNT-STD-001 Maintenance Management Standard",
-    "declaredPlanned": [
-     "ACE-MNT-PRS-001",
-     "ACE-MNT-PRS-002",
-     "ACE-MNT-WIN-001-PAP"
-    ],
-    "references": [
-     "ACE-MNT-STD-001",
-     "ACE-OMS-MAN-001",
-     "ACE-OMS-STD-002",
-     "ACE-MNT-PRS-001",
-     "ACE-MNT-PRS-002",
-     "ACE-MNT-WIN-001-PAP"
-    ],
-    "sizeKB": 133,
-    "plannedRefs": [
-     "ACE-MNT-PRS-001",
-     "ACE-MNT-PRS-002",
-     "ACE-MNT-WIN-001-PAP"
-    ]
-   },
-   "findings": [
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.DocumentId empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Title empty; Fix will set 'Equipment Criticality and Safety-Critical Element Maintenance Practice'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.DocumentType empty; Fix will set 'Practice'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Level empty; Fix will set '2'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Revision empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Status empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.Author has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.DocumentOwner has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ProcessOwner empty; Fix will set 'Not applicable'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.PrimaryFunction has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Framework empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.TitleOMSTags empty; Fix will set '6.4, 6.5, 8.2'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Classification empty; Fix will set 'Internal'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "ODS.Applicability has no value anywhere in the document",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.ReviewInterval empty; Fix will set 'Three years; earlier if triggered'",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.Parent empty; value available in the document",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Word built-in keywords is 'Standard Practice; Draft Revision A; ONE; OMS', should be '6.4, 6.5, 8.2'",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "1 Purpose and scope"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "2 Roles and authority"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "3 Equipment hierarchy and criticality"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "4 Criticality method and reassessment"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "5 Safety-Critical Elements and performance standards"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "6 Maintenance strategy selection"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "7 Work order priority, backlog and planning"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "8 SCE overdue, impairment, bypass and deviation"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "9 Failure data, records and systems"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "10 Performance, verification and process interfaces"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "11 Implementing processes and procedures"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Criticality selection matrix"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix B — Processes and procedures implementing this Prac"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix C — Controls established by this Practice"
-    },
-    {
-     "rule": "G9",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "Controls appendix and body differ (appendix only: C-MNT-001, C-MNT-002, C-MNT-003, C-MNT-004, C-MNT-005, C-MNT-006, C-MNT-007, C-MNT-008, C-MNT-009, C-MNT-010; body only: -)",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 33,
-    "warnings": 3
-   }
-  },
-  {
-   "file": "ACE-OPS-PRA-001_Operating_Envelopes_and_Integrity_Operating_Windows_Practice_RevA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-OPS-PRA-001",
-    "title": "Operating Envelopes and Integrity Operating Windows Practice",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "OPS",
-    "type": "PRA",
-    "headings": 14,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 39,
-    "controls": [
-     "C-OPS-001",
-     "C-OPS-002",
-     "C-OPS-003",
-     "C-OPS-004",
-     "C-OPS-005",
-     "C-OPS-006",
-     "C-OPS-007",
-     "C-OPS-008",
-     "C-OPS-009",
-     "C-OPS-010",
-     "C-OPS-011",
-     "C-OPS-012",
-     "C-OPS-013",
-     "C-OPS-014",
-     "C-OPS-015",
-     "C-OPS-016",
-     "C-OPS-017",
-     "C-OPS-018",
-     "C-OPS-019",
-     "C-OPS-020",
-     "C-OPS-021",
-     "C-OPS-022",
-     "C-OPS-023",
-     "C-OPS-024",
-     "C-OPS-025",
-     "C-OPS-026",
-     "C-OPS-027",
-     "C-OPS-028",
-     "C-OPS-029",
-     "C-OPS-030",
-     "C-OPS-031",
-     "C-OPS-032",
-     "C-OPS-033",
-     "C-OPS-034",
-     "C-OPS-035",
-     "C-OPS-036",
-     "C-OPS-037",
-     "C-OPS-038",
-     "C-OPS-039"
-    ],
-    "parent": "ACE-OPS-STD-001 Operating Envelopes and Operating Limits Standard (planned)",
-    "declaredPlanned": [
-     "ACE-OPS-PRS-001"
-    ],
-    "references": [
-     "ACE-OPS-STD-001",
-     "ACE-OMS-MAN-001",
-     "ACE-MOC-PRC-001",
-     "ACE-OPS-PRS-001",
-     "ACE-INC-PRS-001"
-    ],
-    "sizeKB": 136,
-    "plannedRefs": [
-     "ACE-OPS-PRS-001"
-    ]
-   },
-   "findings": [
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.IssueDate missing",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.EffectiveDate missing",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 1.7",
-     "where": "Document control"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 1.7",
-     "where": "Revision history"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 7.1",
-     "where": "Document map"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Purpose, scope and parent Standard"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Roles and technical authority"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Limit hierarchy and classification"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Establishing and validating limits"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Registers, control-system integration and monitoring"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Excursion response and escalation"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Change, review and assurance"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Records and data quality"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Implementing processes"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Example limits (illustrative, not operating set"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix B — Limit review flow"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Limits are nested; lower-level targets never override an upper-level s"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Each limit shall be recorded in the Operating Limits Register with a u"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Excursions are assessed by limit class, magnitude, duration, trend and"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Operating limits may be changed only through ACE-MOC-PRC-001. The MOC "
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-001 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-002 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-003 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-004 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-005 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-006 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-007 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-008 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-009 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-010 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-011 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-012 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-013 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-014 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-015 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-016 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-017 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-018 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-019 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-020 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-021 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-022 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-023 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-024 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-025 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-026 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-027 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-028 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-029 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-030 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-031 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-032 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-033 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-034 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-035 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-036 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-037 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-038 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-OPS-039 as plain text",
-     "where": "Operating limits are technically based, classified, approved"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "39 control paragraphs have identical text — placeholders, not real controls",
-     "where": ""
-    },
-    {
-     "rule": "G11",
-     "severity": "warning",
-     "fix": "manual",
-     "msg": "References to unknown documents: ACE-INC-PRS-001",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 62,
-    "warnings": 3
-   }
-  },
-  {
-   "file": "ACE-WEL-PRA-001_Well_Barriers_and_Well_Handover_Practice_RevA.docx",
-   "folder": "samples/lite",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "FAIL",
-   "facts": {
-    "docId": "ACE-WEL-PRA-001",
-    "title": "Well Barriers and Well Handover Practice",
-    "revision": "A",
-    "status": "Draft",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "LITE",
-    "system": "WEL",
-    "type": "PRA",
-    "headings": 15,
-    "tagControls": 0,
-    "bookmarks": [],
-    "binding": 39,
-    "controls": [
-     "C-WEL-001",
-     "C-WEL-002",
-     "C-WEL-003",
-     "C-WEL-004",
-     "C-WEL-005",
-     "C-WEL-006",
-     "C-WEL-007",
-     "C-WEL-008",
-     "C-WEL-009",
-     "C-WEL-010",
-     "C-WEL-011",
-     "C-WEL-012",
-     "C-WEL-013",
-     "C-WEL-014",
-     "C-WEL-015",
-     "C-WEL-016",
-     "C-WEL-017",
-     "C-WEL-018",
-     "C-WEL-019",
-     "C-WEL-020",
-     "C-WEL-021",
-     "C-WEL-022",
-     "C-WEL-023",
-     "C-WEL-024",
-     "C-WEL-025",
-     "C-WEL-026",
-     "C-WEL-027",
-     "C-WEL-028",
-     "C-WEL-029",
-     "C-WEL-030",
-     "C-WEL-031",
-     "C-WEL-032",
-     "C-WEL-033",
-     "C-WEL-034",
-     "C-WEL-035",
-     "C-WEL-036",
-     "C-WEL-037",
-     "C-WEL-038",
-     "C-WEL-039"
-    ],
-    "parent": "ACE-WEL-STD-001 Well Integrity Management Standard (planned)",
-    "declaredPlanned": [
-     "ACE-WEL-PRS-001",
-     "ACE-WEL-PRS-002"
-    ],
-    "references": [
-     "ACE-WEL-STD-001",
-     "ACE-OMS-MAN-001",
-     "ACE-WEL-PRS-001",
-     "ACE-WEL-PRS-002",
-     "ACE-MOC-PRC-001"
-    ],
-    "sizeKB": 137,
-    "plannedRefs": [
-     "ACE-WEL-PRS-001",
-     "ACE-WEL-PRS-002"
-    ]
-   },
-   "findings": [
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.IssueDate missing",
-     "where": ""
-    },
-    {
-     "rule": "G3",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Property ODS.EffectiveDate missing",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show the document number",
-     "where": ""
-    },
-    {
-     "rule": "G4",
-     "severity": "warning",
-     "fix": "auto",
-     "msg": "Header/footer does not show revision A",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Title paragraph has no doc_title bookmark",
-     "where": ""
-    },
-    {
-     "rule": "G5",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "No title tag control ODS.OMSTags@doc_title",
-     "where": ""
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 1.7",
-     "where": "Document control"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 1.7",
-     "where": "Revision history"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Standard heading has no tag line; Fix adds OMS 7.1",
-     "where": "Document map"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Purpose, scope and parent Standard"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Roles and technical authority"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Barrier philosophy and well states"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Barrier element acceptance and verification"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Well integrity categories and response"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Annulus pressure management"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Well handover and return to Wells"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Unmanned platform and land-well application"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Records, performance and assurance"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Implementing processes and procedures"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix A — Well barrier decision flow"
-    },
-    {
-     "rule": "G6",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Tag line is plain text (LITE)",
-     "where": "Appendix B — Reference basis"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Barrier elements are accepted against a defined function, design envel"
-    },
-    {
-     "rule": "G7",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "'shall' in Normal paragraph",
-     "where": "Chenet B and Sapodilla C are normally unmanned and accessed by boat. B"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-001 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-002 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-003 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-004 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-005 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-006 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-007 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-008 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-009 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-010 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-011 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-012 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-013 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-014 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-015 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-016 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-017 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-018 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-019 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-020 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-021 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-022 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-023 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-024 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-025 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-026 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-027 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-028 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-029 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-030 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-031 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-032 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-033 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-034 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-035 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-036 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-037 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-038 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "auto",
-     "msg": "Control ID(s) C-WEL-039 as plain text",
-     "where": "Well barrier envelopes, elements, verification, category, pr"
-    },
-    {
-     "rule": "G9",
-     "severity": "error",
-     "fix": "manual",
-     "msg": "39 control paragraphs have identical text — placeholders, not real controls",
-     "where": ""
-    }
-   ],
-   "counts": {
-    "errors": 61,
-    "warnings": 2
-   }
-  },
-  {
-   "file": "ACE-DOC-PRA-999_ONE_Golden_Sample_Practice_Rev01.docx",
-   "folder": "protocol/samples",
-   "engine": "1.0.0",
-   "protocol": "1.0.0",
-   "outcome": "PASS",
-   "facts": {
-    "docId": "ACE-DOC-PRA-999",
-    "title": "ONE Golden Sample Practice",
-    "revision": "01",
-    "status": "Approved",
-    "framework": "IOGP Report 510 (2014); ACE-OMS-MAN-001 Rev 04",
-    "legacy": false,
-    "format": "STRICT",
-    "system": "DOC",
-    "type": "PRA",
-    "headings": 14,
-    "tagControls": 15,
-    "bookmarks": [
-     "doc_title",
-     "front_document_control",
-     "front_revision_history",
-     "front_approval",
-     "front_document_map",
-     "ACE_DOC_PRA_999_H001",
-     "ACE_DOC_PRA_999_H002",
-     "ACE_DOC_PRA_999_H003",
-     "ACE_DOC_PRA_999_H004",
-     "ACE_DOC_PRA_999_H005",
-     "ACE_DOC_PRA_999_H006",
-     "ACE_DOC_PRA_999_H007",
-     "ACE_DOC_PRA_999_H008",
-     "ACE_DOC_PRA_999_H009",
-     "ACE_DOC_PRA_999_H010"
-    ],
-    "binding": 6,
-    "controls": [
-     "C-DOC-901",
-     "C-DOC-902"
-    ],
-    "parent": "ACE-DOC-STD-002",
-    "declaredPlanned": [
-     "ACE-BPM-PRS-001"
-    ],
-    "references": [
-     "ACE-DOC-STD-002",
-     "ACE-OMS-MAN-001",
-     "ACE-DOC-PRC-001",
-     "ACE-BPM-PRS-001",
-     "ACE-RSK-REG-002"
-    ],
-    "sizeKB": 108,
-    "plannedRefs": [
-     "ACE-BPM-PRS-001",
-     "ACE-RSK-REG-002"
-    ]
-   },
-   "findings": [],
-   "counts": {
-    "errors": 0,
-    "warnings": 0
    }
   }
  ]
