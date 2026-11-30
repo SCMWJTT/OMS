@@ -244,18 +244,16 @@ Paste pictures straight into the document (Home > Paste, or Insert > Pictures) a
 
 ## 8 Part E: Pictures in controlled documents
 
-Authors put pictures, diagrams and tables in their Word documents as normal. **ONE takes the pictures out of the Word file by itself every time the site builds.** Nobody extracts, renames or uploads picture files: push the new revision of the Word document, and its pictures appear in the library.
+Pictures in controlled documents follow the **ONE Illustration Standard** (`standards/illustrations/`). In short:
 
-For a picture to show well:
-
-1. **Paste it as a picture** (PNG or JPG), in line with the text, **not inside a table**.
-2. Put a line in the **Caption** style directly under it (Word: References > Insert Caption). The caption becomes the label of the collapsed figure in ONE.
-3. Add **alt text** (right-click the picture > View Alt Text) for readers who cannot see it.
-4. **Word drawings, SmartArt and charts** are not pictures and cannot be shown on the web. Convert them before issue: select, copy, then Paste Special > Picture (PNG). Until then ONE shows "Figure available in the Word document".
+1. **Diagrams and charts go inside the Word file as SVG** (vector), in line with the text at full text width, with a numbered caption below (*Figure n*) and alt text. ONE takes them out of the Word file by itself at every build and shows the SVG; nobody extracts or uploads anything.
+2. **Photographs stay outside the Word file.** The document holds the standard placeholder named `IMAGE-NNNN`. The photograph is saved as `finals/images/IMAGE-NNNN.jpg` and listed in `finals/images/image_register.csv`. At the next build ONE shows the photograph where the placeholder is, with the same caption and number. Until then the placeholder shows.
+3. **Tables** carry a numbered caption above (*Table n*).
+4. **Word drawings, SmartArt and embedded charts** are not used. Convert them to SVG before issue. Until then ONE shows "Figure available in the Word document".
 
 In the library reader every figure and every table opens **collapsed**, as a single bar with its caption, so the text reads cleanly. Click a bar to open it; use "Open all figures and tables" to open them all.
 
-No change to the ONE Word template is needed. The ONE Document Standard should add rules 1 to 4 above at its next revision.
+The ONE Document Standard (section 9A) and the draft ACE-DOC-STD-002 Rev 02 (section 10) carry these rules.
 
 ## 9 Part F: Process data
 
@@ -282,6 +280,7 @@ Data packs: 60 KPIs, 60 history files, 4,216 rows, 46 targets: OK
 Highlights: 6 files read, 0 problems
 News: 9 stories read (8 Markdown, 1 Word), 11 pictures, 0 problems
 Document pictures: 4 found in 1 document, 2 shown, 2 skipped (cover)
+Photograph slots: 30 in documents, 4 filled from finals/images, 26 still showing the placeholder
 ```
 
 A problem names the file and the fix ("company/news/2026-11-20-pig-run.md: importance must be 1, 2 or 3"). That file is left out of the site; the rest of the site builds.

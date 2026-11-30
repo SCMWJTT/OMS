@@ -222,6 +222,15 @@ Only mark something as a control if the old document makes it an obligation. Do 
 - **Other company documents:** cite by number, e.g. `ACE-COW-STD-001`, with a section if useful: `ACE-COW-STD-001 §4.2`. Keep references to documents that are not yet issued; list them in the conversion note.
 - **External standards:** number and title only, e.g. "API 510 Pressure Vessel Inspection Code". Do not reproduce their text.
 
+## 9A. Figures, tables and photographs
+
+Full rules: **ONE Illustration Standard** (`standards/illustrations/ONE_Illustration_Standard.md`).
+
+- **Captions:** number every figure and every content table the Word way (References > Insert Caption): *Figure 1*, *Table 1*… in document order, in the **Caption** style. Figure captions go **below** the figure, table captions **above** the table. Format: `Figure 3. Sentence case description`. Do not number the cover, document control, revision, approval or document map tables.
+- **Only vector graphics in the Word file.** Diagrams and charts are inserted as **SVG** (Insert > Pictures > .svg), in line with the text, at full text width, with alt text. No pasted screenshots of diagrams, no Word shapes, SmartArt or embedded charts.
+- **No photographs in the Word file.** Where a photograph helps, insert the standard placeholder (`IMAGE-NNNN`) and add a row to `finals/images/image_register.csv` with the brief. The photograph itself is saved as `finals/images/IMAGE-NNNN.jpg`; ONE shows it in place of the placeholder.
+- **A figure only shows what the text says.** No requirement lives only in a figure; values in a figure match the text exactly.
+
 ---
 
 ## 10. Things that must not happen
@@ -233,6 +242,8 @@ Only mark something as a control if the old document makes it an obligation. Do 
 - Content controls from the template are deleted.
 - Tracked changes or comments are left in the file.
 - Images are linked from outside the file instead of embedded.
+- A photograph, screenshot or raster copy of a diagram is pasted into the Word file (use SVG for diagrams and an IMAGE-NNNN placeholder for photographs).
+- A figure or content table has no numbered caption.
 
 ---
 
@@ -258,6 +269,7 @@ Hand back a short note with the document. Use these headings:
 - [ ] Every control is an ODS.RiskControl paragraph with a Control ID, and listed in Appendix A.
 - [ ] Roles use the exact titles in Appendix C; no names of people in the text.
 - [ ] Every requirement, value and precaution from the old document is still there.
+- [ ] Every figure and content table has a numbered caption (Figure n below, Table n above); diagrams are SVG; photographs are IMAGE-NNNN placeholders listed in the image register.
 - [ ] Conversion note written.
 
 ---

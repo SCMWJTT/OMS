@@ -8,7 +8,8 @@ ONE's own standards: how ONE content, visuals and data are made. Each standard h
 | `icons/` | **ONE Icon Standard** and the icon registry (`one-icons.json`) used by every diagram and chart | v1.0 |
 | `process-data/` | **ONE Process Data Requirement**: the records ONE needs about a process to draw and measure it | v1.0 |
 | `data/` | **ONE Data Standard**: KPIs (one file per KPI), targets with their basis, highlights, news, pictures in documents | v1.0 |
+| `illustrations/` | **ONE Illustration Standard**: figure and table numbering, the ONE diagram theme (`one-diagram-theme.json`), the drawing kit and each document's diagram scripts; photograph placeholders and the image register in `finals/images/` | v1.0 |
 
-Room to extend, one folder each: `diagrams/` (layout and drawing rules for maps), `charts/` (chart types and colour use), `colour/` (if the colour rules outgrow the icon standard).
+Room to extend, one folder each: `colour/` (if the colour rules outgrow the icon and illustration standards). Diagram and chart rules for documents now live in `illustrations/`; drawing rules for the portal's own process maps can join it or take their own folder.
 
 The document publishing rules stay in `protocol/` (ONE Document Standard and its engine).

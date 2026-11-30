@@ -176,7 +176,11 @@ The model file format is defined in ACE-BPM-PRA-002 (draft schema in the Handove
 
 - **[R]** References to ACE documents shall use the full number and title on first use. Section references shall use `ACE-SSS-TTT-NNN §x.y`.
 - **[R]** Figures shall be embedded, not linked, with alt text.
-- Tables use the ODS table styles. No "shall" in cells (Section 7).
+- **[R]** Every figure and every content table shall carry a numbered caption in the Caption style using a Word SEQ field: *Figure n* below the figure, *Table n* above the table, numbered in document order. Front-matter tables are not numbered.
+- **[R]** Diagrams and charts shall be inserted as vector graphics (SVG), in line with the text at full text width. Raster copies of diagrams, Word shapes, SmartArt and embedded charts shall not be used.
+- **[R]** Photographs shall not be embedded in controlled documents. A photograph slot shall be the standard ONE placeholder named `IMAGE-NNNN`, registered in `finals/images/image_register.csv`; the photograph is held as `finals/images/IMAGE-NNNN.jpg` and shown by ONE in place of the placeholder.
+- **[R]** A figure shall only show what the text states; no requirement shall exist only in a figure.
+- Diagrams follow the ONE diagram theme and the ONE Illustration Standard (`standards/illustrations/`). Tables use the ODS table styles. No "shall" in cells (Section 7).
 
 ## 11. Publishing gateway  *(OMS 7.4, 9.5)*
 
@@ -236,8 +240,9 @@ The **dashboard** animates the history from issue and effective dates and revisi
 
 - **[R]** Superseded revisions shall be moved to `superseded/`, never deleted.
 - **[R]** Only the current template shall be kept in `templates/`.
+- **[R]** Photographs for controlled documents shall be kept in `finals/images/` under their slot ID, with the image register (`image_register.csv`) as the master list. The source of each diagram shall be kept in `standards/illustrations/figures/`.
 
 ---
 
 ### Appendix A: Gateway quick checklist for authors
-Template v5 · control table complete · built-in Title/Subject/Tags · `doc_title` intact · tag lines on every heading · "shall" only in binding styles · Control IDs from your block · parent set · implementing processes listed · names from `ACE_People.csv` · run `quick.py` · close Word before uploading.
+Template v5 · control table complete · built-in Title/Subject/Tags · `doc_title` intact · tag lines on every heading · "shall" only in binding styles · Control IDs from your block · parent set · implementing processes listed · names from `ACE_People.csv` · figures and tables captioned (Figure n / Table n) · diagrams SVG · photographs as IMAGE-NNNN placeholders · run `quick.py` · close Word before uploading.
