@@ -48,6 +48,8 @@
 #detail { margin-bottom: 18px; border-left: 4px solid var(--teal); }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .pgrid { margin-bottom: 18px; align-items: start; }
+.grid2.pgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; } /* engage.css also defines .pgrid */
+@media (max-width: 1100px) { .grid2.pgrid { grid-template-columns: minmax(0, 1fr); } }
 .pkpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .pkpi { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; border-top: 4px solid var(--line); }
 .pkpi.good { border-top-color: var(--eff); } .pkpi.bad { border-top-color: var(--fail); }
@@ -108,6 +110,7 @@
 .ptile2 b { display: block; font-size: 22px; font-weight: 600; line-height: 1.1; } .ptile2 span { font-size: 12px; color: var(--ink-2); }
 .ptile2.good { border-top-color: var(--eff); } .ptile2.bad { border-top-color: var(--fail); }
 .ptile2.conf-high { border-top-color: var(--eff); } .ptile2.conf-medium { border-top-color: #E0AE2E; } .ptile2.conf-low { border-top-color: var(--fail); }
+.ptile2.design { border-top-color: #7D9CB0; background: #F1F5F8; } .ptile2.design span { line-height: 1.35; } .pc-figs .design { background: #F1F5F8; } .pc-figs .design b { color: #2F6F8F; }
 /* lens bar */
 .lensbar { display: flex; flex-wrap: wrap; gap: 6px; }
 .lensbar button { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px; padding: 5px 11px 5px 6px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }

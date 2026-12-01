@@ -1,0 +1,867 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-OPS-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Operating Limit Management Process",
+ "summary": "Keeps the plant inside its safe operating limits and integrity operating windows. Two routes share one model: an excursion is answered by the control room, logged and reviewed for cause (and reported as an incident if critical or repeated); a new or changed limit gets a technical basis, integrity input and approval before the register and control-system settings change. Every case meets the quarterly limit review.",
+ "character": "mixed",
+ "apqc": {
+  "l1": "3 Deliver Physical Products",
+  "l2": "3.3 Operate within limits",
+  "l3": "Operating Limit Management Process"
+ },
+ "owner": "Michelle de Verteuil — Process Engineering Lead",
+ "function": "Engineering & Projects",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_OPERATING_LIMITS",
+  "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-OPS-PRA-001",
+ "oms_tags": [
+  "6.3",
+  "5.4"
+ ],
+ "objectives": [
+  "OBJ-26-02",
+  "OBJ-26-03",
+  "OBJ-25-05"
+ ],
+ "ledger": "BPM-LOG-ACE-OPS-PRS-001",
+ "case_label": "limit case",
+ "cycle": {
+  "name": "Limit review cycle",
+  "from": "S14",
+  "to": "S01",
+  "label": "Quarterly review finds a limit to change",
+  "period": "Quarterly"
+ },
+ "sipoc": {
+  "suppliers": [
+   "Control room",
+   "Process engineering",
+   "Integrity",
+   "MOC"
+  ],
+  "inputs": [
+   "Alarms and trends",
+   "Design data",
+   "Damage mechanisms"
+  ],
+  "process": [
+   "Trigger",
+   "Respond",
+   "Review",
+   "Propose",
+   "Approve",
+   "Update",
+   "Quarterly review"
+  ],
+  "outputs": [
+   "Approved limits",
+   "Excursion records",
+   "DCS settings",
+   "Incident reports"
+  ],
+  "customers": [
+   "Control room",
+   "Area Authority",
+   "Incident Reporting",
+   "Integrity"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Control Room Operator",
+   "role_id": "OPS-30",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Operations Engineer",
+   "role_id": "OPS-22",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Integrity Engineer",
+   "role_id": "OPS-17",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Process Engineering TA",
+   "role_id": "ENP-12",
+   "function": "ENP"
+  },
+  {
+   "id": "L5",
+   "role": "I&C Engineer",
+   "role_id": "ENP-18",
+   "function": "ENP"
+  },
+  {
+   "id": "L6",
+   "role": "Offshore Installation Manager",
+   "role_id": "OPS-08",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L2",
+   "type": "start",
+   "name": "Excursion recorded or limit change proposed",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L2",
+   "type": "xor",
+   "name": "What started it?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.05,
+     0.1,
+     0.25
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S03",
+     "label": "Excursion",
+     "p": 0.7
+    },
+    {
+     "to": "S08",
+     "label": "New or changed limit",
+     "p": 0.3
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1
+  },
+  {
+   "id": "S03",
+   "lane": "L1",
+   "type": "task",
+   "name": "Respond and bring back inside the limit",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H006",
+    "ACE-OPS-STD-001#ACE_OPS_STD_001_H607"
+   ],
+   "controls": [
+    "C-OPS-006"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.5,
+     2
+    ],
+    "wait_h": 0,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "st.working",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L1",
+   "type": "task",
+   "name": "Log the excursion",
+   "value": "BVA",
+   "outputs": [
+    "Excursion log entry"
+   ],
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H006"
+   ],
+   "controls": [
+    "C-OPS-011"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 2,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "data.reading",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L2",
+   "type": "task",
+   "name": "Review cause and impact",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H006",
+    "ACE-OPS-STD-001#ACE_OPS_STD_001_H607"
+   ],
+   "controls": [
+    "C-OPS-008",
+    "C-OPS-012"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "mo.finding",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Critical, sustained or repeat?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "Report",
+     "p": 0.2
+    },
+    {
+     "to": "S13",
+     "label": "No",
+     "p": 0.8
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L6",
+   "type": "task",
+   "name": "Report as an incident and notify",
+   "value": "BVA",
+   "outputs": [
+    "Incident report"
+   ],
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H006"
+   ],
+   "controls": [
+    "C-OPS-007"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 8,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "mo.incident",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L2",
+   "type": "task",
+   "name": "Propose the limit with its technical basis",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H004",
+    "ACE-OPS-STD-001#ACE_OPS_STD_001_H604"
+   ],
+   "controls": [
+    "C-OPS-002",
+    "C-OPS-003"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "mo.requirement",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L3",
+   "type": "task",
+   "name": "Integrity input on damage mechanisms",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H004"
+   ],
+   "controls": [
+    "C-OPS-001"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "rec.review",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L4",
+   "type": "task",
+   "name": "Review and approve the limit",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H004",
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H007"
+   ],
+   "controls": [
+    "C-OPS-002",
+    "C-OPS-009"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_OPERATING_LIMITS",
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 96,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "flow.approval",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Approved?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S12",
+     "label": "Approved",
+     "p": 0.85
+    },
+    {
+     "to": "S08",
+     "label": "Rework the basis",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L5",
+   "type": "task",
+   "name": "Update the register and control-system settings",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H005",
+    "ACE-OPS-STD-001#ACE_OPS_STD_001_H605"
+   ],
+   "controls": [
+    "C-OPS-004",
+    "C-OPS-005"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "data.register",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A07",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L2",
+   "type": "task",
+   "name": "Review limits quarterly",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OPS-PRA-001#ACE_OPS_PRA_001_H007",
+    "ACE-OPS-STD-001#ACE_OPS_STD_001_H608"
+   ],
+   "controls": [
+    "C-OPS-010"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 240,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S14"
+   ],
+   "icon": "flow.cycle",
+   "element": 10,
+   "target_days": 45,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "lane": "L2",
+   "type": "end",
+   "name": "Limit confirmed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S04",
+   "to": "S05",
+   "type": "information",
+   "carries": "Excursion log and trends"
+  },
+  {
+   "from": "S07",
+   "to": "ACE-INC-PRS-001",
+   "type": "information",
+   "carries": "Incident report"
+  },
+  {
+   "from": "S10",
+   "to": "ACE-MOC-PRS-001",
+   "type": "information",
+   "carries": "Limit change through MOC"
+  },
+  {
+   "from": "S12",
+   "to": "S13",
+   "type": "information",
+   "carries": "Updated register"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from trigger to confirmed limit (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 45 days",
+   "threshold": 45,
+   "better": "down"
+  },
+  {
+   "name": "Limit changes approved right first time",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 85%",
+   "threshold": 85,
+   "better": "up"
+  },
+  {
+   "name": "Excursions that were critical, sustained or repeat",
+   "family": "other",
+   "type": "lagging",
+   "measure": "branch_rate",
+   "target": "≤ 20%",
+   "threshold": 20,
+   "better": "down",
+   "step": "S06",
+   "branch": "Report"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "An unreviewed excursion or a pending limit change leaves a small daily chance of integrity damage. The cost of each open day is that chance times the cost of the damage.",
+  "delay_key": "OPS_LIMIT_DAY",
+  "keys": [
+   "OPS_LIMIT_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-OPS-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 80,
+  "rates_per_h": {
+   "L1": 12,
+   "L2": 21,
+   "L3": 21,
+   "L4": 42,
+   "L5": 21,
+   "L6": 42
+  }
+ },
+ "due_days": 60,
+ "stages": [
+  {
+   "id": "trigger",
+   "name": "Trigger",
+   "icon": "flow.decision",
+   "element": 6,
+   "steps": [
+    "S01",
+    "S02"
+   ],
+   "summary": "A case starts from an excursion on the plant or a proposal to change a limit."
+  },
+  {
+   "id": "excursion",
+   "name": "Respond to excursion",
+   "icon": "st.working",
+   "element": 6,
+   "steps": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+   ],
+   "summary": "The control room brings the process back, logs it, and the engineer reviews cause and impact."
+  },
+  {
+   "id": "change",
+   "name": "Set or change a limit",
+   "icon": "mo.requirement",
+   "element": 6,
+   "steps": [
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "summary": "A new limit gets a technical basis, integrity input and approval before the register and DCS change."
+  },
+  {
+   "id": "review",
+   "name": "Review",
+   "icon": "flow.cycle",
+   "element": 10,
+   "steps": [
+    "S13",
+    "S14"
+   ],
+   "summary": "Every case meets the quarterly limit review."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Operating limit register",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "Excursion log",
+   "icon": "data.reading",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A03",
+   "name": "Integrity operating window data",
+   "icon": "data.dataset",
+   "system": "sys.rbi"
+  },
+  {
+   "id": "A04",
+   "name": "Incident report",
+   "icon": "mo.incident",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A05",
+   "name": "Limit technical basis",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "MOC record",
+   "icon": "rec.moc",
+   "system": "sys.moc"
+  },
+  {
+   "id": "A07",
+   "name": "DCS alarm and trip settings",
+   "icon": "data.meter",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A08",
+   "name": "Operating Limits Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-OPS-PRA-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-OPS-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "events",
+   "per_month": 6.5,
+   "from": "IOW excursions (KPI IOW-EXC plus non-critical windows)",
+   "plus": [
+    "limit proposals from MOC and the quarterly review about 2 a month",
+    "excursions rise as control_health falls and with campaigns"
+   ]
+  },
+  "branches": {
+   "S06": {
+    "label": "Report",
+    "rises_with": [
+     "control_health",
+     "asset_condition"
+    ]
+   },
+   "S11": {
+    "label": "Rework the basis",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   },
+   "S02": {
+    "label": "Excursion",
+    "rises_with": [
+     "control_health",
+     "fatigue"
+    ]
+   }
+  },
+  "waits": {
+   "S05": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S10": {
+    "reason": "approval",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S13": {
+    "reason": "batch"
+   },
+   "S12": {
+    "reason": "window"
+   }
+  },
+  "outcomes": {
+   "S06:Report": [
+    "starts ACE-INC-PRS-001"
+   ],
+   "S10": [
+    "raises an MOC in ACE-MOC-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:IOW-EXC",
+   "KPI:ALARM-RATE",
+   "register:INC-REG-001_events"
+  ]
+ },
+ "learning": {
+  "steady": "Few excursions, most minor; limit changes approved first time; quarterly review on time.",
+  "drifting": "Excursions grow and are normalised: S06 'Report' share falls even as excursions rise; review at S05 slips; C-OPS-012 stays degraded.",
+  "recovery": "Reported share at S06 jumps; more limit changes through MOC; TA queue (S10) grows then clears.",
+  "cost_cutting": "Engineer reviews (S05) wait longer; quarterly review skipped or late.",
+  "growth": "New facilities bring new limits; S08 to S12 volume up; TA lane is the gap."
+ }
+}

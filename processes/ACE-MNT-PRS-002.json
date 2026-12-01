@@ -1,0 +1,802 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-MNT-PRS-002",
+ "revision": "01",
+ "status": "Approved",
+ "title": "SCE Deviation Process",
+ "summary": "When a safety-critical element cannot be maintained, tested or restored on time, the gap is raised as a deviation: the risk is assessed, the Technical Authority endorses safeguards, the right level accepts the risk, crews are told, and the element is restored and verified before the deviation closes. Deviations are temporary by policy, so extensions are the warning sign.",
+ "character": "information",
+ "apqc": {
+  "l1": "4 Maintain Assets",
+  "l2": "4.3 Manage safety-critical element deviations",
+  "l3": "SCE Deviation Process"
+ },
+ "owner": "Marc Gomes — Maintenance & Integrity Manager",
+ "function": "Operations",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-RSK-POL-001#COM_DEVIATIONS",
+  "ACE-LDR-POL-001#COM_ASSET_INTEGRITY",
+  "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-MNT-PRA-001",
+ "oms_tags": [
+  "6.4",
+  "6.5",
+  "2.6"
+ ],
+ "objectives": [
+  "OBJ-26-06",
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-MNT-PRS-002",
+ "case_label": "deviation",
+ "sipoc": {
+  "suppliers": [
+   "Maintenance Planning",
+   "SCE testing",
+   "Inspection"
+  ],
+  "inputs": [
+   "Overdue or failed SCE task",
+   "Performance standard",
+   "Risk matrix"
+  ],
+  "process": [
+   "Raise",
+   "Assess",
+   "Endorse",
+   "Accept",
+   "Operate impaired",
+   "Restore",
+   "Close"
+  ],
+  "outputs": [
+   "Accepted deviation with safeguards",
+   "Impairment notice",
+   "Restored SCE"
+  ],
+  "customers": [
+   "Offshore Installation Manager",
+   "Crews",
+   "Regulator (on request)",
+   "Risk and Control Review"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Maintenance Superintendent (requester)",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Process Safety Engineer",
+   "role_id": "HSE-16",
+   "function": "HSE"
+  },
+  {
+   "id": "L3",
+   "role": "SCE Technical Authority",
+   "role_id": "ENP-06",
+   "function": "ENP"
+  },
+  {
+   "id": "L4",
+   "role": "Offshore Operations Manager (risk acceptance)",
+   "role_id": "OPS-04",
+   "function": "OPS"
+  },
+  {
+   "id": "L5",
+   "role": "Offshore Installation Manager",
+   "role_id": "OPS-08",
+   "function": "OPS"
+  },
+  {
+   "id": "L6",
+   "role": "Maintenance Planner",
+   "role_id": "OPS-19",
+   "function": "OPS"
+  },
+  {
+   "id": "L7",
+   "role": "E&I Technician",
+   "role_id": "OPS-33",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "SCE task cannot be done by its due date",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Raise the deviation and problem statement",
+   "value": "BVA",
+   "inputs": [
+    "Overdue SCE task",
+    "Performance standard"
+   ],
+   "outputs": [
+    "Deviation request"
+   ],
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_2_1_initiation_and_problem_statem",
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H230"
+   ],
+   "controls": [
+    "C-MNT-007"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 8,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "mo.deviation",
+   "element": 2,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Assess the risk and propose safeguards",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_2_2_assess_the_actual_risk_and_pr",
+    "ACE-OMS-STD-002#sec_4_1_identifying_and_classifying_a"
+   ],
+   "controls": [
+    "C-MNT-003"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "rec.risk_assessment",
+   "element": 5,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Endorse the safeguards (TA)",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_2_3_technical_authority_endorseme"
+   ],
+   "controls": [
+    "C-AIM-010"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     3
+    ],
+    "wait_h": 72,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "rec.review",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Risk accepted?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_3_1_risk_acceptance_and_decision_"
+   ],
+   "commitment": "ACE-RSK-POL-001#COM_DEVIATIONS",
+   "threshold": "ACE-RSK-POL-001#DR_DEVIATION",
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "Accepted",
+     "p": 0.78
+    },
+    {
+     "to": "S03",
+     "label": "More safeguards",
+     "p": 0.12,
+     "loop": "rework",
+     "reason": "information"
+    },
+    {
+     "to": "S10",
+     "label": "Refused: do the work",
+     "p": 0.1
+    }
+   ],
+   "icon": "flow.approval",
+   "element": 2,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L5",
+   "type": "task",
+   "name": "Put safeguards in place and tell the crews",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_3_2_conditions_release_and_commu",
+    "ACE-OMS-STD-002#sec_4_2_operating_with_an_impaired_ba",
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H231"
+   ],
+   "controls": [
+    "C-MNT-008"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 12,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "mo.control",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    },
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L6",
+   "type": "task",
+   "name": "Schedule the restoration",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_4_3_deferrals_overdue_verificati"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 96,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "flow.timer",
+   "element": 6,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L6",
+   "type": "xor",
+   "name": "Ready before expiry?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_5_1_expiry_dates_and_active_perio"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L6"
+   },
+   "branches": [
+    {
+     "to": "S10",
+     "label": "Before expiry",
+     "p": 0.8
+    },
+    {
+     "to": "S09",
+     "label": "Extend",
+     "p": 0.2
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 2,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L4",
+   "type": "task",
+   "name": "Approve an extension",
+   "value": "NVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_5_2_extension_before_expiry"
+   ],
+   "controls": [
+    "C-MNT-007"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "rec.deferral",
+   "element": 2,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L7",
+   "type": "task",
+   "name": "Restore and test the SCE",
+   "value": "VA",
+   "outputs": [
+    "Test record"
+   ],
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_4_4_verification_of_restoration"
+   ],
+   "controls": [
+    "C-MNT-009"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 24,
+    "cost_role": "L7"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "st.effective",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L3",
+   "type": "task",
+   "name": "Verify restoration and close",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-OMS-STD-002#sec_5_4_closure_and_effectiveness_ver"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "rec.certificate",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L3",
+   "type": "end",
+   "name": "Deviation closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Deviation request"
+  },
+  {
+   "from": "S06",
+   "to": "S07",
+   "type": "information",
+   "carries": "Impairment notice to crews"
+  },
+  {
+   "from": "S07",
+   "to": "ACE-MNT-PRS-001",
+   "type": "information",
+   "carries": "Restoration work order"
+  },
+  {
+   "from": "S10",
+   "to": "S11",
+   "type": "information",
+   "carries": "Test record"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from raised to closed deviation (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 30 days",
+   "threshold": 30,
+   "better": "down"
+  },
+  {
+   "name": "Deviations closed before first expiry",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 85%",
+   "threshold": 85,
+   "better": "up"
+  },
+  {
+   "name": "Deviations extended",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 15%",
+   "threshold": 15,
+   "better": "down",
+   "step": "S08",
+   "branch": "Extend"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "While a safety-critical element is impaired, the chance of a major event rises. The cost of each open deviation-day is that added chance times the consequence.",
+  "delay_key": "SCE_DEV_DAY",
+  "keys": [
+   "SCE_DEV_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-MNT-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 60,
+  "rates_per_h": {
+   "L1": 42,
+   "L2": 21,
+   "L3": 42,
+   "L4": 60,
+   "L5": 42,
+   "L6": 21,
+   "L7": 12
+  }
+ },
+ "due_days": 45,
+ "stages": [
+  {
+   "id": "raise",
+   "name": "Raise and assess",
+   "icon": "mo.deviation",
+   "element": 2,
+   "steps": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "summary": "The gap is raised and its real risk assessed with the safeguards that would hold it."
+  },
+  {
+   "id": "accept",
+   "name": "Endorse and accept",
+   "icon": "flow.approval",
+   "element": 2,
+   "steps": [
+    "S04",
+    "S05"
+   ],
+   "summary": "The Technical Authority endorses and the right level accepts the risk, or refuses it."
+  },
+  {
+   "id": "operate",
+   "name": "Operate impaired",
+   "icon": "mo.control",
+   "element": 6,
+   "steps": [
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ],
+   "summary": "Safeguards go in, crews are told, and restoration is scheduled before expiry or extended."
+  },
+  {
+   "id": "restore",
+   "name": "Restore and close",
+   "icon": "st.effective",
+   "element": 6,
+   "steps": [
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "summary": "The element is restored, tested and verified, and the deviation closed."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Deviation record",
+   "icon": "rec.deferral",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A02",
+   "name": "SCE performance standard",
+   "icon": "doc.SPC",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Deviation risk assessment",
+   "icon": "rec.risk_assessment",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Impairment notice",
+   "icon": "rec.generic",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A05",
+   "name": "Restoration work order",
+   "icon": "rec.work_order",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A06",
+   "name": "SCE test record",
+   "icon": "rec.inspection",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A07",
+   "name": "Deviation Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-OMS-STD-002"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-MNT-PRS-002.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "process_outcome",
+   "per_month": 5,
+   "from": "ACE-MNT-PRS-001:S10 Needs deferral",
+   "plus": [
+    "SCE test failures (KPI SCE-FAIL)",
+    "deferral endorsed in ACE-AIM-PRS-001:S04 for SCE items"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "More safeguards",
+    "rises_with": [
+     "culture"
+    ],
+    "falls_with": [
+     "budget_pressure"
+    ]
+   },
+   "S08": {
+    "label": "Extend",
+    "rises_with": [
+     "budget_pressure",
+     "workload",
+     "absence"
+    ]
+   }
+  },
+  "waits": {
+   "S04": {
+    "reason": "approval",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S07": {
+    "reason": "parts",
+    "rises_with": [
+     "budget_pressure"
+    ]
+   },
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S10": {
+    "reason": "window",
+    "rises_with": [
+     "weather",
+     "campaigns"
+    ]
+   }
+  },
+  "outcomes": {
+   "S05:Refused: do the work": [
+    "restoration forced into the plan"
+   ],
+   "S06": [
+    "impairment visible to crews and on the risk register"
+   ]
+  },
+  "feeds": [
+   "KPI:DEV-OPEN",
+   "KPI:SCE-OVERDUE",
+   "register:RSK-REG-002_health"
+  ]
+ },
+ "learning": {
+  "steady": "A handful open at once; most close before first expiry; extensions rare.",
+  "drifting": "More deviations arrive from maintenance deferrals; S08 extensions climb; TA queue (S04) lengthens; deviations start to look permanent.",
+  "recovery": "S05 refusals and 'more safeguards' rise as risk acceptance tightens; open count falls over months.",
+  "cost_cutting": "Approvals at S05 come faster with fewer safeguards sent back; parts waits at S07 grow; extensions rise.",
+  "growth": "More SCEs in scope; TA lane is the capacity gap."
+ }
+}

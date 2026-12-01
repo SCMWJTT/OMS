@@ -1,0 +1,1116 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-COW-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Permit to Work Process",
+ "summary": "Every job that could release energy or hydrocarbons runs under a permit: the work is prepared and checked, isolated where needed, verified in the field and issued, done under monitoring, then handed back and closed. High volume and daily, on every platform and at the CPF. The work party is often a contractor crew, so every hour a permit waits is a crew standing by.",
+ "character": "people",
+ "apqc": {
+  "l1": "3 Deliver Physical Products",
+  "l2": "3.4 Control of work",
+  "l3": "Permit to Work Process"
+ },
+ "owner": "Arjun Gittens — Offshore Operations Manager (Gulf of Paria)",
+ "function": "Operations",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_CONTROL_OF_WORK",
+  "ACE-LDR-POL-001#COM_STOP_WORK",
+  "ACE-LDR-POL-001#COM_PROTECT_PEOPLE"
+ ],
+ "policies_also": [
+  "ACE-CON-POL-001",
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-COW-PRC-001",
+ "oms_tags": [
+  "8.2",
+  "8.1"
+ ],
+ "objectives": [
+  "OBJ-26-01",
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-COW-PRS-001",
+ "case_label": "permit",
+ "sipoc": {
+  "suppliers": [
+   "Maintenance Planning",
+   "Contractors",
+   "Operations"
+  ],
+  "inputs": [
+   "Released work order",
+   "Task risk assessment",
+   "P&IDs and isolation plans"
+  ],
+  "process": [
+   "Prepare",
+   "Isolate",
+   "Verify and issue",
+   "Do the work",
+   "Hand back and close"
+  ],
+  "outputs": [
+   "Completed work",
+   "Closed permit",
+   "Isolation records",
+   "Audit sample"
+  ],
+  "customers": [
+   "Maintenance Planning",
+   "Area Authority",
+   "Audit Planning and Follow-up"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Performing Authority",
+   "role_id": "OPS-37",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Permit Coordinator",
+   "role_id": "OPS-25",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Area Authority",
+   "role_id": "OPS-13",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Isolating Authority and Gas Tester",
+   "role_id": "OPS-42",
+   "function": "OPS"
+  },
+  {
+   "id": "L5",
+   "role": "Contractor work party",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Work order ready to execute",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Prepare permit request and job safety analysis",
+   "value": "BVA",
+   "inputs": [
+    "Released work order",
+    "Task risk assessment"
+   ],
+   "outputs": [
+    "Permit request",
+    "Job safety analysis"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H004",
+    "ACE-COW-STD-001#ACE_COW_STD_001_H209"
+   ],
+   "controls": [
+    "C-COW-001",
+    "C-COW-002"
+   ],
+   "systems": [
+    "Permit system"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 8,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "rec.permit",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "C"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Check request and plan SIMOPS",
+   "value": "BVA",
+   "inputs": [
+    "Permit request"
+   ],
+   "outputs": [
+    "SIMOPS check"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H007",
+    "ACE-COW-STD-001#ACE_COW_STD_001_H225"
+   ],
+   "controls": [
+    "C-COW-003",
+    "C-COW-005"
+   ],
+   "systems": [
+    "Permit system"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 4,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "rec.review",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Isolation needed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S05",
+     "label": "Isolation needed",
+     "p": 0.55
+    },
+    {
+     "to": "S07",
+     "label": "No isolation",
+     "p": 0.45
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "task",
+   "name": "Plan and apply the isolation",
+   "value": "BVA",
+   "inputs": [
+    "P&IDs",
+    "Isolation plan"
+   ],
+   "outputs": [
+    "Isolation certificate",
+    "Lock register"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H003",
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H004",
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H005"
+   ],
+   "controls": [
+    "C-COW-010",
+    "C-COW-011",
+    "C-COW-012",
+    "C-COW-014"
+   ],
+   "systems": [
+    "Permit system"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 6,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "mo.control",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    },
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L4",
+   "type": "task",
+   "name": "Prove isolation and test gas",
+   "value": "BVA",
+   "outputs": [
+    "Gas test record"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H006",
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H005"
+   ],
+   "controls": [
+    "C-COW-004",
+    "C-COW-013"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     1.5
+    ],
+    "wait_h": 2,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "data.reading",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A07",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L3",
+   "type": "task",
+   "name": "Field verify the worksite and issue",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H005",
+    "ACE-COW-STD-001#ACE_COW_STD_001_H213"
+   ],
+   "controls": [
+    "C-COW-001",
+    "C-COW-003"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_CONTROL_OF_WORK",
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     1.5
+    ],
+    "wait_h": 4,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "rec.permit",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A05",
+     "op": "R"
+    },
+    {
+     "a": "A07",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Ready to issue?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H005"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "Issued",
+     "p": 0.9
+    },
+    {
+     "to": "S02",
+     "label": "Not ready",
+     "p": 0.1,
+     "loop": "rework",
+     "reason": "incomplete"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L5",
+   "type": "task",
+   "name": "Do the work under the permit",
+   "value": "VA",
+   "inputs": [
+    "Issued permit",
+    "Job safety analysis"
+   ],
+   "outputs": [
+    "Completed task"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H006",
+    "ACE-COW-STD-001#ACE_COW_STD_001_H233"
+   ],
+   "controls": [
+    "C-COW-006"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     6,
+     12
+    ],
+    "wait_h": 3,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "org.contractor",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Work finished this shift?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "Finished",
+     "p": 0.75
+    },
+    {
+     "to": "S12",
+     "label": "Suspend or extend",
+     "p": 0.25
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L3",
+   "type": "task",
+   "name": "Suspend and hand over the permit",
+   "value": "NVA",
+   "outputs": [
+    "Shift handover record"
+   ],
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H008",
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H008"
+   ],
+   "controls": [
+    "C-COW-007",
+    "C-COW-015"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 10,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "flow.handoff",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A08",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L5",
+   "type": "task",
+   "name": "Resume and finish the work",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H006"
+   ],
+   "controls": [
+    "C-COW-006"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     3,
+     6
+    ],
+    "wait_h": 2,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "org.contractor",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L1",
+   "type": "task",
+   "name": "Make safe and hand back",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H009"
+   ],
+   "controls": [
+    "C-COW-008"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 2,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S14"
+   ],
+   "icon": "flow.handoff",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Isolation to remove?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S15",
+     "label": "Remove isolation",
+     "p": 0.55
+    },
+    {
+     "to": "S16",
+     "label": "No isolation",
+     "p": 0.45
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "lane": "L4",
+   "type": "task",
+   "name": "Remove isolation and restore",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H009",
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H010"
+   ],
+   "controls": [
+    "C-COW-016",
+    "C-COW-017"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 4,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S16"
+   ],
+   "icon": "mo.control",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "lane": "L3",
+   "type": "task",
+   "name": "Close the permit",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H009"
+   ],
+   "controls": [
+    "C-COW-008"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 2,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S17"
+   ],
+   "icon": "rec.permit",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "lane": "L2",
+   "type": "task",
+   "name": "File the record and sample",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-COW-PRC-001#ACE_COW_PRC_001_H010",
+    "ACE-COW-PRC-002#ACE_COW_PRC_002_H012",
+    "ACE-COW-STD-001#ACE_COW_STD_001_H237"
+   ],
+   "controls": [
+    "C-COW-009",
+    "C-COW-019"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S18"
+   ],
+   "icon": "data.register",
+   "element": 9,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A09",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "lane": "L2",
+   "type": "end",
+   "name": "Permit closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Permit request and JSA"
+  },
+  {
+   "from": "S06",
+   "to": "S07",
+   "type": "information",
+   "carries": "Isolation certificate and gas test"
+  },
+  {
+   "from": "S08",
+   "to": "S09",
+   "type": "people",
+   "carries": "Work party to the worksite"
+  },
+  {
+   "from": "S09",
+   "to": "S09",
+   "type": "material",
+   "carries": "Tools and spares at the worksite"
+  },
+  {
+   "from": "S17",
+   "to": "ACE-PRF-PRS-001",
+   "type": "information",
+   "carries": "Permit sampling results"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from request to closed permit (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 2 days",
+   "threshold": 2,
+   "better": "down"
+  },
+  {
+   "name": "Permits issued right first time",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 92%",
+   "threshold": 92,
+   "better": "up"
+  },
+  {
+   "name": "Permits suspended or extended",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 25%",
+   "threshold": 25,
+   "better": "down",
+   "step": "S10",
+   "branch": "Suspend or extend"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "A permit protects people; its business cost is the crew standing by while it waits. Each day a permit waits costs a quarter-shift of a three-person contractor crew.",
+  "delay_key": "PTW_DELAY_DAY",
+  "keys": [
+   "PTW_DELAY_DAY",
+   "RATE_CONTR"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-COW-PRC-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 5600,
+  "rates_per_h": {
+   "L1": 12,
+   "L2": 21,
+   "L3": 32,
+   "L4": 12,
+   "L5": 85
+  },
+  "ledger_sample": 0.1
+ },
+ "due_days": 3,
+ "stages": [
+  {
+   "id": "prepare",
+   "name": "Prepare",
+   "icon": "rec.permit",
+   "element": 8,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "The job is prepared, its hazards reviewed with the crew and checked against other work on the site."
+  },
+  {
+   "id": "isolate",
+   "name": "Isolate",
+   "icon": "mo.control",
+   "element": 8,
+   "steps": [
+    "S05",
+    "S06"
+   ],
+   "summary": "Energy sources are isolated, locked and proved, and the atmosphere is tested."
+  },
+  {
+   "id": "issue",
+   "name": "Verify and issue",
+   "icon": "flow.approval",
+   "element": 8,
+   "steps": [
+    "S07",
+    "S08"
+   ],
+   "summary": "The Area Authority checks the worksite in person and issues the permit, or sends it back."
+  },
+  {
+   "id": "execute",
+   "name": "Do the work",
+   "icon": "org.contractor",
+   "element": 8,
+   "steps": [
+    "S09",
+    "S10",
+    "S12",
+    "S13"
+   ],
+   "summary": "The work party does the job; unfinished work is suspended, handed over and revalidated."
+  },
+  {
+   "id": "close",
+   "name": "Hand back and close",
+   "icon": "flow.end",
+   "element": 8,
+   "steps": [
+    "S11",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18"
+   ],
+   "summary": "The site is made safe, isolations removed, the permit closed and a sample audited."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Work order",
+   "icon": "rec.work_order",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A02",
+   "name": "Permit to work",
+   "icon": "rec.permit",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A03",
+   "name": "Job safety analysis",
+   "icon": "rec.risk_assessment",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A04",
+   "name": "SIMOPS matrix",
+   "icon": "rec.review",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A05",
+   "name": "Isolation certificate",
+   "icon": "rec.certificate",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A06",
+   "name": "Lock and tag register",
+   "icon": "data.register",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A07",
+   "name": "Gas test record",
+   "icon": "data.reading",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A08",
+   "name": "Shift handover log",
+   "icon": "rec.generic",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A09",
+   "name": "Permit audit sample",
+   "icon": "rec.review",
+   "system": "sys.permit"
+  },
+  {
+   "id": "A10",
+   "name": "Control of Work Procedure",
+   "icon": "doc.PRC",
+   "doc": "ACE-COW-PRC-001"
+  },
+  {
+   "id": "A11",
+   "name": "Isolation Procedure",
+   "icon": "doc.PRC",
+   "doc": "ACE-COW-PRC-002"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-COW-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "maintenance_hours",
+   "per_month": 470,
+   "from": "ACE-MNT-PRS-001:S10 work orders executed",
+   "plus": [
+    "project and well work at campaign times"
+   ],
+   "note": "About one permit for every 6 work-order hours; KPI PTW-ISSUED carries the full count."
+  },
+  "branches": {
+   "S08": {
+    "label": "Not ready",
+    "rises_with": [
+     "workload",
+     "low_competence",
+     "culture"
+    ]
+   },
+   "S10": {
+    "label": "Suspend or extend",
+    "rises_with": [
+     "weather",
+     "workload",
+     "absence"
+    ]
+   },
+   "S04": {
+    "label": "Isolation needed",
+    "rises_with": [
+     "asset_condition"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S05": {
+    "reason": "window",
+    "rises_with": [
+     "campaigns"
+    ]
+   },
+   "S07": {
+    "reason": "resource",
+    "rises_with": [
+     "fatigue",
+     "absence",
+     "workload"
+    ]
+   },
+   "S09": {
+    "reason": "weather",
+    "rises_with": [
+     "weather"
+    ]
+   }
+  },
+  "outcomes": {
+   "S08:Not ready": [
+    "permit non-conformance recorded"
+   ],
+   "S17": [
+    "sample findings feed PTW-NC and audit actions"
+   ]
+  },
+  "feeds": [
+   "KPI:PTW-ISSUED",
+   "KPI:PTW-NC",
+   "KPI:HRS-CON",
+   "register:INC-REG-001_events (near misses during work)"
+  ]
+ },
+ "learning": {
+  "steady": "Median about a day; few permits sent back at S08; S07 queue short because Area Authorities have time.",
+  "drifting": "S08 'Not ready' and S10 suspensions creep up; Area Authority (S07) becomes the bottleneck; sampling at S17 slips; PTW-NC rises before any incident does.",
+  "recovery": "Permit volume dips then returns; more permits sent back at S08 as checks tighten; sampling at S17 catches up.",
+  "cost_cutting": "Contractor crews wait longer at S07 and S09; fewer Area Authorities means queues; delay cost per permit rises.",
+  "growth": "Volume up with new contractors; S08 rework rises from competence dilution; the Permit Coordinator lane runs hot."
+ }
+}

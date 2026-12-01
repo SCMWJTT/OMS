@@ -1,0 +1,1077 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-MNT-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Maintenance Planning and Scheduling Process",
+ "summary": "How a defect or a planned maintenance task becomes finished, recorded work: raise and prioritise it, plan the job and its materials, fit it into the weekly integrated plan, execute, test and close, then feed what was learned back into the maintenance strategy. Hand-offs run between Operations, Planning, the Technical Authorities, Supply Chain and Reliability.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "4 Maintain Assets",
+  "l2": "4.1 Plan and schedule maintenance",
+  "l3": "Maintenance Planning and Scheduling Process"
+ },
+ "owner": "Sunita Seepersad — Maintenance Superintendent",
+ "function": "Operations",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_ASSET_INTEGRITY"
+ ],
+ "policies_also": [
+  "ACE-CON-POL-001",
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-MNT-PRA-001",
+ "oms_tags": [
+  "6.4",
+  "6.5",
+  "8.2"
+ ],
+ "objectives": [
+  "OBJ-26-06",
+  "OBJ-26-09",
+  "OBJ-26-03"
+ ],
+ "ledger": "BPM-LOG-ACE-MNT-PRS-001",
+ "case_label": "work order",
+ "cycle": {
+  "name": "Maintenance cycle",
+  "from": "S17",
+  "to": "S01",
+  "label": "Next planned task falls due",
+  "period": "Set by the maintenance strategy (weekly to yearly)"
+ },
+ "sipoc": {
+  "suppliers": [
+   "Operations",
+   "Inspection and anomalies",
+   "MOC",
+   "Supply Chain"
+  ],
+  "inputs": [
+   "Defects",
+   "Planned maintenance tasks",
+   "Maintenance strategy",
+   "Spares"
+  ],
+  "process": [
+   "Identify",
+   "Plan",
+   "Schedule",
+   "Execute",
+   "Learn"
+  ],
+  "outputs": [
+   "Completed work",
+   "Failure data",
+   "Deferral requests",
+   "Updated strategy"
+  ],
+  "customers": [
+   "Area Authority",
+   "Reliability",
+   "SCE Deviation Process",
+   "Permit to Work Process"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Operator (originator)",
+   "role_id": "OPS-42",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Area Authority",
+   "role_id": "OPS-13",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Maintenance Planner",
+   "role_id": "OPS-19",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Discipline Technical Authority",
+   "role_id": "ENP-13",
+   "function": "ENP"
+  },
+  {
+   "id": "L5",
+   "role": "Storekeeper",
+   "role_id": "SCM-12",
+   "function": "SCM"
+  },
+  {
+   "id": "L6",
+   "role": "Maintenance Superintendent",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  },
+  {
+   "id": "L7",
+   "role": "Maintenance Technician",
+   "role_id": "OPS-37",
+   "function": "OPS"
+  },
+  {
+   "id": "L8",
+   "role": "Reliability Engineer",
+   "role_id": "OPS-27",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Defect found or planned task falls due",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Raise the notification",
+   "value": "BVA",
+   "outputs": [
+    "Notification"
+   ],
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H216"
+   ],
+   "systems": [
+    "CMMS"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 2,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "rec.work_order",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Screen and set priority",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H004",
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H007",
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H217"
+   ],
+   "controls": [
+    "C-MNT-002",
+    "C-MNT-005"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 12,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Emergency break-in?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H220"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "Break-in",
+     "p": 0.08
+    },
+    {
+     "to": "S05",
+     "label": "Planned",
+     "p": 0.92
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "task",
+   "name": "Plan the job and build the work pack",
+   "value": "BVA",
+   "inputs": [
+    "Notification",
+    "Maintenance strategy"
+   ],
+   "outputs": [
+    "Work pack"
+   ],
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H218",
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H006"
+   ],
+   "controls": [
+    "C-MNT-001",
+    "C-MNT-004"
+   ],
+   "systems": [
+    "CMMS"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     3,
+     6
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "rec.work_order",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    },
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Technical input needed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "TA input",
+     "p": 0.12
+    },
+    {
+     "to": "S08",
+     "label": "No",
+     "p": 0.88
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L4",
+   "type": "task",
+   "name": "Give Technical Authority advice",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H006"
+   ],
+   "controls": [
+    "C-MNT-004"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "rec.review",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L5",
+   "type": "task",
+   "name": "Reserve and deliver materials",
+   "value": "BVA",
+   "outputs": [
+    "Reservation and pick list"
+   ],
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H232"
+   ],
+   "systems": [
+    "ERP"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 96,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "res.spares",
+   "element": 6,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L6",
+   "type": "task",
+   "name": "Schedule in the weekly integrated plan",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H219"
+   ],
+   "controls": [
+    "C-MNT-005",
+    "C-MNT-006"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 72,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "flow.timer",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "U"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "xor",
+   "name": "Can it be done by the due date?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H230"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_ASSET_INTEGRITY",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L6"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "On time",
+     "p": 0.93
+    },
+    {
+     "to": "S12",
+     "label": "Needs deferral",
+     "p": 0.07
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L6",
+   "type": "task",
+   "name": "Raise a deferral request",
+   "value": "NVA",
+   "outputs": [
+    "Deferral request"
+   ],
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H230",
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H008"
+   ],
+   "controls": [
+    "C-MNT-007"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "rec.deferral",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L7",
+   "type": "task",
+   "name": "Do the maintenance work",
+   "value": "VA",
+   "inputs": [
+    "Work pack",
+    "Permit to work"
+   ],
+   "outputs": [
+    "Completed job"
+   ],
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H222"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     6,
+     16
+    ],
+    "wait_h": 24,
+    "cost_role": "L7"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "res.tools",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L7",
+   "type": "xor",
+   "name": "Finished first time?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L7"
+   },
+   "branches": [
+    {
+     "to": "S14",
+     "label": "Finished",
+     "p": 0.88
+    },
+    {
+     "to": "S08",
+     "label": "Return visit",
+     "p": 0.12,
+     "loop": "rework",
+     "reason": "parts"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "lane": "L7",
+   "type": "task",
+   "name": "Test and restore the equipment",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H223",
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H008"
+   ],
+   "controls": [
+    "C-MNT-008",
+    "C-MNT-009"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 4,
+    "cost_role": "L7"
+   },
+   "next": [
+    "S15"
+   ],
+   "icon": "st.effective",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A08",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "lane": "L3",
+   "type": "task",
+   "name": "Technically complete and close",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H225"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S16"
+   ],
+   "icon": "rec.work_order",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "lane": "L8",
+   "type": "task",
+   "name": "Record failure data and update the strategy",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-MNT-PRA-001#ACE_MNT_PRA_001_H009",
+    "ACE-MNT-STD-001#ACE_MNT_STD_001_H240"
+   ],
+   "controls": [
+    "C-MNT-010"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 120,
+    "cost_role": "L8"
+   },
+   "next": [
+    "S17"
+   ],
+   "icon": "data.dataset",
+   "element": 6,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A08",
+     "op": "R"
+    },
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "lane": "L3",
+   "type": "end",
+   "name": "Work order closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S05",
+   "to": "S08",
+   "type": "information",
+   "carries": "Bill of materials"
+  },
+  {
+   "from": "S08",
+   "to": "S11",
+   "type": "material",
+   "carries": "Spares by supply boat from Point Lisas"
+  },
+  {
+   "from": "S11",
+   "to": "ACE-COW-PRS-001",
+   "type": "information",
+   "carries": "Permit request for the job"
+  },
+  {
+   "from": "S12",
+   "to": "ACE-MNT-PRS-002",
+   "type": "information",
+   "carries": "SCE deferral request"
+  },
+  {
+   "from": "S16",
+   "to": "S05",
+   "type": "information",
+   "carries": "Updated strategy"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from notification to closed work order (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 21 days",
+   "threshold": 21,
+   "better": "down"
+  },
+  {
+   "name": "Work orders closed by their due date",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  },
+  {
+   "name": "Jobs needing a return visit",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 10%",
+   "threshold": 10,
+   "better": "down",
+   "step": "S13",
+   "branch": "Return visit"
+  },
+  {
+   "name": "Jobs needing deferral",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 5%",
+   "threshold": 5,
+   "better": "down",
+   "step": "S10",
+   "branch": "Needs deferral"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "Each day a maintenance job stays open, the defect can get worse. The cost of waiting is the daily chance of escalation times the average cost of a failure (repair plus lost production).",
+  "delay_key": "MNT_DELAY_DAY",
+  "keys": [
+   "MNT_DELAY_DAY",
+   "OIL_PRICE"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-MNT-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 3000,
+  "rates_per_h": {
+   "L1": 12,
+   "L2": 32,
+   "L3": 21,
+   "L4": 42,
+   "L5": 12,
+   "L6": 42,
+   "L7": 12,
+   "L8": 21
+  },
+  "ledger_sample": 0.2
+ },
+ "due_days": 30,
+ "stages": [
+  {
+   "id": "identify",
+   "name": "Identify and prioritise",
+   "icon": "rec.work_order",
+   "element": 6,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "A defect or due task is raised and given a priority; emergencies break straight in."
+  },
+  {
+   "id": "plan",
+   "name": "Plan and resource",
+   "icon": "res.spares",
+   "element": 6,
+   "steps": [
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "summary": "The planner builds the work pack, asks the Technical Authority if needed and gets the materials."
+  },
+  {
+   "id": "schedule",
+   "name": "Schedule",
+   "icon": "flow.timer",
+   "element": 6,
+   "steps": [
+    "S09",
+    "S10",
+    "S12"
+   ],
+   "summary": "The job is fitted into the weekly plan; anything that will miss its due date goes for deferral."
+  },
+  {
+   "id": "execute",
+   "name": "Execute and close",
+   "icon": "res.tools",
+   "element": 6,
+   "steps": [
+    "S11",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "summary": "The work is done under permit, tested, restored and closed in the CMMS."
+  },
+  {
+   "id": "learn",
+   "name": "Learn",
+   "icon": "data.dataset",
+   "element": 9,
+   "steps": [
+    "S16",
+    "S17"
+   ],
+   "summary": "Failure data updates the maintenance strategy."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Work order",
+   "icon": "rec.work_order",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A02",
+   "name": "Criticality register",
+   "icon": "data.register",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A03",
+   "name": "Work pack",
+   "icon": "doc.WIN",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A04",
+   "name": "Maintenance strategy",
+   "icon": "doc.PLN",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A05",
+   "name": "Material reservation",
+   "icon": "res.spares",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A06",
+   "name": "Weekly integrated plan",
+   "icon": "doc.PLN",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A07",
+   "name": "Deferral request",
+   "icon": "rec.deferral",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A08",
+   "name": "Failure record",
+   "icon": "data.dataset",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A09",
+   "name": "Maintenance Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-MNT-PRA-001"
+  },
+  {
+   "id": "A10",
+   "name": "Maintenance Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-MNT-STD-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-MNT-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "asset_plan",
+   "per_month": 250,
+   "from": "planned maintenance in the CMMS",
+   "plus": [
+    "defects rise as asset_condition falls",
+    "repairs from ACE-AIM-PRS-002:S10",
+    "work from ACE-MOC-PRS-001 implementation"
+   ]
+  },
+  "branches": {
+   "S04": {
+    "label": "Break-in",
+    "rises_with": [
+     "asset_condition"
+    ]
+   },
+   "S10": {
+    "label": "Needs deferral",
+    "rises_with": [
+     "budget_pressure",
+     "workload"
+    ]
+   },
+   "S13": {
+    "label": "Return visit",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   },
+   "S06": {
+    "label": "TA input",
+    "rises_with": [
+     "asset_condition"
+    ]
+   }
+  },
+  "waits": {
+   "S05": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S08": {
+    "reason": "parts",
+    "rises_with": [
+     "budget_pressure"
+    ]
+   },
+   "S09": {
+    "reason": "batch"
+   },
+   "S11": {
+    "reason": "permit",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S07": {
+    "reason": "approval",
+    "rises_with": [
+     "workload"
+    ]
+   }
+  },
+  "outcomes": {
+   "S10:Needs deferral": [
+    "starts ACE-MNT-PRS-002"
+   ],
+   "S11": [
+    "starts permits in ACE-COW-PRS-001"
+   ],
+   "S04:Break-in": [
+    "displaces planned work"
+   ]
+  },
+  "feeds": [
+   "KPI:PM-COMP",
+   "KPI:BACKLOG-WK",
+   "KPI:SCE-DONE",
+   "KPI:SCE-OVERDUE"
+  ]
+ },
+ "learning": {
+  "steady": "Backlog near 4 weeks; break-ins below 10%; planner queue short; few deferrals.",
+  "drifting": "Break-ins rise as the asset ages; planner (S05) and stores (S08) queues lengthen; deferrals at S10 creep up and feed SCE Deviation; strategy updates at S16 stop.",
+  "recovery": "Backlog spikes with incident actions, then falls; TA input at S07 increases; strategy updates catch up.",
+  "cost_cutting": "Parts waits at S08 grow; return visits at S13 rise; deferrals approved more often; backlog weeks rise.",
+  "growth": "Volume up; planner and technician lanes overloaded; return visits rise as new crews learn the plant."
+ }
+}

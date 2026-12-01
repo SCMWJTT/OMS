@@ -58,8 +58,8 @@ const pick = (m, f = {}) => ledger(m).cases.filter((c) => (!f.year || (c.o && c.
 function stats(m, cases) {
   const S = {}; for (const s of m.steps) S[s.id] = { n: 0, wait: [], work: [], span: [], rw: 0, waitSum: 0, workSum: 0, inQ: 0 };
   const allowed = new Set(); for (const s of m.steps) for (const n of outs(s)) allowed.add(`${s.id}>${n}`);
-  const T = {}, FN = {}, HO = {}, trips = new Set(), cyc = [];
-  let workH = 0, spanH = 0, labour = 0, conf = 0, confN = 0, rft = 0, rftN = 0, waitCost = 0, valueDel = 0, done = 0, onT = 0, onN = 0, defN = 0, lateN = 0;
+  const T = {}, FN = {}, HO = {}, BR = {}, trips = new Set(), cyc = [];
+  let workH = 0, spanH = 0, labour = 0, conf = 0, confN = 0, rft = 0, rftN = 0, waitCost = 0, valueDel = 0, done = 0, onT = 0, onN = 0, defN = 0, lateN = 0, dueT = 0, dueN = 0;
   const fnRow = (fn) => (FN[fn] ||= { steps: 0, work: 0, wait: 0, cost: 0 });
   for (const c of cases) {
     let ok = true, prev = null, cw = 0, anyRw = false;
@@ -71,6 +71,7 @@ function stats(m, cases) {
       if (e.f && isWork(sd)) { st.span.push((e.f - e.a) / DAY); spanH += (e.f - e.a) / HR; }
       if (!e.f && isWork(sd)) st.inQ++;
       if (e.rw) { st.rw++; anyRw = true; }
+      if (e.branch && sd?.type === "xor") { (BR[e.step_id] ||= {})[e.branch] = (BR[e.step_id][e.branch] || 0) + 1; }
       if (e.trip) trips.add(e.trip);
       if (prev) { const k = `${prev.step_id}>${e.step_id}`; T[k] = (T[k] || 0) + 1; if (!allowed.has(k)) ok = false;
         const f1 = laneFn(m, prev.lane), f2 = fn; if (f1 !== f2) { const hk = `${f1}>${f2}`; (HO[hk] ||= { n: 0, wait: 0 }); HO[hk].n++; if (e.s) HO[hk].wait += (e.s - e.a) / DAY; } }
@@ -78,6 +79,9 @@ function stats(m, cases) {
     }
     if (c.ev.length) { confN++; if (ok) conf++; }
     if (c.cl) { done++; cyc.push((c.cl - c.o) / DAY); rftN++; if (!anyRw) rft++; }
+    const due = c.dueD || (m.due_days && c.o ? new Date(+c.o + m.due_days * DAY) : null);
+    if (c.cl && due && m.value?.model !== "risk-exposure") { dueN++; if (c.cl <= new Date(+due + DAY)) dueT++; }
+    if (m.value?.model === "delay-cost" && !["Rejected", "Cancelled"].includes(c.outcome)) { waitCost += cw * (VAL[m.value.delay_key] || 0); if (c.cl && m.value.benefit_key) valueDel += VAL[m.value.benefit_key] || 0; }
     if (m.value?.model === "deferred-benefit") {
       const b = VAL[c.value_key] || 0;
       if (c.outcome === "Closed") valueDel += b;
@@ -93,12 +97,16 @@ function stats(m, cases) {
   }
   const ctls = [...new Set(m.steps.flatMap((s) => s.controls || []))].map((id) => CTL[id]).filter(Boolean);
   const logistics = trips.size * TRIP_COST();
-  return { S, T, FN, HO, n: cases.length, done, cycle: median(cyc), rft: rftN ? (100 * rft) / rftN : null, conformance: confN ? (100 * conf) / confN : null,
+  return { S, T, FN, HO, BR, closed_by_due: dueN ? (100 * dueT) / dueN : null, n: cases.length, done, cycle: median(cyc), rft: rftN ? (100 * rft) / rftN : null, conformance: confN ? (100 * conf) / confN : null,
     flowEff: spanH ? (100 * workH) / spanH : null, workH, labour, logistics, trips: trips.size, waitCost, valueDel,
     control_health: ctls.length ? (100 * ctls.filter((c) => c.health === "Effective").length) / ctls.length : null, ctls,
     on_time: onN ? (100 * onT) / onN : null, late: onN ? (100 * lateN) / onN : null, deferral_rate: cases.length && m.value?.model === "risk-exposure" ? (100 * defN) / cases.length : null };
 }
-const kpiVal = (k, st) => ({ cycle_median_days: st.cycle, right_first_time: st.rft, control_health: st.control_health, conformance: st.conformance, on_time: st.on_time, deferral_rate: st.deferral_rate }[k.measure]);
+const brRate = (st, sid, label) => { const b = st.BR?.[sid]; if (!b) return null; const t = Object.values(b).reduce((x, y) => x + y, 0); return t ? (100 * (b[label] || 0)) / t : null; };
+const kpiVal = (k, st) => (k.measure === "branch_rate" ? brRate(st, k.step, k.branch) : { cycle_median_days: st.cycle, right_first_time: st.rft, control_health: st.control_health, conformance: st.conformance, on_time: st.on_time, deferral_rate: st.deferral_rate, closed_by_due: st.closed_by_due }[k.measure]);
+const plural = (w) => (/[^aeiou]y$/.test(w || "") ? w.slice(0, -1) + "ies" : (w || "case") + "s");
+const hasLedger = (m) => ledger(m).cases.length > 0;
+const PACKNAME = (D.pack && (D.pack.name || D.pack.id)) || PACKP.replace(/^packs\/|\/$/g, "");
 const kpiFmt = (k, v) => (v == null ? "–" : k.measure === "cycle_median_days" ? `${Math.round(v)} d` : pct(v));
 const kpiOk = (k, v) => v == null || k.threshold == null ? null : k.better === "down" ? v <= k.threshold : v >= k.threshold;
 const YEARS = ["2024", "2025", "2026"];
@@ -202,7 +210,7 @@ function drawStage(m, g, o) {
     const s = S[id]; const outsAll = [...(s.next || []).map((to) => ({ to })), ...(s.branches || [])];
     outsAll.forEach((b, bi) => {
       const n = st ? st.T[`${id}>${b.to}`] || 0 : 0, tot = st ? Object.entries(st.T).filter(([k]) => k.startsWith(id + ">")).reduce((a, [, v]) => a + v, 0) : 0;
-      const share = st && tot && outsAll.length > 1 ? ` · ${Math.round((100 * n) / tot)}%` : "";
+      const share = st && tot && outsAll.length > 1 ? ` · ${Math.round((100 * n) / tot)}%` : outsAll.length > 1 && b.p != null ? ` · ${Math.round(100 * b.p)}% planned` : "";
       const lab = b.label ? esc(b.label) + share : share ? share.slice(3) : "";
       if (P[b.to]) {
         const back = lc(b.to) <= lc(id) && b.to !== id;
@@ -324,7 +332,7 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
   let selStep = sel || "";
   const render = () => {
     const f = { year: PSTATE.year, site: PSTATE.site };
-    const cases = pick(m, f), st = stats(m, cases), more = stepMore(m, cases, f), util = utilisation(m, f), conf = confidence(m);
+    const cases = pick(m, f), st = stats(m, cases), more = stepMore(m, cases, f), util = utilisation(m, f), conf = confidence(m), live = hasLedger(m);
     const hist = m.history || [];
     const st1 = hist.length > 1 ? stats(m, pick(m, { site: PSTATE.site, rev: hist.slice(-2)[0].revision })) : null, st2 = hist.length > 1 ? stats(m, pick(m, { site: PSTATE.site, rev: hist.slice(-1)[0].revision })) : null;
     // stage summaries and the bottleneck stage
@@ -337,7 +345,11 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
     // tiles
     const kc = (m.kpis || []).find((k) => k.measure === "cycle_median_days"), krt = (m.kpis || []).find((k) => k.measure === "right_first_time" || k.measure === "on_time");
     const tile = (v, l, ok, ic) => `<div class="ptile2 ${ok === false ? "bad" : ok ? "good" : ""}">${ico(ic, 34)}<div><b>${v}</b><span>${l}</span></div></div>`;
-    $("#tiles").innerHTML = tile(`${st.cycle != null ? Math.round(st.cycle) : "–"} d`, `Lead time, median${kc ? ` (target ${esc(kc.target.replace(/[^\d]/g, ""))} d)` : ""}`, kc ? kpiOk(kc, st.cycle) : null, "res.time")
+    if (!live) { const happy = m.steps.filter(isWork).reduce((a, s) => a + (s.target_days || 0), 0); const ctls = [...new Set(m.steps.flatMap((s) => s.controls || []))];
+      $("#tiles").innerHTML = `<div class="ptile2 design">${ico("st.waiting", 34)}<div><b>Designed</b><span data-tip="Measures appear when the simulator writes ${esc(m.ledger)} into the ${esc(PACKNAME)} pack">No cases recorded in this pack yet: the map shows the design.</span></div></div>`
+        + tile(`${m.due_days || happy} d`, "Target lead time", null, "res.time") + tile(`${m.steps.filter(isWork).length}`, `Steps across ${m.lanes.length} roles and ${new Set(m.lanes.map((l) => l.function)).size} functions`, null, "org.team")
+        + tile(`${ctls.length}`, `Controls, ${ctls.filter((c) => CTL[c]?.health === "Effective").length} tested effective`, null, "mo.control") + tile((m.sim_defaults?.volume_per_year || 0).toLocaleString(), `${esc(plural(m.case_label))} expected a year`, null, "data.kpi");
+    } else $("#tiles").innerHTML = tile(`${st.cycle != null ? Math.round(st.cycle) : "–"} d`, `Lead time, median${kc ? ` (target ${esc(kc.target.replace(/[^\d]/g, ""))} d)` : ""}`, kc ? kpiOk(kc, st.cycle) : null, "res.time")
       + tile(pct(st.flowEff), "Of that time someone is working", st.flowEff != null ? st.flowEff >= 25 : null, "st.working")
       + tile(krt ? kpiFmt(krt, kpiVal(krt, st)) : "–", krt ? esc(krt.name) : "Right first time", krt ? kpiOk(krt, kpiVal(krt, st)) : null, krt?.measure === "on_time" ? "flow.timer" : "st.effective")
       + tile(usd((st.labour + st.logistics) / Math.max(1, st.n)), `Cost per ${esc(m.case_label || "case")}${isInsp ? " incl. trips" : ""}`, null, "mo.cost")
@@ -346,7 +358,7 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
     $("#stagebar").innerHTML = SGs.map((x, i) => `<button class="stg2 ${x.g.id === PSTATE.stage ? "on" : ""}" data-stage="${x.g.id}" style="--z:${SGs.length - i}">
       ${x === hot ? `<span class="hot2">${ico("st.waiting", 18, { tip: false })} bottleneck</span>` : ""}${ico(x.g.icon || "mo.process", 30, { colour: x.g.element ? ECOL[x.g.element] : undefined, tip: false })}
       <span class="nm">${esc(x.g.name)}</span><span class="sm">${x.lt != null ? dfmt(x.lt) : "–"}${x.tgt ? ` · target ${x.tgt} d` : ""} · ${Math.round(x.q)} waiting</span>
-      <span class="bar2"><i style="width:${x.wshare || 0}%;background:#E0AE2E"></i><i style="width:${100 - (x.wshare || 0)}%;background:#0F6E56"></i></span></button>`).join("");
+      <span class="bar2">${x.wshare == null ? `<i style="width:100%;background:#C9CFD2"></i>` : `<i style="width:${x.wshare}%;background:#E0AE2E"></i><i style="width:${100 - x.wshare}%;background:#0F6E56"></i>`}</span></button>`).join("");
     for (const b of $$(".stg2")) b.onclick = () => { PSTATE.stage = b.dataset.stage; selStep = ""; history.replaceState(null, "", `#/process/${pid}`); render(); };
     // map
     const trace = PSTATE.trace ? ledger(m).byId[PSTATE.trace] : null;
@@ -365,7 +377,8 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
         : PSTATE.lens === "fn" ? `${ico("org.company", 22, { tip: false })} Lanes grouped by function. ${ico("flow.handoff", 18, { tip: false })} marks a hand-off between functions; bold arrows cross a function boundary.`
         : PSTATE.lens === "ci" ? `${ico("mo.improvement", 22, { tip: false })} Improvement items pinned to the steps they target, coloured by how far they have got.`
         : PSTATE.lens === "ctl" ? `${ico("mo.control", 22, { tip: false })} Controls performed at each step, coloured by health, and the risks they address.`
-        : `${ico("org.team", 22, { tip: false })} Who does each step. Small icons above a step show what moves on from it: information, material or people. Branch figures are the share of real ${esc(m.case_label)}s that took each path.`; }
+        : `${ico("org.team", 22, { tip: false })} Who does each step. Small icons above a step show what moves on from it: information, material or people. Branch figures are the share of real ${esc(plural(m.case_label))} that took each path.`; }
+    if (!live && ["neck", "time", "flow"].includes(PSTATE.lens)) ins = `${ico("st.waiting", 22, { tip: false })} No ledger in this pack yet, so waits, queues and branch shares are the <b>planned</b> figures from the model: ${PSTATE.lens === "flow" ? "branch shares are the design estimates" : "each step shows its planning estimate of work and waiting"}.`;
     $("#insight").innerHTML = ins;
     // legend: element colours in this stage + lens keys
     const elsHere = [...new Set(work.map((s) => s.element).filter(Boolean))];
@@ -409,7 +422,8 @@ function drawCard(m, sid, st, more, util) {
   else body = `<div class="small">${(s.inputs || []).map(esc).join(", ") || "–"} → ${(s.outputs || []).map(esc).join(", ") || "–"}</div>${(m.flows || []).filter((f) => f.from === sid).map((f) => `<div class="crow">${ico(`flow.${f.type}`, 22)}<span class="small">${esc(f.carries || "")}</span></div>`).join("")}`;
   el.innerHTML = `<div class="chead">${ico(s.icon || "mo.process", 44, { colour: s.element ? ECOL[s.element] : undefined })}<div><div class="crumb">Step ${s.id}${s.element ? ` · element ${s.element} ${esc(SHORT[s.element] || "")}` : ""}${s.value ? ` · ${{ VA: "value-added", BVA: "needed by the business", NVA: "waste" }[s.value]}` : ""}</div><h2>${esc(s.name)}</h2>
     <div class="small">${ico(`org.function.${l.function || "CTR"}`, 20)} ${ROLE[l.role_id] ? roleLink(ROLE[l.role_id], l.role) : esc(l.role)} · <span style="color:${fcol(l.function)}">${esc(fname(l.function))}</span></div></div>
-    <div class="cnums">${[["Passes", ss.n.toLocaleString()], ["Median wait", dfmt(w)], ["Median work", hfmt(k)], ["Target", s.target_days ? s.target_days + " d" : "–"], ["Queue", `${Math.round(more.Q[sid] || 0)}`], ["Open now", ss.inQ]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join("")}</div></div>
+    <div class="cnums">${(hasLedger(m) ? [["Passes", ss.n.toLocaleString()], ["Median wait", dfmt(w)], ["Median work", hfmt(k)], ["Target", s.target_days ? s.target_days + " d" : "–"], ["Queue", `${Math.round(more.Q[sid] || 0)}`], ["Open now", ss.inQ]]
+      : [["Planned wait", s.sim?.wait_h != null ? hfmt(s.sim.wait_h) : "–"], ["Planned work", s.sim?.dur_h ? hfmt(s.sim.dur_h[1]) : "–"], ["Target", s.target_days ? s.target_days + " d" : "–"], ["Passes", "no data"]]).map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join("")}</div></div>
     <div class="cbody">${body}</div><button class="btn small" id="cfull">${PSTATE.full ? "Hide" : "Show"} the full step record</button>`;
   $("#cfull").onclick = () => { PSTATE.full = !PSTATE.full; $("#detail").hidden = !PSTATE.full; $("#cfull").textContent = `${PSTATE.full ? "Hide" : "Show"} the full step record`; };
 }
@@ -447,7 +461,7 @@ function drawDetail(m, sid, st, cases) {
 function drawKpis(m, st) {
   const by = Object.fromEntries(YEARS.map((y) => [y, stats(m, pick(m, { year: y, site: PSTATE.site }))]));
   const open = ciFor(m.id).filter((c) => !["Closed", "Parked"].includes(c.stage));
-  $("#kpis").innerHTML = `<h2>Performance</h2><p class="small muted">Worked out from the ledger, not typed in. Selection: ${PSTATE.year || "all years"}${PSTATE.site ? ", " + esc(PSTATE.site === "OFF" ? "offshore" : PSTATE.site === "ON" ? "onshore" : PSTATE.site) : ""}.</p>
+  $("#kpis").innerHTML = `<h2>Performance</h2><p class="small muted">${hasLedger(m) ? "" : `<b>No ledger in the ${esc(PACKNAME)} pack yet: targets are shown and the measures fill in once cases are recorded.</b> `}Worked out from the ledger, not typed in. Selection: ${PSTATE.year || "all years"}${PSTATE.site ? ", " + esc(PSTATE.site === "OFF" ? "offshore" : PSTATE.site === "ON" ? "onshore" : PSTATE.site) : ""}.</p>
   <div class="pkpis">${(m.kpis || []).map((k) => { const v = kpiVal(k, st); const ok = kpiOk(k, v); const ys = YEARS.map((y) => kpiVal(k, by[y]));
     const breach = YEARS.slice(-2).every((y) => kpiOk(k, kpiVal(k, by[y])) === false);
     const max = Math.max(...ys.filter((x) => x != null), k.threshold || 0, 1);
@@ -459,18 +473,23 @@ function drawKpis(m, st) {
 
 function drawValue(m) {
   const rows = YEARS.map((y) => [y, stats(m, pick(m, { year: y, site: PSTATE.site }))]);
-  const isInsp = m.value?.model === "risk-exposure";
-  $("#value").innerHTML = `<h2>Business value</h2><p class="small muted">${esc(m.value?.explain || "")} <a href="#/value">Assumptions and sources</a>.</p>
-  <table class="t"><tr><th>Year</th><th class="n">${esc((m.case_label || "case").replace(/^./, (c) => c.toUpperCase()))}s</th><th class="n">People cost</th>${isInsp ? `<th class="n">Trips</th><th class="n">Logistics</th>` : ""}<th class="n">Cost of waiting</th><th class="n">${isInsp ? "Loss avoided" : "Value delivered"}</th></tr>
-  ${rows.map(([y, s]) => `<tr><td>${y}${y === "2026" ? " <span class='small muted'>to Nov</span>" : ""}</td><td class="n">${s.n}</td><td class="n">${usd(s.labour)}</td>${isInsp ? `<td class="n">${s.trips}</td><td class="n">${usd(s.logistics)}</td>` : ""}<td class="n">${usd(s.waitCost)}</td><td class="n"><b>${usd(s.valueDel)}</b></td></tr>`).join("")}</table>
+  const isInsp = m.value?.model === "risk-exposure", isDelay = m.value?.model === "delay-cost", trips = rows.some(([, s]) => s.trips), ben = !isDelay || m.value?.benefit_key;
+  const vrow = (k) => (REG["BPM-VAL-001"] || []).find((r) => r.key === k);
+  const head = `<h2>Business value</h2><p class="small muted">${esc(m.value?.explain || "")} <a href="#/value">Assumptions and sources</a>.</p>`;
+  if (!hasLedger(m)) { const v = vrow(m.value?.delay_key);
+    $("#value").innerHTML = head + `<p class="small">No ledger in the ${esc(PACKNAME)} pack yet.${v ? ` Each day a ${esc(m.case_label)} waits will be costed at <b>${usd(+v.value)}</b> (${esc(v.name.toLowerCase())}: ${esc(v.basis)}).` : ""} People cost will use the loaded hourly rate of each role.</p>`; return; }
+  $("#value").innerHTML = head + `
+  <table class="t"><tr><th>Year</th><th class="n">${esc((m.case_label || "case").replace(/^./, (c) => c.toUpperCase()))}s</th><th class="n">People cost</th>${trips ? `<th class="n">Trips</th><th class="n">Logistics</th>` : ""}<th class="n">Cost of waiting</th>${ben ? `<th class="n">${isInsp ? "Loss avoided" : "Value delivered"}</th>` : ""}</tr>
+  ${rows.map(([y, s]) => `<tr><td>${y}${y === "2026" ? " <span class='small muted'>to Nov</span>" : ""}</td><td class="n">${s.n}</td><td class="n">${usd(s.labour)}</td>${trips ? `<td class="n">${s.trips}</td><td class="n">${usd(s.logistics)}</td>` : ""}<td class="n">${usd(s.waitCost)}</td>${ben ? `<td class="n"><b>${usd(s.valueDel)}</b></td>` : ""}</tr>`).join("")}</table>
   <p class="small" style="margin-top:10px">${isInsp ? `Offshore trips fell from <b>${rows[0][1].trips}</b> in 2024 to <b>${rows[2][1].trips}</b> in 2026 after campaign bundling (Rev 02, <a href="#/ci/CI-2024-001">CI-2024-001</a>). Each trip is costed at ${usd(TRIP_COST())} (helicopter round trip plus half a boat day).`
+    : isDelay ? `Cost of waiting = days waiting × ${usd(+(vrow(m.value.delay_key)?.value || 0))} per ${esc(m.case_label)}-day. People cost uses loaded hourly rates by grade.${trips ? ` Each trip is costed at ${usd(TRIP_COST())}.` : ""}`
     : `Each implemented change is valued at its yearly benefit by class; waiting days defer that benefit. People cost uses loaded hourly rates by grade.`}</p>`;
 }
 
 function drawTime(m, st, st1, st2) {
-  const steps = m.steps.filter(isWork); const rows = steps.map((s) => ({ s, w: median(st.S[s.id].wait) || 0, k: (median(st.S[s.id].work) || 0) / 24, n: st.S[s.id].n }));
+  const steps = m.steps.filter(isWork), live = hasLedger(m); const rows = steps.map((s) => live ? { s, w: median(st.S[s.id].wait) || 0, k: (median(st.S[s.id].work) || 0) / 24, n: st.S[s.id].n } : { s, w: (s.sim?.wait_h || 0) / 24, k: (s.sim?.dur_h?.[1] || 0) / 24, n: 0 });
   const max = Math.max(0.01, ...rows.map((r) => r.w + r.k));
-  $("#time").innerHTML = `<h2>Where the time goes</h2><p class="small muted">Median days per step: <span class="lg"><i style="background:#E0AE2E"></i>waiting</span> <span class="lg"><i style="background:#0B5563"></i>working</span>. Waiting is where improvement pays.</p>
+  $("#time").innerHTML = `<h2>Where the time goes</h2><p class="small muted">${live ? "Median days per step:" : "<b>Planned</b> days per step from the model (no ledger yet):"} <span class="lg"><i style="background:#E0AE2E"></i>waiting</span> <span class="lg"><i style="background:#0B5563"></i>working</span>. Waiting is where improvement pays.</p>
   ${rows.map((r) => `<div class="tbar" data-tip="${r.s.id} ${esc(r.s.name)}<br>${r.n} passes · wait ${dfmt(r.w)} · work ${hfmt(r.k * 24)}"><span class="small">${r.s.id} ${esc(r.s.name)}</span><div><i style="width:${(100 * r.w) / max}%;background:#E0AE2E"></i><i style="width:${Math.max(0.5, (100 * r.k) / max)}%;background:#0B5563"></i></div><span class="small n">${dfmt(r.w + r.k)}</span></div>`).join("")}
   ${st1 && st2 ? `<h3 style="margin-top:14px">Before and after the last revision</h3><table class="t"><tr><th>Step</th><th class="n">Rev ${esc((m.history || []).slice(-2)[0]?.revision)}</th><th class="n">Rev ${esc((m.history || []).slice(-1)[0]?.revision)}</th><th class="n">Change</th></tr>${steps.map((s) => { const a = median(st1.S[s.id].span), b = median(st2.S[s.id].span); const r = a && b ? (b - a) / a : null; return `<tr><td class="small">${s.id} ${esc(s.name)}</td><td class="n">${dfmt(a)}</td><td class="n">${dfmt(b)}</td><td class="n" style="color:${r == null ? "" : r < -0.1 ? "var(--eff)" : r > 0.1 ? "var(--fail)" : ""}">${r == null ? "–" : (r > 0 ? "+" : "") + Math.round(100 * r) + "%"}</td></tr>`; }).join("")}</table>` : ""}`;
 }
@@ -478,7 +497,7 @@ function drawTime(m, st, st1, st2) {
 function drawFuncs(m, st) {
   const fns = [...new Set(m.lanes.map((l) => l.function || "CTR"))];
   const max = Math.max(1, ...Object.values(st.HO).map((h) => h.n));
-  $("#funcs").innerHTML = `<h2>How the functions interact</h2><p class="small muted">Each cell counts hand-offs from the row function to the column function, with the median wait after the hand-off. Hand-offs are where work stalls between functions.</p>
+  $("#funcs").innerHTML = `<h2>How the functions interact</h2><p class="small muted">${hasLedger(m) ? "" : `<b>Counts fill in once cases are recorded.</b> `}Each cell counts hand-offs from the row function to the column function, with the median wait after the hand-off. Hand-offs are where work stalls between functions.</p>
   <table class="t hom"><tr><th>From \\ to</th>${fns.map((f) => `<th style="color:${fcol(f)}">${esc(fname(f).replace(/ & /g, " & "))}</th>`).join("")}</tr>
   ${fns.map((a) => `<tr><th style="color:${fcol(a)}">${esc(fname(a))}</th>${fns.map((b) => { const h = st.HO[`${a}>${b}`]; return a === b ? `<td class="n muted">·</td>` : `<td class="n" style="background:${h ? `rgba(224,174,46,${0.12 + (0.6 * h.n) / max})` : ""}" ${h ? `data-tip="${h.n} hand-offs, average wait after hand-off ${dfmt(h.wait / h.n)}"` : ""}>${h ? `${h.n}<div class="small muted">${dfmt(h.wait / h.n)}</div>` : ""}</td>`; }).join("")}</tr>`).join("")}</table>
   <h3 style="margin-top:14px">Effort and waiting by function</h3><table class="t"><tr><th>Function</th><th class="n">Steps worked</th><th class="n">Hours worked</th><th class="n">Hours cases waited</th><th class="n">People cost</th></tr>
@@ -500,6 +519,7 @@ function drawCases(m, cases, trace) {
     gantt = `<div class="gantt">${sel.ev.map((e) => { const s = m.steps.find((x) => x.id === e.step_id); const a = (100 * (e.a - t0)) / span, b = (100 * ((e.s || e.f || e.a) - t0)) / span, c = (100 * ((e.f || new Date(Math.min(+TODAY, t1))) - t0)) / span;
       return `<div class="grow"><span class="small">${e.step_id} ${esc(s?.name || "")}${e.rw ? " <b class='rework'>rework</b>" : ""}</span><div><i class="w" style="left:${a}%;width:${Math.max(0, b - a)}%"></i><i class="k" style="left:${b}%;width:${Math.max(0.4, c - b)}%"></i></div><span class="small muted">${e.branch ? esc(e.branch) : ""}</span></div>`; }).join("")}
       <div class="small muted">${fmt(sel.o)} → ${sel.cl ? fmt(sel.cl) : "open"} · ${Math.round(((sel.cl || TODAY) - sel.o) / DAY)} days${sel.due ? ` · due ${fmt(sel.dueD)}` : ""}${sel.deferred_to ? ` · deferred to ${fmt(sel.defD)}` : ""}${sel.ref && sel.ref !== sel.case_id ? ` · ${esc(sel.ref)}` : ""}</div></div>`; }
+  if (!hasLedger(m)) { $("#cases").innerHTML = `<h2>Trace a case</h2><p class="small muted">No ${esc(plural(m.case_label || "case"))} are recorded for this process in the ${esc(PACKNAME)} pack yet.</p>`; return; }
   $("#cases").innerHTML = `<h2>Trace a case</h2><p class="small muted">Pick a real ${esc(m.case_label || "case")} to light up its path on the map and see where its time went.</p>
   <div class="filters"><label>${esc((m.case_label || "case").replace(/^./, (c) => c.toUpperCase()))}<select id="tc"><option value="">None</option>${list.slice(0, 400).map((c) => `<option value="${c.case_id}" ${sel && sel.case_id === c.case_id ? "selected" : ""}>${c.case_id} · ${esc((c.title || "").slice(0, 60))} · ${esc(c.outcome)}</option>`).join("")}</select></label>${sel ? `<button class="btn small" id="tcx">Clear</button>` : ""}</div>
   ${sel ? `<h3>${esc(sel.title)}</h3><div class="small muted">${esc(SITE[sel.site]?.name || sel.site)}${sel.cls ? " · class " + esc(sel.cls) : ""} · Rev ${esc(sel.revision)} · ${esc(sel.outcome)}</div>${gantt}` : ""}`;
@@ -516,10 +536,10 @@ route(/^\/process$/, () => {
   const pols = DOCS.filter((d) => d.typeCode === "POL");
   const open = CIS.filter((c) => !["Closed", "Parked"].includes(c.stage));
   page([7, 10], head("Processes", "The process layer sits between the Standards and Practices that say what must be true and the procedures that say how one task is done. Each mapped process is drawn from its model file and measured from its ledger of real cases.") + `
-  <div class="figures" style="margin-bottom:18px"><div><b>${BPMREG.length}</b><span>processes in the register</span></div><div><b>${PRS.length}</b><span>mapped and measured</span></div><div><b>${pols.length}</b><span>governing policies</span></div><div><b>${open.length}</b><span>open improvement items</span></div><div><b>${PRS.reduce((a, m) => a + ledger(m).cases.length, 0).toLocaleString()}</b><span>real cases in the ledgers</span></div></div>
+  <div class="figures" style="margin-bottom:18px"><div><b>${BPMREG.length}</b><span>processes in the register</span></div><div><b>${PRS.length}</b><span>mapped</span></div><div><b>${PRS.filter(hasLedger).length}</b><span>measured in this pack</span></div><div><b>${pols.length}</b><span>governing policies</span></div><div><b>${open.length}</b><span>open improvement items</span></div><div><b>${PRS.reduce((a, m) => a + ledger(m).cases.length, 0).toLocaleString()}</b><span>real cases in the ledgers</span></div></div>
   <div class="pcards">${PRS.map((m) => { const st = stats(m, pick(m, { year: "2026" })); const ks = (m.kpis || []).slice(0, 2); return `<a class="pcard panel" href="#/process/${m.id}">
     <div class="small muted">${esc(m.apqc?.l2 || "")} · ${esc(m.character || "")}</div><h2>${esc(m.title)}</h2><p class="small">${esc((m.summary || "").split(". ")[0])}.</p>
-    <div class="pc-figs"><div><b>${st.n}</b><span>${esc(m.case_label)}s in 2026</span></div>${ks.map((k) => { const v = kpiVal(k, st); return `<div class="${kpiOk(k, v) === false ? "bad" : ""}"><b>${kpiFmt(k, v)}</b><span>${esc(k.name)}</span></div>`; }).join("")}<div><b>${pct(st.flowEff)}</b><span>flow efficiency</span></div></div>
+    <div class="pc-figs">${!hasLedger(m) ? `<div class="design"><b>Designed</b><span>mapped, awaiting data in this pack</span></div><div><b>${m.steps.filter(isWork).length}</b><span>steps</span></div><div><b>${(m.sim_defaults?.volume_per_year || 0).toLocaleString()}</b><span>${esc(plural(m.case_label))} a year expected</span></div>` : `<div><b>${st.n}</b><span>${esc(plural(m.case_label))} in 2026</span></div>${ks.map((k) => { const v = kpiVal(k, st); return `<div class="${kpiOk(k, v) === false ? "bad" : ""}"><b>${kpiFmt(k, v)}</b><span>${esc(k.name)}</span></div>`; }).join("")}<div><b>${pct(st.flowEff)}</b><span>flow efficiency</span></div>`}</div>
     <div class="small muted">Owner ${esc(nameOf(m.owner))} · ${m.lanes.length} roles · ${new Set(m.lanes.map((l) => l.function)).size} functions · governed by ${esc(m.policy)}</div></a>`; }).join("")}</div>
   <div class="panel" style="margin-top:18px"><h2>The ACE process architecture</h2><p class="small muted">Levels 1 and 2 from ACE-BPM-PRA-001 §4. Filled tiles are mapped and measured; outlined tiles are in the register; dashes mark groups with no process yet.</p>
     <div class="arch">${L1.map((c) => `<div class="l1 g-${esc(c.group.toLowerCase())}"><div class="l1h"><span class="small muted">${esc(c.group)}</span><b>${esc(c.code)} ${esc(c.name)}</b></div>${(L2[c.code] || []).map((g) => { const ps = BPMREG.filter((r) => r.l2 === g.code);

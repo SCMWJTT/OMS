@@ -1,0 +1,835 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-LOG-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Offshore Trip Planning and Manifesting Process",
+ "summary": "Gets people and cargo to the Gulf of Paria platforms: a request is checked against the manifest cut-off, the OIM approves the seat or the late request by priority, people are checked for training and medicals and manifested on a helicopter, cargo is inspected, tagged and given deck space on a supply boat. Weather and capacity bumps send requests back to be rebooked.",
+ "character": "mixed",
+ "apqc": {
+  "l1": "4 Deliver Services",
+  "l2": "6.3 Move people and materials",
+  "l3": "Offshore Trip Planning and Manifesting Process"
+ },
+ "owner": "Lisa Williams — Logistics & Materials Manager",
+ "function": "Supply Chain Management",
+ "policy": "ACE-CON-POL-001",
+ "commitments": [
+  "ACE-CON-POL-001#COM_PEOPLE_MOVEMENT",
+  "ACE-CON-POL-001#COM_MATERIAL_MOVEMENT",
+  "ACE-CON-POL-001#COM_TRANSPORT_AUTHORITY",
+  "ACE-CON-POL-001#COM_PRIORITY"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-LOG-PRA-001",
+ "oms_tags": [
+  "8.1",
+  "3.6"
+ ],
+ "objectives": [
+  "OBJ-26-09",
+  "OBJ-26-01"
+ ],
+ "ledger": "BPM-LOG-ACE-LOG-PRS-001",
+ "case_label": "trip request",
+ "sipoc": {
+  "suppliers": [
+   "Maintenance Planning",
+   "Inspection",
+   "Projects",
+   "Contractors"
+  ],
+  "inputs": [
+   "Trip requests",
+   "Flight and boat schedules",
+   "Training and medical records"
+  ],
+  "process": [
+   "Request",
+   "Approve",
+   "Manifest",
+   "Ship",
+   "Move",
+   "Receive"
+  ],
+  "outputs": [
+   "Passenger and cargo manifests",
+   "People and cargo offshore",
+   "POB records"
+  ],
+  "customers": [
+   "Offshore Installation Manager",
+   "Work parties",
+   "Inspection and maintenance crews"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Requester (planner)",
+   "role_id": "OPS-19",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Logistics Coordinator",
+   "role_id": "SCM-11",
+   "function": "SCM"
+  },
+  {
+   "id": "L3",
+   "role": "Offshore Installation Manager",
+   "role_id": "OPS-08",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Storekeeper",
+   "role_id": "SCM-12",
+   "function": "SCM"
+  },
+  {
+   "id": "L5",
+   "role": "Marine Lead",
+   "role_id": "SCM-05",
+   "function": "SCM"
+  },
+  {
+   "id": "L6",
+   "role": "Transport contractor",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  },
+  {
+   "id": "L7",
+   "role": "Marine and Helideck Coordinator",
+   "role_id": "OPS-36",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Seat or cargo needed offshore",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Submit the trip request",
+   "value": "BVA",
+   "outputs": [
+    "Trip request"
+   ],
+   "doc_refs": [
+    "ACE-CON-POL-001#DR_MANIFEST_CUTOFF"
+   ],
+   "systems": [
+    "Logistics booking"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 4,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "rec.manifest",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Before the manifest cut-off?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#DR_MANIFEST_CUTOFF"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S04",
+     "label": "On time",
+     "p": 0.82
+    },
+    {
+     "to": "S14",
+     "label": "Late",
+     "p": 0.18
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Check POB and approve the seat",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_TRANSPORT_AUTHORITY"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 12,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "flow.approval",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "lane": "L3",
+   "type": "task",
+   "name": "Approve the late request by priority",
+   "value": "NVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#DR_PRIORITY_ORDER",
+    "ACE-CON-POL-001#COM_PRIORITY"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 6,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "flow.approval",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L2",
+   "type": "xor",
+   "name": "People or cargo?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "People",
+     "p": 0.6
+    },
+    {
+     "to": "S08",
+     "label": "Cargo",
+     "p": 0.4
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "task",
+   "name": "Check training and medicals, book the seat",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_PEOPLE_MOVEMENT"
+   ],
+   "systems": [
+    "Training records"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "res.competence",
+   "element": 3,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L2",
+   "type": "task",
+   "name": "Issue the passenger manifest",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_PEOPLE_MOVEMENT"
+   ],
+   "controls": [
+    "C-LOG-004"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wait_h": 4,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "rec.manifest",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L4",
+   "type": "task",
+   "name": "Inspect and tag the cargo",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_MATERIAL_MOVEMENT"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "res.materials",
+   "element": 8,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L5",
+   "type": "task",
+   "name": "Allocate deck space on a supply boat",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#DR_PRIORITY_ORDER"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 48,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "res.vessel",
+   "element": 8,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "xor",
+   "name": "Goes as planned?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L6"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "Departs",
+     "p": 0.85
+    },
+    {
+     "to": "S05",
+     "label": "Weather or capacity bump",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "weather"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    },
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L6",
+   "type": "task",
+   "name": "Transport to the platform",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_PEOPLE_MOVEMENT",
+    "ACE-CON-POL-001#COM_MATERIAL_MOVEMENT"
+   ],
+   "controls": [
+    "C-LOG-001",
+    "C-LOG-004"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     1.2,
+     6
+    ],
+    "wait_h": 2,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "res.helicopter",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    },
+    {
+     "a": "A06",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L7",
+   "type": "task",
+   "name": "Receive arrivals and update POB",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_PEOPLE_MOVEMENT"
+   ],
+   "controls": [
+    "C-LOG-003"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 1,
+    "cost_role": "L7"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "org.team",
+   "element": 8,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L7",
+   "type": "end",
+   "name": "Arrived offshore",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S07",
+   "to": "S11",
+   "type": "people",
+   "carries": "Passengers by helicopter from Piarco or the shore base"
+  },
+  {
+   "from": "S09",
+   "to": "S11",
+   "type": "material",
+   "carries": "Cargo by supply boat from Point Lisas"
+  },
+  {
+   "from": "S06",
+   "to": "S07",
+   "type": "information",
+   "carries": "Cleared passenger list"
+  },
+  {
+   "from": "S12",
+   "to": "S12",
+   "type": "information",
+   "carries": "POB update to the platform"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from request to arrival offshore (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 3 days",
+   "threshold": 3,
+   "better": "down"
+  },
+  {
+   "name": "Requests that travel as first booked",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 88%",
+   "threshold": 88,
+   "better": "up"
+  },
+  {
+   "name": "Requests after the manifest cut-off",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 15%",
+   "threshold": 15,
+   "better": "down",
+   "step": "S03",
+   "branch": "Late"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "Each day a person or urgent cargo is held onshore costs about a contractor day. Trips themselves cost a helicopter round trip or boat time, shared by everyone on board.",
+  "delay_key": "LOG_DELAY_DAY",
+  "keys": [
+   "LOG_DELAY_DAY",
+   "HELI_HOUR",
+   "HELI_TRIP_H",
+   "HELI_SEATS",
+   "BOAT_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-LOG-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 2400,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 21,
+   "L3": 42,
+   "L4": 12,
+   "L5": 42,
+   "L6": 85,
+   "L7": 12
+  },
+  "ledger_sample": 0.25
+ },
+ "due_days": 4,
+ "stages": [
+  {
+   "id": "request",
+   "name": "Request and approve",
+   "icon": "rec.manifest",
+   "element": 8,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S14"
+   ],
+   "summary": "The request is checked against the cut-off and the OIM approves the seat, or the late request by priority."
+  },
+  {
+   "id": "people",
+   "name": "Manifest people",
+   "icon": "res.competence",
+   "element": 3,
+   "steps": [
+    "S05",
+    "S06",
+    "S07"
+   ],
+   "summary": "Passengers are checked for training and medicals and manifested on a flight."
+  },
+  {
+   "id": "cargo",
+   "name": "Ship cargo",
+   "icon": "res.vessel",
+   "element": 8,
+   "steps": [
+    "S08",
+    "S09"
+   ],
+   "summary": "Cargo is inspected, tagged and given deck space on a supply boat."
+  },
+  {
+   "id": "move",
+   "name": "Move and receive",
+   "icon": "res.helicopter",
+   "element": 8,
+   "steps": [
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "summary": "The trip goes or is bumped by weather or capacity; arrivals are checked in and POB updated."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Trip request",
+   "icon": "rec.manifest",
+   "system": "sys.logistics"
+  },
+  {
+   "id": "A02",
+   "name": "Personnel on board list",
+   "icon": "data.register",
+   "system": "sys.logistics"
+  },
+  {
+   "id": "A03",
+   "name": "Training and medical records",
+   "icon": "rec.training",
+   "system": "sys.training"
+  },
+  {
+   "id": "A04",
+   "name": "Passenger manifest",
+   "icon": "rec.manifest",
+   "system": "sys.logistics"
+  },
+  {
+   "id": "A05",
+   "name": "Cargo manifest",
+   "icon": "rec.manifest",
+   "system": "sys.logistics"
+  },
+  {
+   "id": "A06",
+   "name": "Boat and flight schedule",
+   "icon": "doc.PLN",
+   "system": "sys.logistics"
+  },
+  {
+   "id": "A07",
+   "name": "Contractor and Logistics Policy",
+   "icon": "doc.POL",
+   "doc": "ACE-CON-POL-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-LOG-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "rate",
+   "per_month": 200,
+   "from": "crew changes, work-order and inspection trips",
+   "plus": [
+    "trips from ACE-AIM-PRS-001:S06",
+    "permits for offshore work in ACE-COW-PRS-001",
+    "campaigns raise volume"
+   ]
+  },
+  "branches": {
+   "S03": {
+    "label": "Late",
+    "rises_with": [
+     "workload",
+     "culture"
+    ]
+   },
+   "S10": {
+    "label": "Weather or capacity bump",
+    "rises_with": [
+     "weather",
+     "workload"
+    ]
+   }
+  },
+  "waits": {
+   "S06": {
+    "reason": "batch"
+   },
+   "S09": {
+    "reason": "batch"
+   },
+   "S11": {
+    "reason": "weather",
+    "rises_with": [
+     "weather"
+    ]
+   },
+   "S04": {
+    "reason": "approval",
+    "rises_with": [
+     "workload"
+    ]
+   }
+  },
+  "outcomes": {
+   "S10:Weather or capacity bump": [
+    "work offshore delayed; permits and inspections wait for transport"
+   ]
+  },
+  "feeds": [
+   "KPI:HELI",
+   "KPI:BOAT-TRIPS",
+   "KPI:HRS-CON"
+  ]
+ },
+ "learning": {
+  "steady": "Most requests travel as booked within two to three days; late requests below 15%.",
+  "drifting": "Late requests (S03) rise as planning slips; OIM approvals of late requests become routine.",
+  "recovery": "Short spike in trips for investigations and repairs, then back to normal.",
+  "cost_cutting": "Trips bundled harder: waits at S06 and S09 grow, more bumps at S10, delay cost rises while trip cost falls.",
+  "growth": "Volume up; Logistics Coordinator lane overloaded; more bumps from seat capacity."
+ }
+}
