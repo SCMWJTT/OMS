@@ -1,13 +1,13 @@
 # ONE Portal
 
-The web view of the ACE One Management System. **Nothing in it is typed in by hand**: the build reads the Word documents in `finals/` and `manuals/`, the registers in `registers/`, the people list in `company/` and the rules in `protocol/`, and draws every page from them.
+The web view of the ACE One Management System. **Nothing in it is typed in by hand**: the build reads the Word documents in `finals/` and `manuals/`, the data in the active pack (`packs/<pack>/`, named in `one.config.json`: registers, KPIs, highlights, news), the people list in `company/` and the rules in `protocol/`, and draws every page from them.
 
 ## Open it
 - **On your computer:** open `portal/dist/index.html` (double-click). No server or installation is needed; everything is inside that one file.
 - **Online:** https://oms.cynmark.app (once GitHub Pages and the domain are switched on — see below).
 
 ## How it stays up to date
-Every time a document, register or portal file changes on `main`, the GitHub Action `.github/workflows/portal.yml` checks the documents against the ONE Protocol, rebuilds the portal and publishes it. Nobody edits the website.
+Every time a document, data pack, company or portal file changes on `main`, the GitHub Action `.github/workflows/portal.yml` checks the documents against the ONE Protocol, rebuilds the portal and publishes it. Nobody edits the website.
 
 ## One-time setup for oms.cynmark.app
 1. GitHub: repository **Settings > Pages > Build and deployment > Source: GitHub Actions**.

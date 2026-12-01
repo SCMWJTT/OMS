@@ -2,6 +2,7 @@
 /* ONE Portal build: reads the repository (Word documents, registers, people, protocol) and writes
  *   portal/dist/one-data.json   the data the portal draws from
  *   portal/dist/index.html      the portal, self-contained (data, styles and script inlined) — opens by double-click or on any web server
+ * The changeable data (registers, KPIs, highlights, news) comes from the active pack named in one.config.json (packs/<pack>/).
  * Usage: node portal/build/build.js [repo-root]
  * Nothing in the portal is typed in by hand: change a document or register, rebuild, and every view follows. */
 const fs = require("fs"), path = require("path");
@@ -129,19 +130,21 @@ async function readDoc(file, folder) {
   const company = { roles: csv("company/org/roles.csv"), omsRoles: csv("company/org/oms_roles.csv"), sites: csv("company/org/sites.csv"), functions: csv("company/org/functions.csv"),
     links: csv("company/org/function_links.csv"), changes: csv("company/org/staff_changes.csv"),
     profile: fs.existsSync(path.join(ROOT, "company/ACE_Company_Profile.md")) ? fs.readFileSync(path.join(ROOT, "company/ACE_Company_Profile.md"), "utf8") : "" };
-  const reg = {}; for (const f of fs.readdirSync(path.join(ROOT, "registers"))) if (f.endsWith(".csv")) reg[f.replace(".csv", "")] = csv(`registers/${f}`);
+  // the data layer: everything that changes from one company reality to another lives in the active pack (packs/<pack>/)
+  const PACK = PK.activePack(ROOT);
+  const reg = {}; for (const f of fs.readdirSync(path.join(PACK.dir, "registers"))) if (f.endsWith(".csv")) reg[f.replace(".csv", "")] = csv(`${PACK.rel}registers/${f}`);
   // data packs (ONE Data Standard): KPIs, highlights, news
   const ctx = { tags: new Set(P.expectations.map((e) => e.id)), sites: new Set(["ACE", ...(Array.isArray(P.sites) ? P.sites : Object.keys(P.sites))]), known: {} };
-  const kpi = PK.readKpis(ROOT, ctx); if (kpi) Object.assign(reg, PK.kpiRegisters(kpi));
+  const kpi = PK.readKpis(PACK.dir, ctx); if (kpi) Object.assign(reg, PK.kpiRegisters(kpi));
   ctx.known = { KPI: new Set(kpi ? kpi.defs.map((d) => d.kpi_id) : []), DOC: new Set(docs.map((d) => d.id)), EV: new Set((reg["INC-REG-001_events"] || []).map((e) => e.event_id)),
     CI: new Set((reg["CI-REG-001"] || []).map((c) => c.ci_id)), RISK: new Set((reg["RSK-REG-001"] || []).map((r) => r.risk_id)), PERSON: new Set(ppl.map((p) => p.id)) };
   // process models (processes/*.json, ONE-PRS/1 or /2)
   const processes = [];
   const pdir = path.join(ROOT, "processes"); ctx.known.PRS = new Set([...(reg["BPM-REG-001"] || []).map((r) => r.process_id || r.id).filter(Boolean), ...(fs.existsSync(pdir) ? fs.readdirSync(pdir).filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", "")) : [])]);
   fs.rmSync(path.join(OUT, "media/news"), { recursive: true, force: true }); fs.rmSync(path.join(OUT, "media/highlights"), { recursive: true, force: true });
-  const highlights = await PK.readHighlights(ROOT, OUT, ctx); const news = await PK.readNews(ROOT, OUT, ctx, JSZip);
+  const highlights = await PK.readHighlights(PACK.dir, OUT, ctx); const news = await PK.readNews(PACK.dir, OUT, ctx, JSZip);
   for (const dir of ["processes"]) { const d = path.join(ROOT, dir); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith(".json")) processes.push(JSON.parse(fs.readFileSync(path.join(d, f), "utf8"))); }
-  const data = { built: new Date().toISOString(), protocol: { version: P.version, elements: P.elements, expectations: P.expectations, systems: P.systems, types: P.types,
+  const data = { built: new Date().toISOString(), pack: { ...PACK.meta, id: PACK.id, path: PACK.rel }, protocol: { version: P.version, elements: P.elements, expectations: P.expectations, systems: P.systems, types: P.types,
     sites: P.sites, functions: P.functions, planned: P.document_register.planned }, docs, gate, people: ppl, company, registers: reg, processes,
     kpi: kpi ? { defs: kpi.defs, targets: kpi.targets, notes: kpi.monthly.filter((m) => m.note).map(({ month, site, kpi_id, note }) => ({ month, site, kpi_id, note })) } : null,
     highlights: highlights.items, news: news.items,
@@ -152,6 +155,10 @@ async function readDoc(file, folder) {
   fs.mkdirSync(path.join(out, "docs"), { recursive: true });
   const brand = path.join(ROOT, "company/branding"); if (fs.existsSync(brand)) { fs.mkdirSync(path.join(out, "brand"), { recursive: true }); for (const f of fs.readdirSync(brand)) fs.copyFileSync(path.join(brand, f), path.join(out, "brand", f)); }
   for (const d of docs) fs.copyFileSync(path.join(ROOT, d.file), path.join(out, "docs", `${d.id}.docx`));
+  // the active pack as one zip file, so it can be downloaded, sent or loaded elsewhere (portal/dist/packs/<pack>.zip)
+  { const z = new JSZip(); const add = (dir, at) => { for (const f of fs.readdirSync(dir)) { const p = path.join(dir, f); if (fs.statSync(p).isDirectory()) add(p, `${at}${f}/`); else z.file(`${at}${f}`, fs.readFileSync(p)); } };
+    add(PACK.dir, `${PACK.id}/`); fs.mkdirSync(path.join(out, "packs"), { recursive: true });
+    fs.writeFileSync(path.join(out, "packs", `${PACK.id}.zip`), await z.generateAsync({ type: "nodebuffer", compression: "DEFLATE" })); }
   const json = JSON.stringify(data);
   fs.writeFileSync(path.join(out, "one-data.json"), json);
   // inline into the page
@@ -168,6 +175,7 @@ async function readDoc(file, folder) {
     fs.writeFileSync(path.join(out, "index.html"), html);
   }
   const nb = docs.reduce((a, d) => a + d.sections.reduce((b, s) => b + s.blocks.filter((x) => ["req", "resp", "appr", "rec", "ctl"].includes(x.k)).length, 0), 0);
+  console.log(`Data pack: ${PACK.id} (${PACK.meta.name || "no name"}), zip at portal/dist/packs/${PACK.id}.zip`);
   PK.printReport([kpi && kpi.report, highlights.report, news.report]);
   console.log(`Document pictures: ${PICS.found} found in ${PICS.docs.size} document(s), ${PICS.shown} shown, ${PICS.skipped} skipped (cover and front pages), ${PICS.unsupported} not web pictures (shown as "available in the Word document")`);
   console.log(`Photograph slots: ${(PICS.photos || 0) + (PICS.slots || 0)} in documents, ${PICS.photos || 0} filled from finals/images, ${PICS.slots || 0} still showing the placeholder`);

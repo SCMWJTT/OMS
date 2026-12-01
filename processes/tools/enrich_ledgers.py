@@ -13,7 +13,9 @@ from datetime import datetime
 from collections import defaultdict
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-REG = os.path.join(ROOT, "registers")
+# registers live in the active data pack (packs/<pack>/registers), named in one.config.json
+PACK = json.load(open(os.path.join(ROOT, "one.config.json"), encoding="utf-8")).get("active_pack", "ace-default") if os.path.exists(os.path.join(ROOT, "one.config.json")) else "ace-default"
+REG = os.path.join(ROOT, "packs", PACK, "registers")
 R2 = random.Random(1849)
 P = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M") if s else None
 OFF = {"PAP", "CHB", "SAP"}

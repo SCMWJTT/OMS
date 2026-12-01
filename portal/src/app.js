@@ -1,6 +1,7 @@
 /* ONE Portal v2 — element-first. Everything on screen comes from window.ONE_DATA, which the build reads from the repository. */
 "use strict";
 const D = window.ONE_DATA;
+const PACKP = (D.pack && D.pack.path) || "packs/ace-default/"; // the active data pack folder, for "drawn from" notes
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -854,7 +855,7 @@ route(/^\/performance$/, () => {
   const SUM = new Set(["count", "bbl", "MMscf", "hours"]);
   const yr = (k, unit, y) => { const v = (SERIES[k] || []).filter((p) => p[0].startsWith(y)).map((p) => p[1]); if (!v.length) return ""; const stock = ["SCE-OVERDUE", "DEFERRALS", "MOC-OPEN", "ACT-OVERDUE", "TRIR", "DOCS-OVERDUE"].includes(k); const s = stock ? v[v.length - 1] : SUM.has(unit) ? v.reduce((a, b) => a + b, 0) : v.reduce((a, b) => a + b, 0) / v.length;
     return Number.isInteger(s) ? s.toLocaleString() : s >= 100 ? Math.round(s).toLocaleString() : s.toFixed(s < 10 ? 2 : 1); };
-  page([9], head("Performance", "Monthly figures from the KPI files (one file per KPI in data/kpi), January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.", null, `<a class="btn" href="#/kpis">All ${Object.keys(KDEF).length} KPIs →</a>`) + `
+  page([9], head("Performance", "Monthly figures from the KPI files (one file per KPI in " + PACKP + "kpi), January 2024 to October 2026. Each card is coloured by the element its measure serves. The dashed line marks the ONE launch.", null, `<a class="btn" href="#/kpis">All ${Object.keys(KDEF).length} KPIs →</a>`) + `
   <div class="kpis">${pick.map((k) => { const d = KPIS.find((x) => x.kpi_id === k); const s = SERIES[k]; if (!d || !s) return ""; const last = s[s.length - 1][1]; const n = d.oms_tag ? elOf(d.oms_tag) : 0; const c = n ? ECOL[n] : "#5B6B73";
     return `<div class="kpi" style="--c:${c}"><h3><a href="#/kpi/${k}">${esc(d.name)}</a> <span class="small">(${esc(d.unit)})</span></h3><div class="v">${last >= 100 ? Math.round(last).toLocaleString() : last}</div>${spark(s, c)}<div class="years"><span>2024 ${yr(k, d.unit, "2024")}</span><span>2025 ${yr(k, d.unit, "2025")}</span><span>2026 ${yr(k, d.unit, "2026")}</span></div><div class="small muted">${n ? `<a href="#/exp/${d.oms_tag}">${d.oms_tag}</a> ` : ""}${d.target ? `Target ${esc(d.target)}` : ""}</div></div>`; }).join("")}</div>`);
 });

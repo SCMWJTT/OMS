@@ -319,7 +319,7 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
   <div class="grid2 pgrid"><div class="panel" id="time"></div><div class="panel" id="funcs"></div></div>
   <div class="grid2 pgrid"><div class="panel" id="improve"></div><div class="panel" id="cases"></div></div>
   <div class="panel"><h2>SIPOC</h2><div class="sipoc">${["suppliers", "inputs", "process", "outputs", "customers"].map((k) => `<div><h4>${k[0].toUpperCase() + k.slice(1)}</h4>${(m.sipoc?.[k] || []).map((x) => `<div class="small">${esc(x)}</div>`).join("")}</div>`).join("")}</div>
-    <p class="small muted" style="margin-top:10px">Drawn from <code>processes/${esc(m.id)}.json</code> and measured from <code>registers/${esc(m.ledger)}_*.csv</code>, capacity in <code>registers/BPM-CAP-001.csv</code>, following the <a href="https://github.com/SCMWJTT/OMS/blob/main/standards/process-data/ONE_Process_Data_Requirement.md" target="_blank" rel="noopener">ONE Process Data Requirement</a>. Value assumptions are on the <a href="#/value">value assumptions</a> page.</p></div>`);
+    <p class="small muted" style="margin-top:10px">Drawn from <code>processes/${esc(m.id)}.json</code> and measured from <code>${PACKP}registers/${esc(m.ledger)}_*.csv</code>, capacity in <code>${PACKP}registers/BPM-CAP-001.csv</code>, following the <a href="https://github.com/SCMWJTT/OMS/blob/main/standards/process-data/ONE_Process_Data_Requirement.md" target="_blank" rel="noopener">ONE Process Data Requirement</a>. Value assumptions are on the <a href="#/value">value assumptions</a> page.</p></div>`);
 
   let selStep = sel || "";
   const render = () => {
