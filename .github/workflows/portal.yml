@@ -1,10 +1,10 @@
 name: Build and publish the ONE portal
 
-# Runs whenever a document, register or portal file changes on main, or when started by hand (Actions tab > Run workflow).
+# Runs whenever a document, data pack, company or portal file changes on main, or when started by hand (Actions tab > Run workflow).
 on:
   push:
     branches: [main]
-    paths: ["finals/**", "manuals/**", "registers/**", "company/**", "data/**", "processes/**", "protocol/**", "portal/src/**", "portal/build/**"]
+    paths: ["finals/**", "manuals/**", "packs/**", "one.config.json", "company/**", "processes/**", "protocol/**", "portal/src/**", "portal/build/**"]
   workflow_dispatch:
 
 permissions:

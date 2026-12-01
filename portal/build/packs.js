@@ -1,10 +1,23 @@
-/* ONE data packs: reads data/kpi, data/highlights and company/news (ONE Data Standard v1.0),
+/* ONE data packs: reads kpi/, highlights/ and news/ inside the active pack folder (packs/<pack>/) (ONE Data Standard v1.0),
  * checks every file, copies or shrinks pictures into portal/dist, and returns what the portal draws.
  * A file with a problem is left out and named in the report; the rest still builds. */
 const fs = require("fs"), path = require("path");
 let sharp = null; try { sharp = require("sharp"); } catch (e) { /* pictures are copied at full size when sharp is not installed */ }
 
 const MAXW = 1600;
+// the active pack: one.config.json at the top of the repository names it; messages name files from the repository root
+let REL = "";
+function activePack(ROOT) {
+  let id = "ace-default";
+  const cfg = path.join(ROOT, "one.config.json");
+  if (fs.existsSync(cfg)) { const c = JSON.parse(fs.readFileSync(cfg, "utf8")); if (c.active_pack) id = c.active_pack; }
+  const dir = path.join(ROOT, "packs", id);
+  if (!fs.existsSync(dir)) throw new Error(`Data pack "${id}" named in one.config.json was not found in packs/`);
+  const mf = path.join(dir, "pack.json");
+  const meta = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, "utf8")) : { id };
+  REL = `packs/${id}/`;
+  return { id, dir, rel: REL, meta };
+}
 const WEB = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
 
 /** Save a picture for the web. Shrinks large JPG/PNG when sharp is available. Returns { src, w, h } or { unsupported: true }. */
@@ -71,35 +84,35 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/, MONTH = /^\d{4}-\d{2}$/;
 
 // ---------- Part A: KPIs ----------
 function readKpis(ROOT, ctx) {
-  const dir = path.join(ROOT, "data/kpi"); const rep = { problems: [] };
+  const dir = path.join(ROOT, "kpi"); const rep = { problems: [] };
   if (!fs.existsSync(path.join(dir, "kpis.csv"))) return null;
   const defs = parseCsv(fs.readFileSync(path.join(dir, "kpis.csv"), "utf8")).rows;
   const ids = new Set(); const okDefs = [];
   for (const d of defs) {
-    if (!/^[A-Z0-9][A-Z0-9-]*$/.test(d.kpi_id)) { rep.problems.push(`data/kpi/kpis.csv: KPI ID "${d.kpi_id}" must be capitals, digits and hyphens`); continue; }
-    if (ids.has(d.kpi_id)) { rep.problems.push(`data/kpi/kpis.csv: ${d.kpi_id} is listed twice; the second row is ignored`); continue; }
-    if (d.oms_tag && !ctx.tags.has(d.oms_tag)) rep.problems.push(`data/kpi/kpis.csv: ${d.kpi_id} has OMS tag ${d.oms_tag}, which is not one of the 54 expectations`);
+    if (!/^[A-Z0-9][A-Z0-9-]*$/.test(d.kpi_id)) { rep.problems.push(`${REL}kpi/kpis.csv: KPI ID "${d.kpi_id}" must be capitals, digits and hyphens`); continue; }
+    if (ids.has(d.kpi_id)) { rep.problems.push(`${REL}kpi/kpis.csv: ${d.kpi_id} is listed twice; the second row is ignored`); continue; }
+    if (d.oms_tag && !ctx.tags.has(d.oms_tag)) rep.problems.push(`${REL}kpi/kpis.csv: ${d.kpi_id} has OMS tag ${d.oms_tag}, which is not one of the 54 expectations`);
     if (!d.element && d.oms_tag) d.element = d.oms_tag.split(".")[0];
     ids.add(d.kpi_id); okDefs.push(d);
   }
   const targets = fs.existsSync(path.join(dir, "targets.csv")) ? parseCsv(fs.readFileSync(path.join(dir, "targets.csv"), "utf8")).rows.filter((t) => {
-    if (!ids.has(t.kpi_id)) { rep.problems.push(`data/kpi/targets.csv: target for unknown KPI ${t.kpi_id}`); return false; }
-    if (t.value && isNaN(+t.value)) { rep.problems.push(`data/kpi/targets.csv: ${t.kpi_id} ${t.year} value "${t.value}" is not a number`); return false; }
+    if (!ids.has(t.kpi_id)) { rep.problems.push(`${REL}kpi/targets.csv: target for unknown KPI ${t.kpi_id}`); return false; }
+    if (t.value && isNaN(+t.value)) { rep.problems.push(`${REL}kpi/targets.csv: ${t.kpi_id} ${t.year} value "${t.value}" is not a number`); return false; }
     return true; }) : [];
   const monthly = []; let files = 0, rows = 0;
   const hdir = path.join(dir, "history");
   for (const f of fs.existsSync(hdir) ? fs.readdirSync(hdir).sort() : []) {
     if (!f.endsWith(".csv")) continue; const id = f.slice(0, -4);
-    if (!ids.has(id)) { rep.problems.push(`data/kpi/history/${f}: no KPI ${id} in kpis.csv; file skipped`); continue; }
+    if (!ids.has(id)) { rep.problems.push(`${REL}kpi/history/${f}: no KPI ${id} in kpis.csv; file skipped`); continue; }
     const seen = new Map(); let bad = 0;
     for (const r of parseCsv(fs.readFileSync(path.join(hdir, f), "utf8")).rows) {
       if (!MONTH.test(r.month) || !ctx.sites.has(r.site) || r.value === "" || isNaN(+r.value)) { bad++; continue; }
       seen.set(`${r.month}|${r.site}`, { month: r.month, site: r.site, kpi_id: id, value: r.value, note: r.note || "" }); // a later row for the same month replaces the earlier one
     }
-    if (bad) rep.problems.push(`data/kpi/history/${f}: ${bad} row(s) skipped (month must be YYYY-MM, site a known code, value a number)`);
+    if (bad) rep.problems.push(`${REL}kpi/history/${f}: ${bad} row(s) skipped (month must be YYYY-MM, site a known code, value a number)`);
     for (const v of seen.values()) monthly.push(v); files++; rows += seen.size;
   }
-  for (const d of okDefs) if (!monthly.some((m) => m.kpi_id === d.kpi_id)) rep.problems.push(`data/kpi: ${d.kpi_id} has no history file yet`);
+  for (const d of okDefs) if (!monthly.some((m) => m.kpi_id === d.kpi_id)) rep.problems.push(`${REL}kpi: ${d.kpi_id} has no history file yet`);
   monthly.sort((a, b) => a.month.localeCompare(b.month) || a.site.localeCompare(b.site));
   rep.line = `Data packs: ${okDefs.length} KPIs, ${files} history files, ${rows.toLocaleString("en-GB")} rows, ${targets.length} targets`;
   return { defs: okDefs, targets, monthly, report: rep };
@@ -138,16 +151,16 @@ function commonChecks(f, where, ctx, rep) {
 
 // ---------- Part B: highlights ----------
 async function readHighlights(ROOT, out, ctx) {
-  const dir = path.join(ROOT, "data/highlights"), rep = { problems: [] }, items = [];
+  const dir = path.join(ROOT, "highlights"), rep = { problems: [] }, items = [];
   if (!fs.existsSync(dir)) return { items, report: { line: "Highlights: none", problems: [] } };
   for (const file of fs.readdirSync(dir).sort()) {
-    if (!file.endsWith(".md") || /^README/i.test(file)) continue; const where = `data/highlights/${file}`;
+    if (!file.endsWith(".md") || /^README/i.test(file)) continue; const where = `${REL}highlights/${file}`;
     const fm = frontMatter(fs.readFileSync(path.join(dir, file), "utf8")); if (!fm) { rep.problems.push(`${where}: no header block between --- lines`); continue; }
     const f = fm.f; if (!f.element) { rep.problems.push(`${where}: element is required`); continue; }
     if (!commonChecks(f, where, ctx, rep)) continue;
     if (f.kpi && !ctx.known.KPI.has(f.kpi)) rep.problems.push(`${where}: KPI ${f.kpi} not found`);
     let pic = null;
-    if (f.image) { const p = path.join(dir, "images", f.image); if (fs.existsSync(p)) pic = await savePicture(fs.readFileSync(p), path.extname(p), path.join(out, "media/highlights"), path.basename(f.image, path.extname(f.image)), "media/highlights"); else rep.problems.push(`${where}: picture ${f.image} not found in data/highlights/images`); }
+    if (f.image) { const p = path.join(dir, "images", f.image); if (fs.existsSync(p)) pic = await savePicture(fs.readFileSync(p), path.extname(p), path.join(out, "media/highlights"), path.basename(f.image, path.extname(f.image)), "media/highlights"); else rep.problems.push(`${where}: picture ${f.image} not found in ${REL}highlights/images`); }
     const links = []; for (const k of ["process", "doc", "ci", "event"]) if (f[k]) links.push({ kind: { process: "PRS", doc: "DOC", ci: "CI", event: "EV" }[k], id: f[k] });
     items.push({ id: file.slice(0, -3), title: f.title, date: f.date, element: +f.element, importance: +f.importance, kpi: f.kpi || "", before: f.before ?? "", after: f.after ?? "",
       site: f.site || "", links, image: pic && !pic.unsupported ? pic : null, html: mdToHtml(fm.body, () => null) });
@@ -196,19 +209,19 @@ async function readNewsDocx(file, JSZip, out, id) {
 }
 
 async function readNews(ROOT, out, ctx, JSZip) {
-  const dir = path.join(ROOT, "company/news"), rep = { problems: [] }, items = []; let md = 0, wd = 0, npics = 0;
+  const dir = path.join(ROOT, "news"), rep = { problems: [] }, items = []; let md = 0, wd = 0, npics = 0;
   if (!fs.existsSync(dir)) return { items, report: { line: "News: none", problems: [] } };
   for (const file of fs.readdirSync(dir).sort()) {
-    const where = `company/news/${file}`, id = file.replace(/\.(md|docx)$/i, "");
+    const where = `${REL}news/${file}`, id = file.replace(/\.(md|docx)$/i, "");
     if (/^README/i.test(file) || file.startsWith("~$")) continue;
     let f, html, pic = null;
     if (/\.md$/i.test(file)) {
       const fm = frontMatter(fs.readFileSync(path.join(dir, file), "utf8")); if (!fm) { rep.problems.push(`${where}: no header block between --- lines`); continue; }
       f = fm.f; if (!commonChecks(f, where, ctx, rep)) continue;
       const getPic = (name) => { const p = path.join(dir, "images", name); return fs.existsSync(p) ? p : null; };
-      const pend = []; html = mdToHtml(fm.body, (name) => { const p = getPic(name); if (!p) { rep.problems.push(`${where}: picture ${name} not found in company/news/images`); return null; } const ext = path.extname(p); pend.push([p, ext, path.basename(name, ext)]); return { src: `media/news/${path.basename(name, ext)}${ext.toLowerCase() === ".jpeg" ? ".jpg" : ext.toLowerCase()}` }; });
+      const pend = []; html = mdToHtml(fm.body, (name) => { const p = getPic(name); if (!p) { rep.problems.push(`${where}: picture ${name} not found in ${REL}news/images`); return null; } const ext = path.extname(p); pend.push([p, ext, path.basename(name, ext)]); return { src: `media/news/${path.basename(name, ext)}${ext.toLowerCase() === ".jpeg" ? ".jpg" : ext.toLowerCase()}` }; });
       for (const [p, ext, base] of pend) { await savePicture(fs.readFileSync(p), ext, path.join(out, "media/news"), base, "media/news"); npics++; }
-      if (f.image) { const p = getPic(f.image); if (p) { pic = await savePicture(fs.readFileSync(p), path.extname(p), path.join(out, "media/news"), path.basename(f.image, path.extname(f.image)), "media/news"); npics++; } else rep.problems.push(`${where}: picture ${f.image} not found in company/news/images`); }
+      if (f.image) { const p = getPic(f.image); if (p) { pic = await savePicture(fs.readFileSync(p), path.extname(p), path.join(out, "media/news"), path.basename(f.image, path.extname(f.image)), "media/news"); npics++; } else rep.problems.push(`${where}: picture ${f.image} not found in ${REL}news/images`); }
       md++;
     } else if (/\.docx$/i.test(file)) {
       if (!JSZip) { rep.problems.push(`${where}: Word reader not installed`); continue; }
@@ -228,4 +241,4 @@ function printReport(reps) {
   for (const r of reps) { if (!r) continue; console.log(`${r.line}: ${r.problems.length ? `${r.problems.length} problem(s)` : "OK"}`); for (const p of r.problems) console.log(`  - ${p}`); }
 }
 
-module.exports = { savePicture, readKpis, kpiRegisters, readHighlights, readNews, printReport, parseCsv, frontMatter, mdToHtml };
+module.exports = { activePack, savePicture, readKpis, kpiRegisters, readHighlights, readNews, printReport, parseCsv, frontMatter, mdToHtml };

@@ -1,0 +1,13 @@
+{
+  "id": "ace-default",
+  "name": "ACE default",
+  "company": "Acme Caribbean Energy (ACE), fictional",
+  "description": "The hand-built ACE history the site has run on since November 2026, including the Pommerac A pipeline (PL-101) storyline. Repackaged unchanged as the first data pack.",
+  "period": { "from": "2024-01", "to": "2026-11" },
+  "made_by": "hand-built",
+  "generator": "notes/ONE_Session2_Pack/tools/gen_registers.py, processes/tools/build_ledgers.py and notes/ONE_Session5_Pack/tools (curated, seeded)",
+  "seed": null,
+  "engine_version": null,
+  "created": "2026-12-01",
+  "data_standard": "ONE Data Standard v1.0 (standards/data/ONE_Data_Standard.md)"
+}

@@ -17,6 +17,8 @@ This requirement is Part F of the **ONE Data Standard** (`standards/data/ONE_Dat
 
 ## 2 The records
 
+The files below are inside the active data pack (`packs/<pack>/`, named in `one.config.json`; see `packs/README.md`). For the demo that is `packs/ace-default/registers/`.
+
 | Record | File | Fields | Typical source in an energy company |
 |---|---|---|---|
 | **Case** — one instance of the process (a change, an inspection, a permit) | `registers/BPM-LOG-<process>_cases.csv` | `case_id, process_id, revision, site, class or type, title, ref, opened, closed, outcome, due` (+ process-specific columns) | MOC tool, CMMS work order header, permit system |

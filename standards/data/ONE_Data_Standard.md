@@ -17,25 +17,30 @@ The same files work for any company. ACE (the demo company) uses curated data; a
 | E | **Pictures in controlled documents** | Library reader |
 | F | **Process data** | Process maps and ledgers (see the ONE Process Data Requirement) |
 
-Registers (risks, controls, events, actions, MOC, documents) stay in `registers/` as before. This standard does not change them.
+Registers (risks, controls, events, actions, MOC, documents) are in the pack's `registers/` folder. This standard does not change them.
+
+> **Data packs (December 2026).** All the data files in this standard live inside a **data pack**, `packs/<pack>/`, and the active pack is named in `one.config.json` at the top of the repository (see `packs/README.md`). Paths below such as `kpi/kpis.csv` or `news/` are inside the pack folder; for the demo they are under `packs/ace-default/`. Before December 2026 these files were in `data/`, `company/news/` and `registers/`.
 
 ## 2 Where things live
 
 ```
-data/
-  README.md                   short guide to this folder
-  kpi/
-    kpis.csv                  one row per KPI: what it is, who owns it, where it comes from
-    targets.csv               one row per KPI per year: the target and why it was set
-    history/<KPI-ID>.csv      one file per KPI: one row per month (and site), appended
-  highlights/
-    <date>-<short-name>.md    one file per highlight
-    images/                   pictures used by highlights
-company/
-  news/
-    <date>-<short-name>.md    a story written in Markdown (AI tools work well here)
-    <date>-<short-name>.docx  or a story written in Word from the news template
-    images/                   pictures for Markdown stories (Word stories carry their own)
+one.config.json               names the active pack: { "active_pack": "ace-default" }
+packs/
+  README.md                   what a pack is and the list of packs
+  <pack>/                     one complete reality, for example ace-default
+    pack.json                 name, period, how it was made (hand-built or simulated), seed
+    registers/                risks, controls, events, actions, MOC, documents, process ledgers, CI
+    kpi/
+      kpis.csv                one row per KPI: what it is, who owns it, where it comes from
+      targets.csv             one row per KPI per year: the target and why it was set
+      history/<KPI-ID>.csv    one file per KPI: one row per month (and site), appended
+    highlights/
+      <date>-<short-name>.md  one file per highlight
+      images/                 pictures used by highlights
+    news/
+      <date>-<short-name>.md  a story written in Markdown (AI tools work well here)
+      <date>-<short-name>.docx  or a story written in Word from the news template
+      images/                 pictures for Markdown stories (Word stories carry their own)
 standards/
   templates/ONE_News_Template.dotx   the Word template for news stories
   templates/ONE_News_Template.md     the Markdown template for news stories
@@ -53,7 +58,7 @@ standards/
 
 ## 4 Part A: Measures (KPIs)
 
-### 4.1 `data/kpi/kpis.csv`: the definitions
+### 4.1 `kpi/kpis.csv`: the definitions
 
 | Column | Meaning | Example |
 |---|---|---|
@@ -73,7 +78,7 @@ standards/
 | `frequency` | `monthly` (the only frequency in v1.0) | monthly |
 | `source` | **Where a real company gets the number** | Maintenance system (CMMS) work orders |
 
-### 4.2 `data/kpi/targets.csv`: targets and why they were set
+### 4.2 `kpi/targets.csv`: targets and why they were set
 
 A target is a company decision, not a benchmark. Every target says who set it, when and on what basis.
 
@@ -99,7 +104,7 @@ A target is a company decision, not a benchmark. Every target says who set it, w
 
 A new year's targets are new rows; last year's rows stay, so the site can show how targets moved.
 
-### 4.3 `data/kpi/history/<KPI-ID>.csv`: one file per KPI
+### 4.3 `kpi/history/<KPI-ID>.csv`: one file per KPI
 
 | Column | Meaning | Example |
 |---|---|---|
@@ -136,7 +141,7 @@ Where no system exists, the KPI owner enters the month's value by hand. ONE show
 
 ## 5 Part B: Highlights
 
-A highlight is an achievement worth telling: a target met, a problem fixed, a milestone. One Markdown file per highlight in `data/highlights/`.
+A highlight is an achievement worth telling: a target met, a problem fixed, a milestone. One Markdown file per highlight in `highlights/`.
 
 ```markdown
 ---
@@ -161,7 +166,7 @@ One or two short sentences. Who did it and what changed.
 | `importance` | yes | 1 = lead, 2 = normal, 3 = minor |
 | `kpi`, `before`, `after` | no | Shows the change as a before-and-after figure, in the KPI's unit |
 | `process`, `doc`, `site`, `ci`, `event` | no | Links to the related process, document, site, improvement item or event |
-| `image` | no | A picture in `data/highlights/images/`; if none, ONE shows the element icon |
+| `image` | no | A picture in `highlights/images/`; if none, ONE shows the element icon |
 
 ## 6 Part C: Watch items
 
@@ -170,7 +175,7 @@ Watch items are **worked out by ONE**; nobody writes them. For each element ONE 
 | Watch item | Taken from |
 |---|---|
 | Expectations not yet written into documents | The library (Gaps) |
-| Overdue actions | `registers/INC-REG-001_actions.csv` (due date passed, not closed) |
+| Overdue actions | `registers/INC-REG-001_actions.csv` (in the pack) (due date passed, not closed) |
 | Controls degraded or failed | `registers/RSK-REG-002.csv` (`health`) |
 | Headline KPIs at red | Part A |
 | Documents past their review date | `registers/DOC-REG-001.csv` |
@@ -180,7 +185,7 @@ A real company gets this from the same registers once they are filled.
 
 ## 7 Part D: News
 
-News stories make the site worth visiting. They are written by people (or drafted with AI tools and checked by people), dropped in `company/news/`, and laid out by ONE.
+News stories make the site worth visiting. They are written by people (or drafted with AI tools and checked by people), dropped in the pack's `news/` folder, and laid out by ONE.
 
 ### 7.1 A story in Markdown
 
@@ -216,7 +221,7 @@ The story, in short paragraphs. **Bold** and *italic* work, and so do lists and 
 | `site` | no | A site code (PAP, CHB, SAP, CPF, LND, PLB, HOF) so the story also shows on that site's page |
 | `element` | no | 1 to 10, so the story also shows on that element's panel and page |
 | `links` | no | Related things: `KPI:<id>`, `DOC:<number>`, `PRS:<number>`, `EV:<event>`, `CI:<item>`, `RISK:<id>`, `PERSON:<employee id>` |
-| `image` | no | A picture file in `company/news/images/`. If none, ONE uses the element's colour and icon |
+| `image` | no | A picture file in `news/images/`. If none, ONE uses the element's colour and icon |
 | `caption` | no | The picture caption |
 | `author` | no | "Name — Job Title" |
 | `expires` | no | A date after which the story moves to the archive |
@@ -227,7 +232,7 @@ Create a new document from `standards/templates/ONE_News_Template.dotx`. The tem
 - a **story card** table at the top (date, importance, keywords, site, element, links, author, expires): fill in the right-hand column only;
 - styles for the **Headline**, **Standfirst**, body text, **Quote** and **Caption**.
 
-Paste pictures straight into the document (Home > Paste, or Insert > Pictures) and put a Caption line under each. **The pictures travel inside the Word file**; there are no separate image files to look after. Save it as `<date>-<short-name>.docx` in `company/news/`.
+Paste pictures straight into the document (Home > Paste, or Insert > Pictures) and put a Caption line under each. **The pictures travel inside the Word file**; there are no separate image files to look after. Save it as `<date>-<short-name>.docx` in the pack's `news/` folder.
 
 ### 7.3 Pictures for stories
 
@@ -283,7 +288,7 @@ Document pictures: 4 found in 1 document, 2 shown, 2 skipped (cover)
 Photograph slots: 30 in documents, 4 filled from finals/images, 26 still showing the placeholder
 ```
 
-A problem names the file and the fix ("company/news/2026-11-20-pig-run.md: importance must be 1, 2 or 3"). That file is left out of the site; the rest of the site builds.
+A problem names the file and the fix ("packs/ace-default/news/2026-11-20-pig-run.md: importance must be 1, 2 or 3"). That file is left out of the site; the rest of the site builds.
 
 ## 12 Setting ONE up for a new company
 

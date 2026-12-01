@@ -8,12 +8,14 @@ Writes
   registers/CI-REG-001.csv and CI-REG-001_history.csv          improvement items, with baselines measured from the ledgers
 and prints a short report of what it wrote. Deterministic: the same inputs always give the same files.
 """
-import csv, os, random, statistics as st
+import csv, json, os, random, statistics as st
 from datetime import datetime, date, timedelta
 from collections import defaultdict, Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-REG = os.path.join(ROOT, "registers")
+# registers live in the active data pack (packs/<pack>/registers), named in one.config.json
+PACK = json.load(open(os.path.join(ROOT, "one.config.json"), encoding="utf-8")).get("active_pack", "ace-default") if os.path.exists(os.path.join(ROOT, "one.config.json")) else "ace-default"
+REG = os.path.join(ROOT, "packs", PACK, "registers")
 TODAY = datetime(2026, 11, 24, 17, 0)
 R = random.Random(510)
 

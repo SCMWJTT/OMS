@@ -1,5 +1,5 @@
 // ================================================================ ENGAGEMENT: wheel panel, KPIs, news (ONE Data Standard v1.0)
-// Everything here is drawn from data/kpi, data/highlights and company/news. Change a file, push, and these pages change.
+// Everything here is drawn from kpi/, highlights/ and news/ in the active data pack (packs/<pack>/). Change a file, push, and these pages change.
 
 const KDEF = Object.fromEntries((D.kpi?.defs || []).map((d) => [d.kpi_id, d]));
 const KTGT = D.kpi?.targets || [];
@@ -93,8 +93,8 @@ function elPanel(n) {
   const news = NEWS.filter((s) => s.element === n);
   const tabs = [["pulse", "Pulse", kp.length], ["wins", "Wins", wins.length], ["watch", "Watch", wTot], ...(news.length ? [["news", "News", news.length]] : [])];
   const body = {
-    pulse: kp.length ? `<div class="pgrid">${kp.map((d) => pulseCard(d.kpi_id)).join("")}</div><p class="small muted pnote">Each card is one KPI file in <code>data/kpi/history/</code>. Dashed line: this year's target. Click a card for the full history.</p>` : `<p class="muted">No headline KPIs set for this element yet. Mark 2 to 4 KPIs with <code>headline = yes</code> in <code>data/kpi/kpis.csv</code>.</p>`,
-    wins: wins.length ? `<div class="wlist">${wins.map(winCard).join("")}</div>` : `<p class="muted">No highlights yet for this element. Add one as a file in <code>data/highlights/</code>.</p>`,
+    pulse: kp.length ? `<div class="pgrid">${kp.map((d) => pulseCard(d.kpi_id)).join("")}</div><p class="small muted pnote">Each card is one KPI file in <code>${PACKP}kpi/history/</code>. Dashed line: this year's target. Click a card for the full history.</p>` : `<p class="muted">No headline KPIs set for this element yet. Mark 2 to 4 KPIs with <code>headline = yes</code> in <code>${PACKP}kpi/kpis.csv</code>.</p>`,
+    wins: wins.length ? `<div class="wlist">${wins.map(winCard).join("")}</div>` : `<p class="muted">No highlights yet for this element. Add one as a file in <code>${PACKP}highlights/</code>.</p>`,
     watch: `<div class="wgrid">${watch.map((w) => `<div class="wtile${w.n ? "" : " ok"}"><a class="wt" href="${w.href}">${ico(w.icon, 30, { tip: false, colour: w.n ? STC.bad : STC.good })}<b>${w.n || "✓"}</b></a><div class="wl">${w.n ? esc(w.label) : "None: " + esc(w.label)}</div>${w.items.length ? `<ul>${w.items.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>`,
     news: `<div class="nmini">${news.slice(0, 4).map((s) => newsCard(s, "row")).join("")}</div>`,
   };
@@ -178,9 +178,9 @@ route(/^\/news$/, () => {
   const lead = NEWS.find((s) => s.importance === 1) || NEWS[0];
   const feats = NEWS.filter((s) => s !== lead && s.importance <= 2);
   const briefs = NEWS.filter((s) => s !== lead && s.importance === 3);
-  page(null, head("News", `Stories from around ACE. Each story is one file in <code>company/news/</code>, written in Word or Markdown.`, "Company") + todayCards() + `
+  page(null, head("News", `Stories from around ACE. Each story is one file in <code>${PACKP}news/</code>, written in Word or Markdown.`, "Company") + todayCards() + `
   <div class="ngrid">
-    <div>${lead ? newsCard(lead, "lead") : `<p class="muted">No stories yet. Drop a story file into company/news/.</p>`}
+    <div>${lead ? newsCard(lead, "lead") : `<p class="muted">No stories yet. Drop a story file into ${PACKP}news/.</p>`}
       <div class="nfeat">${feats.map((s) => newsCard(s)).join("")}</div></div>
     <aside class="nside"><div class="panel"><h2>In brief</h2>${briefs.map((s) => newsCard(s, "brief")).join("") || `<p class="small muted">Nothing in brief.</p>`}</div>
       <div class="panel"><h2>Recent wins</h2>${HL.slice(0, 4).map((h) => `<a class="nbrief" href="${h.kpi ? `#/kpi/${h.kpi}` : `#/wheel/${h.element}`}"><span class="nmeta"><span class="edot" style="--c:${ECOL[h.element]}"></span>${SHORT[h.element]} · <time>${fmt(toDate(h.date))}</time></span><b>${esc(h.title)}</b></a>`).join("")}</div></aside>
@@ -198,7 +198,7 @@ route(/^\/news\/([\w-]+)$/, (id) => {
     ${s.author ? `<p class="small muted">${esc(s.author)}</p>` : ""}
     ${kpis.length ? `<h2 style="margin-top:22px">The numbers</h2><div class="pgrid">${kpis.map((l) => pulseCard(l.id)).join("")}</div>` : ""}
     ${other.length ? `<h2 style="margin-top:22px">Related</h2><div class="lchips">${other.map(linkChip).join("")}</div>` : ""}
-    <p class="small muted sfile">${s.format === "word" ? "Written in Word" : "Written in Markdown"}: <code>company/news/${esc(s.id)}.${s.format === "word" ? "docx" : "md"}</code></p>
+    <p class="small muted sfile">${s.format === "word" ? "Written in Word" : "Written in Markdown"}: <code>${PACKP}news/${esc(s.id)}.${s.format === "word" ? "docx" : "md"}</code></p>
   </article>
   ${more.length ? `<div class="sechead"><h2>More news</h2><a href="#/news">All news →</a></div><div class="nstrip">${more.map((x) => newsCard(x)).join("")}</div>` : ""}`);
 });
@@ -236,7 +236,7 @@ route(/^\/kpi\/([A-Z0-9-]+)(?:\/([A-Z]{3}))?$/, (id, site = "ACE") => {
       <div class="panel"><h3>Targets and why they were set</h3>${tg.length ? tg.map((t) => `<p class="small"><b>${t.year}${t.site !== "ACE" ? " " + esc(t.site) : ""}: ${esc(t.target)}</b><br>${esc(t.basis)}${t.set_by ? `. Set by ${esc(nameOf(t.set_by))}` : ""}${t.objective_id ? ` (${esc(t.objective_id)})` : ""}.</p>`).join("") : `<p class="small muted">No target recorded.</p>`}</div>
       <div class="panel"><h3>Where the number comes from</h3><p class="small">${esc(d.source || "Not recorded")}</p>
         <p class="small"><b>Owner</b> ${owner ? personLink(owner) : esc(d.owner)}<br><b>Better</b> ${d.better === "up" ? "higher" : "lower"} · <b>Updated</b> ${esc(d.frequency || "monthly")}<br><b>Data confidence</b> <span data-tip="${esc(why)}">${conf}</span></p>
-        <p class="small muted">File: <code>data/kpi/history/${esc(id)}.csv</code></p></div>
+        <p class="small muted">File: <code>${PACKP}kpi/history/${esc(id)}.csv</code></p></div>
     </div></div>
   ${notes.length ? `<div class="panel" style="margin-top:16px"><h2>Notes</h2><ul class="feed">${notes.map((x) => `<li><time>${monthName(x.month)}</time><span>${esc(x.note)}${x.site !== "ACE" ? ` <span class="muted">(${esc(SITENAME(x.site))})</span>` : ""}</span></li>`).join("")}</ul></div>` : ""}
   ${wins.length ? `<h2 style="margin-top:20px">Wins</h2><div class="wlist">${wins.map(winCard).join("")}</div>` : ""}
@@ -244,7 +244,7 @@ route(/^\/kpi\/([A-Z0-9-]+)(?:\/([A-Z]{3}))?$/, (id, site = "ACE") => {
 });
 route(/^\/kpis$/, () => {
   const all = Object.values(KDEF); const cnt = { good: 0, warn: 0, bad: 0, none: 0 }; for (const d of all) cnt[kStatus(d.kpi_id).st]++;
-  page(null, head("KPIs", `${all.length} measures, one file each in <code>data/kpi/history/</code>. Green, amber and red compare the latest month with this year's target.`, `<a href="#/performance">Performance</a>`,
+  page(null, head("KPIs", `${all.length} measures, one file each in <code>${PACKP}kpi/history/</code>. Green, amber and red compare the latest month with this year's target.`, `<a href="#/performance">Performance</a>`,
     `<div class="kcount">${["good", "warn", "bad", "none"].map((s) => `<span>${stDot(s, 11)} ${cnt[s]} ${STW[s].toLowerCase()}</span>`).join("")}</div>`) +
   [...ELS.map((e) => [e.id, all.filter((d) => +d.element === e.id)]), [0, all.filter((d) => !+d.element)]].filter(([, l]) => l.length).map(([n, l]) =>
     `<div class="sechead"><h2>${n ? `<span class="edot" style="--c:${ECOL[n]}"></span>${n}. ${esc(EL[n].title)}` : "Business measures"}</h2>${n ? `<a href="#/wheel/${n}">Open on the wheel →</a>` : ""}</div><div class="pgrid wide">${l.map((d) => pulseCard(d.kpi_id)).join("")}</div>`).join(""));
