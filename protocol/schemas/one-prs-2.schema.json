@@ -207,6 +207,13 @@
        "up",
        "down"
       ]
+     },
+     "step": {
+      "$ref": "#/$defs/stepId"
+     },
+     "branch": {
+      "type": "string",
+      "description": "For measure branch_rate: the branch label counted at this step"
      }
     }
    }
@@ -225,6 +232,12 @@
       "type": "number",
       "minimum": 0
      }
+    },
+    "ledger_sample": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of cases written to the ledger when volume is high (the KPI carries the full count). 1 = every case."
     }
    }
   },
@@ -444,6 +457,130 @@
   },
   "data_map": {
    "type": "string"
+  },
+  "due_days": {
+   "type": "number",
+   "minimum": 0,
+   "description": "Days from opening by which a case should be closed, when the case has no due date of its own"
+  },
+  "drivers": {
+   "type": "object",
+   "description": "How the process connects to the rest of the business, read by the simulator (brief §4). Plain words allowed.",
+   "additionalProperties": false,
+   "properties": {
+    "arrivals": {
+     "type": "object",
+     "additionalProperties": true,
+     "required": [
+      "source"
+     ],
+     "properties": {
+      "source": {
+       "enum": [
+        "rate",
+        "asset_plan",
+        "events",
+        "process_outcome",
+        "maintenance_hours"
+       ]
+      },
+      "per_month": {
+       "type": "number",
+       "minimum": 0
+      },
+      "from": {
+       "type": "string"
+      },
+      "plus": {
+       "$ref": "#/$defs/strs"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "branches": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "rises_with"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "rises_with": {
+        "$ref": "#/$defs/strs"
+       },
+       "falls_with": {
+        "$ref": "#/$defs/strs"
+       }
+      }
+     }
+    },
+    "waits": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "reason"
+      ],
+      "properties": {
+       "reason": {
+        "enum": [
+         "resource",
+         "information",
+         "approval",
+         "transport",
+         "weather",
+         "batch",
+         "window",
+         "permit",
+         "parts"
+        ]
+       },
+       "rises_with": {
+        "$ref": "#/$defs/strs"
+       }
+      }
+     }
+    },
+    "outcomes": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/strs"
+     }
+    },
+    "feeds": {
+     "$ref": "#/$defs/strs"
+    }
+   }
+  },
+  "learning": {
+   "type": "object",
+   "description": "Where the difference shows under each scenario pack (brief §5)",
+   "additionalProperties": false,
+   "properties": {
+    "steady": {
+     "type": "string"
+    },
+    "drifting": {
+     "type": "string"
+    },
+    "recovery": {
+     "type": "string"
+    },
+    "cost_cutting": {
+     "type": "string"
+    },
+    "growth": {
+     "type": "string"
+    }
+   }
   }
  },
  "$defs": {
@@ -547,6 +684,16 @@
          "rework",
          "cycle"
         ]
+       },
+       "reason": {
+        "enum": [
+         "incomplete",
+         "information",
+         "weather",
+         "permit",
+         "parts"
+        ],
+        "description": "Rework reason written to the ledger when this loop is taken"
        }
       }
      }

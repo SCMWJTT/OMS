@@ -14,3 +14,43 @@ ACE-AIM-PRS-001,L5,Logistics Coordinator (Marine & Aviation),SCM-11,1,5.2,2024-0
 ACE-AIM-PRS-001,L5,Logistics Coordinator (Marine & Aviation),SCM-11,1,5.2,2025-06-01,,Campaign bundling: one booking per platform campaign
 ACE-AIM-PRS-001,L6,Offshore Installation Manager (Area Authority),OPS-08,1,25.0,2024-01-01,,
 ACE-AIM-PRS-001,L7,Inspection contractor (NDT technicians),,2,54.3,2024-01-01,,
+ACE-COW-PRS-001,L1,Performing Authority,OPS-37,8,240.3,2024-01-01,,batch 1 model; sized to modelled load
+ACE-COW-PRS-001,L2,Permit Coordinator,OPS-25,5,158.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-COW-PRS-001,L3,Area Authority,OPS-13,9,276.3,2024-01-01,,batch 1 model; sized to modelled load
+ACE-COW-PRS-001,L4,Isolating Authority and Gas Tester,OPS-42,12,355.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-COW-PRS-001,L5,Contractor work party,,34,1006.9,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L1,Operator (originator),OPS-42,1,20.0,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L2,Area Authority,OPS-13,1,40.0,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L3,Maintenance Planner,OPS-19,7,207.1,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L4,Discipline Technical Authority,ENP-13,1,14.9,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L5,Storekeeper,SCM-12,3,84.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L6,Maintenance Superintendent,OPS-07,2,69.2,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L7,Maintenance Technician,OPS-37,22,647.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-001,L8,Reliability Engineer,OPS-27,1,40.0,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L1,Maintenance Superintendent (requester),OPS-07,1,1.6,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L2,Process Safety Engineer,HSE-16,1,7.3,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L3,SCE Technical Authority,ENP-06,1,4.2,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L4,Offshore Operations Manager (risk acceptance),OPS-04,1,1.8,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L5,Offshore Installation Manager,OPS-08,1,2.8,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L6,Maintenance Planner,OPS-19,1,1.8,2024-01-01,,batch 1 model; sized to modelled load
+ACE-MNT-PRS-002,L7,E&I Technician,OPS-33,1,6.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L1,Inspection Engineer,OPS-16,1,4.6,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L2,Integrity Engineer,OPS-17,1,10.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L3,Area Authority,OPS-13,1,0.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L4,Materials and Corrosion TA,ENP-08,1,2.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L5,Maintenance Planner,OPS-19,1,1.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L6,Repair contractor,,1,19.2,2024-01-01,,batch 1 model; sized to modelled load
+ACE-AIM-PRS-002,L7,Inspection Lead,OPS-06,1,1.2,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L1,Control Room Operator,OPS-30,1,1.1,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L2,Operations Engineer,OPS-22,1,8.7,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L3,Integrity Engineer,OPS-17,1,1.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L4,Process Engineering TA,ENP-12,1,1.4,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L5,I&C Engineer,ENP-18,1,1.3,2024-01-01,,batch 1 model; sized to modelled load
+ACE-OPS-PRS-001,L6,Offshore Installation Manager,OPS-08,1,0.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L1,Requester (planner),OPS-19,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L2,Logistics Coordinator,SCM-11,1,35.8,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L3,Offshore Installation Manager,OPS-08,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L4,Storekeeper,SCM-12,1,30.1,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L5,Marine Lead,SCM-05,1,7.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L6,Transport contractor,,3,95.5,2024-01-01,,batch 1 model; sized to modelled load
+ACE-LOG-PRS-001,L7,Marine and Helideck Coordinator,OPS-36,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
