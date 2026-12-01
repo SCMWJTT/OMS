@@ -1,0 +1,195 @@
+key,module,site,value,unit,basis,source
+base_pack,3,,ace-default,pack,Reference pack for fixed company facts and wording pools,packs/ace-default
+oil_price,7.1,,95,US$/bbl,Fallback when the market schedule has no row,BPM-VAL-001 (ACE value assumptions)
+gas_price,7.1,,5.3,US$/MMBtu,Fallback when the market schedule has no row,BPM-VAL-001 (ACE value assumptions)
+fx_ttd,7.1,,6.78,TT$ per US$,Fallback when the market schedule has no row,BPM-VAL-001 (ACE value assumptions)
+fx_plan,7.1,,6.78,TT$ per US$,Planning rate used to set TT$ salaries from the US$ loaded rates,BPM-VAL-001 (ACE value assumptions)
+plan_opex_ttd_m,7.1,,68,TT$ million a month,Operating budget per month,Calibrated to ace-default (2024–2026)
+opex_budget_factor,7.1,,1.0,factor,Scenario lever: budget cut or increase,Assumption
+budget_oil_price,7.1,,95,US$/bbl,Oil price the budget was set on,BPM-VAL-001 (ACE value assumptions)
+k_price,7.1,,100,points,Pressure from oil below the budget price: a 20% fall gives 20 points,Assumption
+k_overrun,7.1,,150,points,Pressure from year-to-date overspend: 13% over gives about 20 points,Assumption
+pressure_add,7.1,,0,points,Scenario lever: management cost drive,Assumption
+hours_month,7.2,,184,hours per person,"Normal hours a month (office 40 h/week, shift and rotation patterns longer)",Calibrated to ace-default (2024–2026)
+absence_share,7.2,,0.07,share,"Leave, sickness and training",Assumption
+absence_holiday_add,7.2,,0.05,share,Extra absence in August and December,Assumption
+maint_inhouse_h,7.2,,5000,hours a month,In-house maintenance and inspection hours before absence,Calibrated to ace-default (2024–2026)
+contract_base_h,7.2,,54500,hours a month,"Contractor hours outside maintenance (operations support, rigs, security, catering)",Calibrated to ace-default (2024–2026)
+fte_hours,7.2,,150,hours,Productive hours in one full-time equivalent a month,Assumption
+critical_roles,7.2,,40,roles,Safety-critical roles that need cover when the holder is away,Assumption
+uncover_p,7.2,,0.085,per role per month,Chance a critical role is left without cover,Calibrated to ace-default (2024–2026)
+train0,7.2,,93.5,%,Mandatory training compliance in a normal year,Calibrated to ace-default (2024–2026)
+t_load,7.2,,0.3,points per % overload,Training slip when maintenance demand exceeds capacity,Assumption
+t_pressure,7.2,,4,points at full pressure,Training slip under budget pressure,Assumption
+t_absence_k,7.2,,1.5,points,Training slip in holiday months,Assumption
+train_recovery,7.2,,0.3,per month,How fast training compliance returns to normal,Assumption
+competence0,7.2,,88,%,Safety-critical roles with verified competence at the start,Calibrated to ace-default (2024–2026)
+comp_gap,7.2,,5,points,Competence sits this far below training compliance,Calibrated to ace-default (2024–2026)
+comp_follow,7.2,,0.15,per month,How fast competence follows training,Assumption
+fatigue_recovery,7.2,,0.4,per month,,Assumption
+fatigue_k,7.2,,0.5,,Fatigue from overtime share,Assumption
+proc_fb0,7.9,,20,items,Open procedure feedback at the start,Calibrated to ace-default (2024–2026)
+dev_open0,7.3,,12,deviations,Open deviations at the start,Calibrated to ace-default (2024–2026)
+cond0,7.4,,82,0–100,Condition of a new asset; older assets start lower (0.25 points a year of age),Assumption
+backlog0,7.3,,14000,hours,Corrective backlog at the start of the warm-up,Calibrated to ace-default (2024–2026)
+pm_hours,7.3,,9000,hours a month,Preventive maintenance demand,Calibrated to ace-default (2024–2026)
+pm_growth,7.3,,0.0,per year,Growth of PM demand as assets age,Assumption
+sce_plan_base,7.3,,62,items a month,SCE maintenance and tests planned,Calibrated to ace-default (2024–2026)
+sce_item_h,7.3,,12,hours,Average hours per SCE item,Assumption
+cm_base_h,7.3,,3000,hours a month,Corrective work raised besides failures,Calibrated to ace-default (2024–2026)
+cm_clear,7.3,,0.24,share a month,Share of the corrective backlog planners schedule each month,Calibrated to ace-default (2024–2026)
+maint_contract_h,7.3,,10000,hours a month,Term maintenance contractor hours,Calibrated to ace-default (2024–2026)
+ot_cap,7.2,,0.15,share of in-house hours,Overtime ceiling,Assumption
+flex_contract_h,7.3,,3000,hours a month,Extra contractor hours available on call,Assumption
+d_flex,7.3,,0.6,,Budget pressure cuts on-call contractors,Assumption
+contractor_budget_factor,7.3,,1.0,factor,Scenario lever for contractor spend,Assumption
+d_pressure,7.3,,1.5,,How strongly budget pressure drives deferral (spec 7.3),Assumption
+pm_miss_base,7.3,,0.09,share,PM missed in a normal month,Calibrated to ace-default (2024–2026)
+sce_miss_base,7.3,,0.015,share,SCE items missed in a normal month,Calibrated to ace-default (2024–2026)
+w_pm,7.3,,1.6,,PM is deferred first when short of hours,Assumption
+w_sce,7.3,,0.4,,SCE work is deferred last,Assumption
+w_cm,7.3,,1.0,,,Assumption
+overdue_clear,7.3,,0.6,share a month,Overdue SCE items cleared the next month,Assumption
+sce_fail_base,7.4,,0.0105,per test,SCE test failure chance at reference condition,Calibrated to ace-default (2024–2026)
+f_slope,7.4,,3.0,,How sharply failures rise as condition falls (spec 7.4),Assumption
+fail_repair_gain,7.4,,15,points,Condition regained after a repair,Assumption
+wear,7.4,,1.0,points a month,Condition lost each month (default),Assumption
+wear,7.4,Pipeline,1.3,points a month,Subsea and land lines,Assumption
+wear,7.4,Structure,0.5,points a month,,Assumption
+wear,7.4,Compressor,1.4,points a month,,Assumption
+wear_mult,7.4,,1.0,factor,Scenario lever by site,Assumption
+wear_mult_asset,7.4,,1.0,factor,Scenario lever by asset tag (site column holds the tag),Assumption
+pm_r,7.4,,0.04,share,Share of the gap to as-new restored by maintenance done on time,Assumption
+fail_base,7.4,,0.004,per asset per month,In-service failure chance at reference condition,Assumption
+fail_pse3_p,7.6,,0.3,,Chance a production-critical failure challenges a safety system (Tier 3),Assumption
+ptw_base,7.3,,200,permits,Permits for operations work,Calibrated to ace-default (2024–2026)
+ptw_h_per_permit,7.3,,50,hours,Maintenance hours per permit,Calibrated to ace-default (2024–2026)
+ptw_nc_base,7.3,,5.5,a month,Permit non-conformances found in sampling,Calibrated to ace-default (2024–2026)
+culture,8,,75,0–100,Reporting and procedure culture (company); scenarios can set it by site,Assumption
+culture_ref,8,,75,0–100,Reference culture for the baseline,Assumption
+dev_in_base,7.3,,3.0,a month,New deviations in a normal month,Calibrated to ace-default (2024–2026)
+dev_close,7.3,,0.25,share a month,,Calibrated to ace-default (2024–2026)
+lane_hours_mult,7.5,,1.0,factor,Scenario lever by process lane (site column: process:lane),Assumption
+wait_mult,7.5,,1.0,factor,Scenario lever for a step's waiting time (site column: process:step),Assumption
+dur_comp_k,7.5,,0.5,,Work takes longer when competence is low,Assumption
+dur_fat_k,7.5,,0.3,,Work takes longer when people are tired,Assumption
+r_comp,7.5,,1.0,,Rework rises when competence is low,Assumption
+r_load,7.5,,0.8,,Rework rises with overload,Assumption
+moc_rate,7.3,,10,MOCs a month,Changes raised besides those caused by events,Calibrated to ace-default (2024–2026)
+moc_activity_k,7.3,,0.5,,More changes when the plant is busy,Assumption
+campaigns_on,7.5,,0,0 or 1,Offshore inspections bundled into platform campaigns (set by scenario),Assumption
+campaign_weeks,7.5,,6,weeks,Interval between campaigns per platform,Assumption
+transport_wait_mult,7.5,,1.0,factor,,Assumption
+defer_pressure,7.5,,1.0,,Inspection deferrals rise with budget pressure,Assumption
+defer_load,7.5,,1.0,,Inspection deferrals rise with overload,Assumption
+campaign_defer_mult,7.5,,1.3,factor,Side effect of campaigns: items pushed to the next campaign (CI-2026-007),Assumption
+weather_wet_mult,7.5,,1.4,factor,Rainy season (June–November) raises not-ready-on-arrival,Assumption
+s08_notready_mult,7.5,,1.0,factor,Readiness check before travel (CI-2024-002) lowers not-ready-on-arrival,Assumption
+anom_slope,7.5,,2.5,,Anomalies found rise as condition falls,Assumption
+anomaly_repair_gain,7.4,,20,points,,Assumption
+anomaly_moc_p,7.5,,0.1,,Chance an anomaly needs an MOC,Assumption
+insp_lead_lo,7.5,,30,days,Inspection case opened this long before it falls due,Calibrated to ace-default (2024–2026)
+insp_lead_hi,7.5,,45,days,,Calibrated to ace-default (2024–2026)
+health0,7.7,,86,0–100,Control health at the start,Calibrated to ace-default (2024–2026)
+h_event_hit,7.7,,20,points,Health lost when a control fails on demand,Assumption
+h_decay,7.7,,0.85,points a month,,Assumption
+h_backlog_k,7.7,,0.3,,Faster decay when the backlog is above 4 weeks,Assumption
+h_asset_k,7.7,,0.4,,Faster decay when the protected asset is in poor condition,Assumption
+h_restore,7.7,,22,points,Health regained after a passed test,Assumption
+risk_h_ref,7.7,,72,0–100,Control health at which a risk keeps its baseline likelihood,Assumption
+risk_h_step,7.7,,14,points,Health change that moves likelihood one letter,Assumption
+ev_rate,7.6,Near miss,17,a month (company),True rate; about 90% are recorded,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,First aid,2.6,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Medical treatment,0.14,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Restricted work,0.14,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Lost time injury,0.12,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Vehicle incident,0.3,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,PSE Tier 3,2.2,a month,Plus Tier 3 challenges from equipment failures,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,PSE Tier 2,0.13,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Spill,0.6,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Environmental exceedance,0.35,a month,,Calibrated to ace-default (2024–2026)
+ev_rate,7.6,Security,0.95,a month,,Calibrated to ace-default (2024–2026)
+exposure_ref,7.6,,116000,hours a month,Employee plus contractor hours the rates refer to,Calibrated to ace-default (2024–2026)
+m_comp,7.6,,2.0,,Personal-safety events rise when competence is low,Assumption
+m_fat,7.6,,0.5,,,Assumption
+m_ctrl,7.6,,3.0,,Controls at two-thirds health double the rate (spec 7.6),Assumption
+health_ref,7.6,,84,0–100,Control health at which event rates equal their base rates,Calibrated to ace-default (2024–2026)
+m_cond,7.6,,3.0,,Process events rise as asset condition falls,Assumption
+cond_ref,7.6,,79,0–100,,Calibrated to ace-default (2024–2026)
+report_share,8,,0.9,share,Near misses recorded at the reference culture,Assumption
+fa_report_share,8,,0.88,share,First aid cases recorded at the reference culture,Assumption
+t1_base,7.6,,0.004,a month per site,Tier 1 chance at reference condition and health,Assumption
+iow_base,7.6,,0.05,a month,IOW excursions logged as events,Assumption
+act_close,7.9,,0.28,share a month,Open actions closed each month,Calibrated to ace-default (2024–2026)
+act_load_penalty,7.9,,1.0,,,Assumption
+stop_work_base,7.6,,4,a month,,Calibrated to ace-default (2024–2026)
+prod_base,7.8,PAP,3050,bbl/d,"Pommerac A potential, January 2024",Calibrated to ace-default (2024–2026)
+prod_base,7.8,CHB,620,bbl/d,,Calibrated to ace-default (2024–2026)
+prod_base,7.8,SAP,360,bbl/d,,Calibrated to ace-default (2024–2026)
+prod_base,7.8,LND,2950,bbl/d,,Calibrated to ace-default (2024–2026)
+decline,7.8,PAP,0.055,per year,,Calibrated to ace-default (2024–2026)
+decline,7.8,CHB,0.08,per year,,Calibrated to ace-default (2024–2026)
+decline,7.8,SAP,0.09,per year,,Calibrated to ace-default (2024–2026)
+decline,7.8,LND,0.035,per year,,Calibrated to ace-default (2024–2026)
+prod_add,7.8,,0,bbl/d,New wells and workovers (set by scenario),Assumption
+prod_factor,7.8,,1.0,factor,Operating restrictions (set by scenario),Assumption
+defer_routine_lo,7.8,,120,bbl/d,"Routine deferral (well work, planned trips)",Calibrated to ace-default (2024–2026)
+defer_routine_hi,7.8,,260,bbl/d,,Calibrated to ace-default (2024–2026)
+gas_base,7.8,,46.5,MMscf/d,"Sales gas, January 2024",Calibrated to ace-default (2024–2026)
+gas_decline,7.8,,0.04,per year,,Calibrated to ace-default (2024–2026)
+gas_factor,7.8,,1.0,factor,,Assumption
+gas_dcq,7.8,,45.5,MMscf/d,Gas Buyer daily contract quantity,Calibrated to ace-default (2024–2026)
+alloc_add,7.8,,0,%,Metering error (set by scenario),Assumption
+flare_factor,7.8,,1.0,factor,Flare reduction programmes (set by scenario),Assumption
+oiw_k,7.8,,0.6,mg/l per point,Oil-in-water rises as separator condition falls,Assumption
+oiw_add,7.8,,0,mg/l,,Assumption
+alarm_base,7.8,,7.9,alarms per operator-hour,CPF alarm rate before rationalisation,Calibrated to ace-default (2024–2026)
+alarm_cond_k,7.8,,1.0,,,Assumption
+iow_unlogged,7.8,,0.1,a month,IOW excursions counted but not logged as events,Assumption
+boat_base,7.8,,54,trips a month,Routine supply and crew runs,Calibrated to ace-default (2024–2026)
+boat_add,7.8,,0,trips,,Assumption
+heli_base,7.8,,16,flights a month,Crew changes,Calibrated to ace-default (2024–2026)
+staff_cost_k,7.10,,1.0,factor,,Assumption
+contract_rate_ttd,7.10,,210,TT$ per hour,Local contractor blended rate,Assumption
+boat_days_per_trip,7.10,,0.5,days,,Assumption
+psv_share,7.10,,0.5,share,Share of a supply vessel on charter,Assumption
+materials_usd_per_h,7.10,,40,US$ per maintenance hour,Imported spares and materials,Assumption
+chem_usd_bbl,7.10,,1.1,US$/bbl,,Assumption
+chem_usd_mmscf,7.10,,40,US$/MMscf,,Assumption
+cost_t1,7.10,,2000000,US$,"Tier 1 release: repair, clean-up, investigation",Assumption
+cost_t2,7.10,,250000,US$,,Assumption
+cost_lti,7.10,,60000,US$,,Assumption
+cost_sce_fail,7.10,,15000,US$,,Assumption
+cost_spill_bbl,7.10,,20000,US$ per bbl,,Assumption
+fixed_ttd_m,7.10,,35,TT$ million a month,"Offices, leases, insurance, IT, overheads",Calibrated to ace-default (2024–2026)
+oil_discount,7.10,,6,US$/bbl,Quality and freight discount to the marker price,Assumption
+heat_value,7.10,,1030,MMBtu per MMscf,Typical sales gas,Typical value
+audit_find_base,7.9,,4.5,findings per audit,,Calibrated to ace-default (2024–2026)
+audit_thoroughness,7.9,,1.0,factor,Scenario lever: light-touch audits find less,Assumption
+audit_plan_base,7.9,,84,%,,Calibrated to ace-default (2024–2026)
+legacy_overdue,7.9,,72,%,Legacy documents past review before ONE,Calibrated to ace-default (2024–2026)
+proc_fb_in,7.9,,6,a month,,Calibrated to ace-default (2024–2026)
+proc_fb_out,7.9,,6,a month,,Calibrated to ace-default (2024–2026)
+drills_base,7.9,,92,%,,Calibrated to ace-default (2024–2026)
+lead_visits_base,7.9,,8,a month,,Calibrated to ace-default (2024–2026)
+griev_base,7.9,,84,%,,Calibrated to ace-default (2024–2026)
+risk_review_base,7.9,,2,a month,,Calibrated to ace-default (2024–2026)
+lane_headroom,7.5,,1.0,factor,BPM-CAP-001 holds the hours each lane has for the process; 1.0 uses them as they are,Assumption
+defer_base,7.5,,0.08,share,Inspections needing a deferral in a normal month,Calibrated to ace-default (2024–2026)
+defer_work_before_d,7.5,,30,days,Deferred inspections are worked this long before the new date,Assumption
+step_wait_h,7.5,ACE-MOC-PRS-001:S02,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S03,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S05,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S07,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S08,260,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S09,16,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S10,70,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S02,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S03,12,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S05,20,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S06,40,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S10,30,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S11,30,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S13,40,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+wear_deferral_k,7.4,,4,,Missed maintenance makes wear faster (wear × (1 + k × share of work missed)),Assumption
+h_culture_k,7.7,,1.0,,Procedural controls decay faster when culture is below the reference,Assumption

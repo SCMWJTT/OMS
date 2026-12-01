@@ -1,0 +1,61 @@
+name: Run simulation
+
+# Actions tab > Run simulation > Run workflow. Choose a scenario file and a pack name.
+# The simulator writes packs/<pack>/ and opens a pull request with it. Nothing changes on the site until the
+# pull request is merged AND one.config.json names the new pack.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Scenario file"
+        default: "sim/scenarios/baseline.json"
+        required: true
+      pack:
+        description: "Pack name (folder under packs/)"
+        default: "ace-sim-baseline"
+        required: true
+      seed:
+        description: "Seed (blank = the scenario's own seed)"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    env:
+      SCENARIO: ${{ inputs.scenario }}
+      PACK: ${{ inputs.pack }}
+      SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the inputs
+        run: |
+          [[ "$PACK" =~ ^[a-z0-9-]+$ ]] || { echo "Pack name: lower-case letters, digits and hyphens only"; exit 1; }
+          [[ "$PACK" != "ace-default" ]] || { echo "ace-default is the hand-built pack and is never overwritten"; exit 1; }
+          [[ -f "$SCENARIO" ]] || { echo "Scenario file $SCENARIO not found"; exit 1; }
+      - name: Prepare the scenario (with the seed, if one was given)
+        run: |
+          python3 -c "import json,os; d=json.load(open(os.environ['SCENARIO'])); s=os.environ.get('SEED','').strip(); d['seed']=int(s) if s else d.get('seed',1); json.dump(d,open('/tmp/scenario.json','w'),indent=1)"
+      - name: Run the simulator
+        run: python3 sim/run.py --scenario /tmp/scenario.json --pack "$PACK"
+      - name: Calibration check against ace-default
+        run: python3 sim/check.py "$PACK" | tee /tmp/calibration.md
+      - name: Open a pull request with the new pack
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BR="sim/$PACK-${{ github.run_number }}"
+          git config user.name "ONE simulator"
+          git config user.email "actions@github.com"
+          git checkout -b "$BR"
+          git add "packs/$PACK"
+          git commit -m "Simulated pack $PACK (run ${{ github.run_number }})"
+          git push -u origin "$BR"
+          gh pr create --base main --head "$BR" --title "Simulated pack: $PACK" --body-file /tmp/calibration.md
