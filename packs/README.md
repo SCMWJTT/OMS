@@ -25,8 +25,9 @@ Every pack has exactly this shape, so the portal reads any pack the same way.
 | Pack | Made by | What it shows |
 |---|---|---|
 | `ace-default` | Hand-built (seeded scripts, November 2026) | The ACE history the site has run on since November 2026, January 2024 to November 2026, including the Pommerac A pipeline (PL-101) storyline |
+| `ace-sim-baseline` | Simulated (`sim/scenarios/baseline.json`, seed 2024, engine 0.1.0) | The same years rebuilt by the simulator from cause and effect, with the same storylines. Passes all 25 calibration checks against `ace-default`. Adds `STAFF-GAP` (workload above staffed capacity) and `FIN-REG-001` (operating cost by category, in TT$ and US$). No news or highlights yet (simulation stage 5) |
 
-Simulated packs (for example a "drifting into failure" year) will be written here by the simulator, in the same shape, and never overwrite `ace-default`.
+Simulated packs are written here by the simulator (`sim/`, GitHub Actions > Run simulation), in the same shape, and never overwrite `ace-default`. A simulated pack also has `truth/`, its answer key, which the site does not read.
 
 ## Download
 

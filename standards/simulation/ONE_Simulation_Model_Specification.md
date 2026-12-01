@@ -1,6 +1,8 @@
 # ONE Simulation Model Specification
 
-**Version 0.1 (draft for review) · 1 December 2026 · Owner: Cynmark Systems Limited (ONE)**
+**Version 0.2 · 1 December 2026 · Owner: Cynmark Systems Limited (ONE)**
+
+*v0.2 records the review decisions of 1 December 2026 (section 15): replay 2024–2026, staff list fixed, TT$ and US$ with a market schedule, ACE storylines kept, operating cost by category. Stage 1 is built to this version.*
 
 How ONE simulates a company's year (or any period) so that every register, KPI, process ledger, highlight and news story in a data pack comes from one consistent chain of cause and effect. The simulator writes **data packs** (`packs/<pack>/`, see `packs/README.md`) in exactly the shape the ONE Data Standard and the ONE Process Data Requirement already define. The portal does not know or care whether a pack was simulated.
 
@@ -34,11 +36,14 @@ A **run** produces one pack. It is fixed by four inputs:
 | Input | File | What it holds |
 |---|---|---|
 | Parameters | `sim/params/<name>.csv` | Every number the model uses (section 13). The baseline file is `ace-baseline.csv`. |
+| Market schedule | `sim/params/market-schedule.csv` | One row per month: oil price (US$/bbl), gas price (US$/MMBtu) and the exchange rate (TT$ per US$). Edit it in Excel to change the economy. |
 | Scenario | `sim/scenarios/<name>.json` | Dated changes to parameters and one-off events (section 9). An empty scenario gives the baseline company. |
 | Seed | in the scenario file | One whole number. Changes the luck, not the rules. |
 | Engine version | `sim/VERSION` | The version of the code that implements this document. |
 
-**Period.** Any start and end month. Default: 12 months. A **warm-up** of 24 months runs first and is written to the pack as history, so that rolling figures (12-month TRIR, backlogs, open actions) start from believable levels.
+**Period.** Simulated packs **replay ACE's own years**: January 2024 to 23 November 2026 (the demo's "today"), the same period as `ace-default`. Each pack is an alternative history of the same company over the same years, so packs can be compared month by month. Monthly KPIs run to the last closed month (October 2026); registers and ledgers run to 23 November 2026. Going beyond 2026 is out of scope for now.
+
+**Warm-up.** 2023 is simulated first so that backlogs, open cases and rolling figures start from believable levels. Only cases still open on 1 January 2024 (and process cases opened from October 2023) are written to the pack.
 
 **Time step.** The business moves **monthly** (production, money, people, rates). Process cases and events are placed on **days and hours** inside each month, because the process ledgers need timestamps.
 
@@ -130,11 +135,9 @@ Each module is written as: what it does, the rule in words, the formula, and wha
 
 ### 7.1 Market and budget
 
-**Prices.** Oil price (USD/bbl), gas price (USD/MMBtu) and exchange rate (TTD per USD) are monthly inputs. In the baseline they follow a gentle random walk around the values in `BPM-VAL-001`:
+**Prices and exchange rate.** Oil price (US$/bbl), gas price (US$/MMBtu) and the exchange rate (TT$ per US$) are read month by month from the **market schedule** (`sim/params/market-schedule.csv`). The baseline schedule holds ACE's planning prices with gentle movement, and an exchange rate of about 6.78 to 6.80 (the managed TT dollar). A scenario can override any month, for example a 30% oil price fall, or a weaker TT dollar in a depressed market. A new schedule can also be generated with a random walk:
 
 > price(m) = price(m−1) × (1 + drift + volatility × random normal)
-
-A scenario can set any price path directly (for example a 30% fall over three months).
 
 **Budget.** The annual operating budget is set in January from the planned production and the planned price:
 
@@ -150,23 +153,27 @@ Pressure is what drives deferrals (7.3). A scenario can also impose a cut direct
 
 ### 7.2 People
 
-**Leavers.** Each month, each person may leave:
+**The staff list is fixed.** The simulator never adds or removes people from `company/ACE_People.csv` (decision of 1 December 2026). In reality a downturn brings restructuring and a boom brings hiring. Here those pressures are **shown as a need in the data**, not acted out in the staff list:
 
-> P(leave) = base_attrition ÷ 12 × (1 + a_ot × overtime_share) × (1 + a_pressure × pressure ÷ 100)
+- **Staffing gap** (`STAFF-GAP`, FTE): the workload that the fixed staff could not cover in normal hours that month, after overtime, converted to full-time equivalents.
+- **Contractor hours** rise to cover part of the gap, as far as the budget allows.
+- **Overtime** absorbs part of the gap up to `ot_cap`.
 
-**Hiring.** A vacancy is filled after a delay drawn from the role's hiring time (longer for senior and technical roles). Contractors may cover part of a vacancy at a contractor rate.
+**Absence.** Capacity still varies: each month each person loses hours to leave, sickness and training (`absence_share`, higher in the August and December holiday months). A scenario can take a role out for months (`role_absent`: long-term sickness, secondment or an unfilled post that already exists in the list).
 
-**Lane capacity** for each process lane is the available hours of the roles assigned to it in `BPM-CAP-001`, reduced by vacancies, leave and training days.
+**Critical roles uncovered** (`VAC-CRIT`): critical roles with nobody available and no cover arranged for most of the month. They are drawn from absence, plus any `role_absent` changes.
 
-**Overtime.** When demand on a role exceeds 100% of its hours, the excess is worked as overtime up to `ot_cap`; the rest becomes backlog or waiting time.
+**Lane capacity** for each process lane is the hours in `BPM-CAP-001` (company fact, copied unchanged), reduced by the absence of the roles it names.
 
-**Competence.** New starters arrive with competence `new_starter_competence`. Training raises it; months without refresher training lower it.
+**Overtime.** When demand on a role exceeds its available hours, the excess is worked as overtime up to `ot_cap`. The rest becomes backlog or waiting time, and counts towards the staffing gap.
 
-> training compliance = people with all mandatory courses current ÷ people in post
+**Competence.** Competence for safety-critical roles drifts down when refresher training slips (which it does under high workload and budget pressure) and recovers when training is done.
+
+> training compliance = base − slip from workload and pressure, recovering at `train_recovery` a month
 
 **Fatigue** rises with overtime and campaign work and falls back each month by `fatigue_recovery`.
 
-**Writes:** `HRS-EMP`, `HRS-CON`, `VAC-CRIT`, `TRAIN-COMP`, `COMP-SCR`; staff change rows when the people list changes (later stage); capacity rows in `BPM-CAP-001`.
+**Writes:** `HRS-EMP`, `HRS-CON`, `STAFF-GAP` (new measure, added to the simulated pack's KPI list), `VAC-CRIT`, `TRAIN-COMP`, `COMP-SCR`. `BPM-CAP-001` is copied unchanged.
 
 ### 7.3 Work demand and the deferral decision
 
@@ -303,7 +310,14 @@ It is written to the register in the words the Controls Register already uses:
 
 ### 7.10 Finance
 
-Money is in USD inside the model and converted to TT$ where the KPI is in TT$.
+Each cost is held **in the currency it is incurred in**:
+
+| Currency | Costs |
+|---|---|
+| TT$ | Staff (salaries, allowances, on-costs), local contractors and services, local materials, fixed costs (offices, leases, insurance placed locally, IT) |
+| US$ | Helicopters, vessels, international specialist contractors (for example NDT crews), imported materials and spares, crude and gas revenue |
+
+US$ amounts are converted to TT$ at that month's rate from the market schedule. Operating cost is reported in TT$; lifting cost in US$ per boe (TT$ amounts converted back at the same month's rate). A weaker TT dollar therefore raises the TT$ cost of the US$ items. That's how an economic shock reaches the operating cost line.
 
 **Revenue**
 
@@ -314,7 +328,7 @@ Money is in USD inside the model and converted to TT$ where the KPI is in TT$.
 
 | Category | Rule |
 |---|---|
-| Staff | people in post × loaded monthly cost by grade (rates in `BPM-VAL-001`) + overtime at premium |
+| Staff (TT$) | people in post × loaded monthly cost by grade (rates in `BPM-VAL-001`, converted at the planning rate) + overtime at premium |
 | Contractors | contractor hours × contractor rates |
 | Logistics | helicopter flight hours × hourly rate + boat days × day rates (shared trips from 7.5) |
 | Maintenance and materials | PM and CM hours × rates + materials per work order |
@@ -328,7 +342,7 @@ Money is in USD inside the model and converted to TT$ where the KPI is in TT$.
 
 **Capex** comes from the plan and the scenario (new wells, repairs over a threshold, projects).
 
-**Writes:** `OPEX`, `LIFT-COST`, budget against actual, and the value figures the process pages use.
+**Writes:** `OPEX`, `LIFT-COST`, and `FIN-REG-001.csv` (one row per month and cost category, with its currency, the amount in that currency and the TT$ million equivalent; plus crude and gas revenue and the operating budget).
 
 ### 7.11 Continuous improvement
 
@@ -498,8 +512,8 @@ All numbers live in `sim/params/<name>.csv`. Nothing in the code is a hidden num
 ## 14 Implementation (for the build stages)
 
 - **Where:** `sim/` (engine, `params/`, `scenarios/`, `VERSION`, `README.md`), writing to `packs/<name>/`.
-- **How it is run:** a GitHub Actions button ("Run simulation") with a choice of scenario and pack name. The pack lands on a branch for review and merge. No terminal and no installation on Wilmark's machine.
-- **Language:** the same as the rest of ONE's build (Node), so one toolchain builds and simulates.
+- **How it is run:** a GitHub Actions button ("Run simulation", Actions tab) with a choice of scenario and pack name. The pack lands on a new branch with a pull request for review and merge. No terminal and no installation on Wilmark's machine.
+- **Language:** Python 3, standard library only: nothing to install, and the same results on any machine. The existing ACE generators are Python too.
 - **Speed target:** a 12-month run in under a minute.
 - **Checks on every run:** the pack passes the portal build report with no problems; the acceptance ranges (section 12) are printed as a pass or fail table for the baseline.
 
@@ -507,16 +521,18 @@ All numbers live in `sim/params/<name>.csv`. Nothing in the code is a hidden num
 
 | Stage | Delivers |
 |---|---|
-| 1 | Engine with modules 7.1 to 7.10 and the reporting layer; baseline parameters; `ace-sim-baseline` pack passing section 12 |
+| 1 | Engine with modules 7.1 to 7.10; reporting layer (under-reporting; late entry and corrections follow in stage 2); market schedule; baseline scenario with the ACE storylines; `ace-sim-baseline` pack checked against section 12. The CI register is copied from `ace-default` until stage 5, and the CI effects in the baseline come from scenario changes that mirror the real ACE CI items |
 | 2 | Scenario file support; starter scenarios; pack switcher on the site |
 | 3 | Process findings layer in the portal (works on any pack, simulated or real) |
 | 4 | Chart catalogue and playback viewer with moment markers |
 | 5 | Answer key check, CI module (7.11), news writer |
 
-## 15 Questions for review
+## 15 Review decisions (1 December 2026)
 
-1. **Period and dates.** Should simulated packs continue ACE's timeline (2027 onwards, after `ace-default` ends) or replay 2024–2026 as alternative histories of the same years? Continuing is simpler to explain; replaying makes side-by-side comparison cleaner.
-2. **People list.** Should simulated leavers and hires change `company/ACE_People.csv`? That breaks principle P3 (company fixed). The alternative is to keep names fixed and record changes only in the pack's staff-changes file.
-3. **Money.** Are TT$ for operating cost and US$ for lifting cost the right reporting currencies for a Trinidad client?
-4. **Storylines.** Should the PL-101 corrosion story be kept as a planted storyline in the baseline, so the simulated baseline still tells it?
-5. **Depth of finance.** Is operating cost by category enough for now, or do you want joint-venture shares, taxes and royalties (a Trinidad-style fiscal regime) in a later stage?
+| # | Question | Decision |
+|---|---|---|
+| 1 | Period | Replay 2024–2026 as alternative histories of ACE's own years. No future years for now. |
+| 2 | People list | Fixed. Restructuring or hiring needs show in the data (staffing gap, contractor hours, overtime, uncovered critical roles), not in the staff list. |
+| 3 | Money | TT$ for locally incurred costs, US$ for US$-priced items and revenue, converted with a monthly exchange-rate schedule (about 6.8 today, able to move in a depressed market). |
+| 4 | Storylines | Kept. The baseline scenario carries the ACE storylines (PL-101 corrosion, CPF alarm flood, Gas Buyer meter error, SOU-15 annulus pressure, K-2301 seal release, the 2024 storm shut-in, boat-transfer near miss) as scenario changes and disclosed plants. |
+| 5 | Finance depth | Operating cost by category is enough for now. |
