@@ -22,17 +22,28 @@ class Lane:
     def __init__(self, w, pid, lane):
         self.w, self.pid, self.lane = w, pid, lane
         self.busy = []   # booked intervals (start, end) of lane time, kept sorted
+        self.scale = 1.0  # share of cases simulated in detail (busy processes write a sample to the ledger; the lane gets the same share of hours)
         self.rows = [r for r in w.reg("BPM-CAP-001") if r["process_id"] == pid and r["lane"] == lane["id"]]
 
-    def book(self, now, earliest, block):
-        """First slot of length `block` on or after `earliest` that does not overlap booked work."""
-        self.busy = [iv for iv in self.busy if iv[1] > now]
+    def book(self, now, earliest, dur):
+        """A lane is an hours budget over a rolling window (lane_window_days): a task starts as soon as the hours worked in the
+        window before it, plus this task, fit the lane's hours for that window. People make time when work arrives; queues form only
+        when work keeps arriving faster than the lane's share of time."""
+        if getattr(self, "_win", None) is None:
+            # the budget window suits the lane: at least lane_window_days, and long enough to hold three of its largest tasks
+            durs = [sum(st_["sim"]["dur_h"]) / 3 for st_ in self.w.models[self.pid]["steps"] if st_.get("lane") == self.lane["id"] and st_.get("sim", {}).get("dur_h")]
+            per_day = max(0.05, self.hours_week(earliest) / 7)
+            self._win = clamp(self.w.p("lane_window_tasks") * max(durs or [1]) / per_day, self.w.p("lane_window_days"), self.w.p("lane_window_max_days"))
+        win = dt.timedelta(days=self._win)
+        self.busy = [iv for iv in self.busy if iv[0] > now - 2 * win]
         s = earliest
-        for a, b in self.busy:
-            if b <= s: continue
-            if a >= s + block: break
-            s = b
-        self.busy.append((s, s + block)); self.busy.sort()
+        for _ in range(500):
+            cap = self.hours_week(s) * win.days / 7
+            used = sum(d for (a, d) in self.busy if s - win < a <= s)
+            if used + dur <= cap or used == 0: break   # a task bigger than the whole budget starts once the lane is clear
+            inside = sorted(a for (a, d) in self.busy if s - win < a <= s)
+            s = inside[0] + win + dt.timedelta(minutes=1) if inside else s + dt.timedelta(hours=8)
+        self.busy.append((s, dur))
         return s
 
     def hours_week(self, t):
@@ -47,7 +58,7 @@ class Lane:
         h *= (1 - max(0.0, w.mstate.get("absence", 0.07) - w.p("absence_share")))   # capacity rows are net of normal absence
         for e in w.active_events("role_absent"):
             if e.get("role_id") and e["role_id"] == self.lane.get("role_id"): h *= max(0.1, 1 - e.get("people", 1) / people)
-        return h * w.p("lane_headroom") * w.p("lane_hours_mult", site=f"{self.pid}:{self.lane['id']}", default=1.0)
+        return h * self.scale * w.p("lane_headroom") * w.p("lane_hours_mult", site=f"{self.pid}:{self.lane['id']}", default=1.0)
 
 
 class Proc:
@@ -82,7 +93,7 @@ class Proc:
                 continue
             sim = s.get("sim", {})
             mult = w.p("wait_mult", site=f"{self.pid}:{sid}", default=1.0)
-            base_wait = w.p("step_wait_h", site=f"{self.pid}:{sid}", default=sim.get("wait_h", 8))
+            base_wait = w.p("step_wait_h", site=f"{self.pid}:{sid}", default=sim.get("wait_h", 8)) * w.p("wait_scale", site=self.pid, default=1.0)
             lat = r.expovariate(1 / max(0.5, base_wait * mult))
             reason = pick_w(r, self.reasons[sid]) if (lat > 2 and self.reasons.get(sid)) else ("" if lat <= 2 else "information")
             extra = hooks.get("wait", lambda *a: None)(case, s, t, lat)
@@ -92,8 +103,7 @@ class Proc:
             dur = tri(r, sim.get("dur_h", [0.5, 1, 2]))
             dur *= 1 + w.p("dur_comp_k") * max(0, 88 - w.mstate.get("competence", 88)) / 100 + w.p("dur_fat_k") * w.mstate.get("fatigue", 10) / 100
             if s["type"] == "xor": dur = max(dur, 0.2)
-            block = dur * 168 / max(1.0, lane.hours_week(earliest)) * H
-            started = lane.book(t, earliest, block)
+            started = lane.book(t, earliest, dur)
             if (started - earliest) > 2 * H and (started - earliest) > 0.5 * lat * H: reason = "resource"
             if started == t: reason = ""
             finished = started + dur * H
@@ -276,6 +286,7 @@ def aim_hooks(w, P):
             case["deferred_to"] = case["due"] + dt.timedelta(days=days)
             case["hold_until"] = dt.datetime.combine(case["deferred_to"] - dt.timedelta(days=w.p("defer_work_before_d")), dt.time(7))
         if sid == "S11":
+            case["s11_at"] = when
             lab = case["rows"][-1]["branch"]
             case["outcome"] = "Anomaly" if lab.startswith("Anomaly") else "Acceptable"
             a = st_a["by_id"].get(case["asset_id"])

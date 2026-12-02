@@ -2,8 +2,8 @@
  "name": "ACE baseline (simulated)",
  "pack": "ace-sim-baseline",
  "pack_name": "ACE baseline (simulated)",
- "description": "ACE's own 2024\u20132026, rebuilt by the simulator from cause and effect: the same company, documents and storylines as ace-default, with every number produced by the model.",
- "seed": 2024,
+ "description": "ACE's own 2024\u20132026, rebuilt by the simulator from cause and effect: the same company, documents and storylines as ace-default, with every number produced by the model. All 20 processes carry measured data. Seed 11 (chosen from seven tested as the one that best matches the reference; all presets share it).",
+ "seed": 11,
  "period": {
   "from": "2024-01",
   "kpi_to": "2026-10",

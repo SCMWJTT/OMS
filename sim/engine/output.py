@@ -129,6 +129,30 @@ def write_pack(w, pack, run_info):
                 if c.get("plant_ref"): c["plant_ref"]["_moc"] = c["case_id"]
             counts["MOC-REG-001"] = write_csv(os.path.join(reg, "MOC-REG-001.csv"), mreg, hdr("MOC-REG-001"))
             counts["MOC-REG-001_steps"] = write_csv(os.path.join(reg, "MOC-REG-001_steps.csv"), msteps, hdr("MOC-REG-001_steps"))
+    # ---------------- ledgers for the processes driven by their model's drivers block (generic columns, ONE Process Data Requirement)
+    from .flows import PREFIX
+    GEN = ["case_id", "process_id", "revision", "site", "cls", "title", "ref", "opened", "closed", "outcome", "due"]
+    for pid, P in w.state.get("flows", {}).get("procs", {}).items():
+        cases = [c for c in P.cases if c["opened"] < end_dt and (c["opened"].date() >= FIRST_CASE or not c["closed"] or c["closed"].date() >= w.start)]
+        keep = getattr(P, "write", P.sample) / P.sample     # busy processes: write only a share of the simulated cases (every k-th, fixed)
+        if keep < 1:
+            k = max(1, round(1 / keep)); cases = [c for c in cases if c["seqno"] % k == 0]
+        cases.sort(key=lambda c: c["opened"])
+        width = 4 if P.sample < 1 or len(cases) > 2500 else 3
+        crow, erow = [], []
+        for c in cases:
+            c["case_id"] = f"{PREFIX.get(pid, 'CASE')}-{c['year']}-{c['seqno']:0{width}d}"
+            if c["closed"] and c["closed"] >= end_dt: c["closed"] = None
+            rows_ = [x for x in c["rows"] if x["finished"] < end_dt]
+            for x in rows_:
+                erow.append(dict(case_id=c["case_id"], step_id=x["step_id"], lane=x["lane"], arrived=ts(x["arrived"]), started=ts(x["started"]), finished=ts(x["finished"]),
+                                 branch=x["branch"], rework=x["rework"], wait_reason=x["wait_reason"], rework_reason=x["rework_reason"], trip=x["trip"]))
+            ref = c.get("ref", "")
+            if c.get("ref_event"): ref = c["ref_event"].get("event_id", ref)
+            crow.append(dict(case_id=c["case_id"], process_id=pid, revision=c["revision"], site=c["site"], cls=c.get("cls", ""), title=c["title"], ref=ref,
+                             opened=ts(c["opened"]), closed=ts(c["closed"]) if c["closed"] else "", outcome=c["outcome"] if c["closed"] else "Open", due=c["due"].isoformat()))
+        counts[f"BPM-LOG-{pid}_cases"] = write_csv(os.path.join(reg, f"BPM-LOG-{pid}_cases.csv"), crow, GEN)
+        counts[f"BPM-LOG-{pid}_events"] = write_csv(os.path.join(reg, f"BPM-LOG-{pid}_events.csv"), erow, hdr("BPM-LOG-ACE-MOC-PRS-001_events"))
     # ---------------- scenario log for the process pages
     scn = []
     for c in w.scn.get("changes", []):

@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from engine.world import World
 from engine.util import months, ym
-from engine import business, assets, processes, controls, safety, production, finance, assurance, output
+from engine import business, assets, processes, flows, controls, safety, production, finance, assurance, output
 
 
 def sha(path):
@@ -29,7 +29,7 @@ def main():
     pack = a.pack or scn.get("pack", "ace-sim")
     version = open(os.path.join(HERE, "VERSION")).read().strip()
     w = World(ROOT, a.params, a.market, scn)
-    business.market_init(w); business.people_init(w); assets.init(w); processes.init(w); controls.init(w)
+    business.market_init(w); business.people_init(w); assets.init(w); processes.init(w); flows.init(w); controls.init(w)
     safety.init(w); production.init(w); finance.init(w); assurance.init(w)
     for m in months(w.warm, w.end):
         w.m = m; w.mstate = {}
@@ -45,6 +45,7 @@ def main():
         safety.month(w)
         safety.month_end_figures(w)
         production.month(w)
+        flows.month(w)
         finance.month(w)
         assurance.month(w)
         assurance.objectives(w)

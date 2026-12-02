@@ -75,7 +75,7 @@ dur_comp_k,7.5,,0.5,,Work takes longer when competence is low,Assumption
 dur_fat_k,7.5,,0.3,,Work takes longer when people are tired,Assumption
 r_comp,7.5,,1.0,,Rework rises when competence is low,Assumption
 r_load,7.5,,0.8,,Rework rises with overload,Assumption
-moc_rate,7.3,,10,MOCs a month,Changes raised besides those caused by events,Calibrated to ace-default (2024–2026)
+moc_rate,7.3,,8.0,MOCs a month,Changes raised besides those caused by events,Calibrated to ace-default (2024–2026)
 moc_activity_k,7.3,,0.5,,More changes when the plant is busy,Assumption
 campaigns_on,7.5,,0,0 or 1,Offshore inspections bundled into platform campaigns (set by scenario),Assumption
 campaign_weeks,7.5,,6,weeks,Interval between campaigns per platform,Assumption
@@ -181,9 +181,9 @@ step_wait_h,7.5,ACE-MOC-PRS-001:S02,24,hours,Mean waiting time at the step besid
 step_wait_h,7.5,ACE-MOC-PRS-001:S03,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-MOC-PRS-001:S05,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-MOC-PRS-001:S07,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
-step_wait_h,7.5,ACE-MOC-PRS-001:S08,260,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S08,520,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-MOC-PRS-001:S09,16,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
-step_wait_h,7.5,ACE-MOC-PRS-001:S10,70,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-MOC-PRS-001:S10,110,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S02,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S03,12,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S05,20,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
@@ -193,3 +193,42 @@ step_wait_h,7.5,ACE-AIM-PRS-001:S11,30,hours,Mean waiting time at the step besid
 step_wait_h,7.5,ACE-AIM-PRS-001:S13,40,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 wear_deferral_k,7.4,,4,,Missed maintenance makes wear faster (wear × (1 + k × share of work missed)),Assumption
 h_culture_k,7.7,,1.0,,Procedural controls decay faster when culture is below the reference,Assumption
+driver_k,7.5,,0.15,per index point,"How strongly each state driver moves a branch, wait or arrival rate (index 1 = noticeably worse than the baseline company)",Assumption
+maint_ref_h,7.5,,14000,hours a month,Maintenance hours done in a normal month (work orders scale with it),Calibrated to ace-sim-baseline
+ptw_nc_share,7.5,,0.25,share,Share of permits sent back at S08 that are recorded as non-conformances (with S17 sampling),Assumption
+arrival_rate,7.5,ACE-AIM-PRS-002,2.2,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-MNT-PRS-002,4.0,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-ENG-PRS-410,0.15,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-DOC-PRS-001,2.5,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-RSK-PRS-001,4.5,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-PRF-PRS-001,2.0,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-EMR-PRS-001,8.3,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-INC-PRS-001,0.0,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-OPS-PRS-001,4.0,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-WEL-PRS-002,3.2,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+arrival_rate,7.5,ACE-WEL-PRS-001,2.0,cases a month,Cases not handed over by another simulated process or tied to a recorded event,Calibrated to the process model's design volume
+handoff_p,7.5,ACE-MOC-PRS-001:S11>ACE-ENG-PRS-410,0.13,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-MOC-PRS-001:S11>ACE-DOC-PRS-001,0.15,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,events>ACE-PRF-PRS-001,0.5,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,events>ACE-EMR-PRS-001,0.5,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-AIM-PRS-002:S13>ACE-MNT-PRS-002,0.3,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-AIM-PRS-002:S04>ACE-INC-PRS-001,0.3,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-BPM-PRS-001:S09>ACE-DOC-PRS-001,0.5,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-EMR-PRS-001:S10>ACE-DOC-PRS-001,0.2,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-INC-PRS-001:S13>ACE-MOC-PRS-001,0.1,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-INC-PRS-001:S15>ACE-DOC-PRS-001,0.15,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-HMA-PRS-001:S07>ACE-MOC-PRS-001,0.1,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-OPS-PRS-001:S06>ACE-INC-PRS-001,0.3,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-OPS-PRS-001:S10>ACE-MOC-PRS-001,0.3,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-PRF-PRS-001:S09>ACE-DOC-PRS-001,0.5,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+handoff_p,7.5,ACE-WEL-PRS-001:S08>ACE-WEL-PRS-002,0.3,probability,A finished step starts a case in the other process (model drivers.outcomes); not listed = not simulated (counted elsewhere),Assumption
+lane_window_days,7.5,,14,days,Shortest budget window: a lane's hours are a budget over a rolling window long enough to hold three of its largest tasks; queues form only under sustained overload,Assumption
+wait_scale,7.5,ACE-COW-PRS-001,0.32,factor,"Temporary: the model's step waits add up to about its due date or more; scaled so a typical case can close in about half its due time. Fix the waits in the model, then remove this row",Calibrated to the model's due_days
+wait_scale,7.5,ACE-LOG-PRS-001,0.4,factor,"Temporary: the model's step waits add up to about its due date or more; scaled so a typical case can close in about half its due time. Fix the waits in the model, then remove this row",Calibrated to the model's due_days
+wait_scale,7.5,ACE-WEL-PRS-001,0.37,factor,"Temporary: the model's step waits add up to about its due date or more; scaled so a typical case can close in about half its due time. Fix the waits in the model, then remove this row",Calibrated to the model's due_days
+lane_window_max_days,7.5,,120,days,Longest budget window for a lane with very few hours a week,Assumption
+lane_window_tasks,7.5,,10,tasks,"A lane's budget window holds this many of its largest tasks: at normal load most tasks start at once, at 85% delays are occasional, at 100% queues of weeks build up","Calibrated (lane test, Session 8)"
+step_wait_h,7.5,ACE-MOC-PRS-001:S04,400,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+ledger_sample,7.5,ACE-COW-PRS-001,0.03,share,Share of cases written to the ledger for a busy process (about 15 a month keeps the site small); the KPIs keep the full count,Site size (Session 8)
+ledger_sample,7.5,ACE-MNT-PRS-001,0.06,share,Share of cases written to the ledger for a busy process (about 15 a month keeps the site small); the KPIs keep the full count,Site size (Session 8)
+ledger_sample,7.5,ACE-LOG-PRS-001,0.08,share,Share of cases written to the ledger for a busy process (about 15 a month keeps the site small); the KPIs keep the full count,Site size (Session 8)
