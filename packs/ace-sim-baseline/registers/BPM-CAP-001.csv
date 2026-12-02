@@ -14,116 +14,116 @@ ACE-AIM-PRS-001,L5,Logistics Coordinator (Marine & Aviation),SCM-11,1,5.2,2024-0
 ACE-AIM-PRS-001,L5,Logistics Coordinator (Marine & Aviation),SCM-11,1,5.2,2025-06-01,,Campaign bundling: one booking per platform campaign
 ACE-AIM-PRS-001,L6,Offshore Installation Manager (Area Authority),OPS-08,1,25.0,2024-01-01,,
 ACE-AIM-PRS-001,L7,Inspection contractor (NDT technicians),,2,54.3,2024-01-01,,
-ACE-COW-PRS-001,L1,Performing Authority,OPS-37,8,240.3,2024-01-01,,batch 1 model; sized to modelled load
-ACE-COW-PRS-001,L2,Permit Coordinator,OPS-25,5,158.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-COW-PRS-001,L3,Area Authority,OPS-13,9,276.3,2024-01-01,,batch 1 model; sized to modelled load
-ACE-COW-PRS-001,L4,Isolating Authority and Gas Tester,OPS-42,12,355.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-COW-PRS-001,L5,Contractor work party,,34,1006.9,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L1,Operator (originator),OPS-42,1,20.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L2,Area Authority,OPS-13,1,40.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L3,Maintenance Planner,OPS-19,7,207.1,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L4,Discipline Technical Authority,ENP-13,1,14.9,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L5,Storekeeper,SCM-12,3,84.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L6,Maintenance Superintendent,OPS-07,2,69.2,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L7,Maintenance Technician,OPS-37,22,647.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-001,L8,Reliability Engineer,OPS-27,1,40.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L1,Maintenance Superintendent (requester),OPS-07,1,1.6,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L2,Process Safety Engineer,HSE-16,1,7.3,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L3,SCE Technical Authority,ENP-06,1,4.2,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L4,Offshore Operations Manager (risk acceptance),OPS-04,1,1.8,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L5,Offshore Installation Manager,OPS-08,1,2.8,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L6,Maintenance Planner,OPS-19,1,1.8,2024-01-01,,batch 1 model; sized to modelled load
-ACE-MNT-PRS-002,L7,E&I Technician,OPS-33,1,6.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L1,Inspection Engineer,OPS-16,1,4.6,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L2,Integrity Engineer,OPS-17,1,10.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L3,Area Authority,OPS-13,1,0.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L4,Materials and Corrosion TA,ENP-08,1,2.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L5,Maintenance Planner,OPS-19,1,1.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L6,Repair contractor,,1,19.2,2024-01-01,,batch 1 model; sized to modelled load
-ACE-AIM-PRS-002,L7,Inspection Lead,OPS-06,1,1.2,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L1,Control Room Operator,OPS-30,1,1.1,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L2,Operations Engineer,OPS-22,1,8.7,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L3,Integrity Engineer,OPS-17,1,1.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L4,Process Engineering TA,ENP-12,1,1.4,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L5,I&C Engineer,ENP-18,1,1.3,2024-01-01,,batch 1 model; sized to modelled load
-ACE-OPS-PRS-001,L6,Offshore Installation Manager,OPS-08,1,0.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L1,Requester (planner),OPS-19,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L2,Logistics Coordinator,SCM-11,1,35.8,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L3,Offshore Installation Manager,OPS-08,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L4,Storekeeper,SCM-12,1,30.1,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L5,Marine Lead,SCM-05,1,7.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L6,Transport contractor,,3,95.5,2024-01-01,,batch 1 model; sized to modelled load
-ACE-LOG-PRS-001,L7,Marine and Helideck Coordinator,OPS-36,1,16.0,2024-01-01,,batch 1 model; sized to modelled load
-ACE-INC-PRS-001,L1,Site supervisor,OPS-13,1,15.4,2024-01-01,,sized to modelled load
-ACE-INC-PRS-001,L2,HSE Adviser,HSE-12,1,39.6,2024-01-01,,sized to modelled load
-ACE-INC-PRS-001,L3,Regulatory Compliance Specialist,HSE-17,1,0.6,2024-01-01,,sized to modelled load
-ACE-INC-PRS-001,L4,Investigation lead,HSE-09,1,28.4,2024-01-01,,sized to modelled load
-ACE-INC-PRS-001,L5,HSE Manager,HSE-04,1,6.0,2024-01-01,,sized to modelled load
-ACE-INC-PRS-001,L6,Action owner,OPS-07,3,97.5,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L1,Risk owner,OPS-04,1,5.5,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L2,Control owner,OPS-10,1,5.8,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L3,Risk coordinator,HSE-16,1,5.2,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L4,HSE Manager,HSE-04,1,1.3,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L5,Internal Auditor,EXEC-04,1,3.2,2024-01-01,,sized to modelled load
-ACE-RSK-PRS-001,L6,VP HSE & Compliance,HSE-01,1,0.8,2024-01-01,,sized to modelled load
-ACE-EMR-PRS-001,L1,Emergency Response Coordinator,HSE-10,1,8.7,2024-01-01,,sized to modelled load
-ACE-EMR-PRS-001,L2,Offshore Installation Manager,OPS-08,1,7.9,2024-01-01,,sized to modelled load
-ACE-EMR-PRS-001,L3,Site crew,OPS-42,1,2.7,2024-01-01,,sized to modelled load
-ACE-EMR-PRS-001,L4,Emergency Response & Security Manager,HSE-03,1,3.9,2024-01-01,,sized to modelled load
-ACE-EMR-PRS-001,L5,Action owner,OPS-07,1,4.0,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L1,Process Safety Engineer,HSE-16,1,6.0,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L2,I&C Engineer,ENP-18,1,22.1,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L3,I&C Technical Authority,ENP-07,1,1.6,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L4,SIS vendor,,1,17.5,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L5,E&I Technician,OPS-33,1,8.6,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L6,Offshore Installation Manager,OPS-08,1,0.7,2024-01-01,,sized to modelled load
-ACE-ENG-PRS-410,L7,Process Safety Lead (FSA),HSE-09,1,3.0,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L1,Completions Engineer,WEL-08,1,4.0,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L2,Drilling Supervisor (wellsite),WEL-07,1,6.4,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L3,Well Integrity Engineer,WEL-11,1,2.1,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L4,Well Integrity Lead,WEL-06,1,0.5,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L5,Receiving Area Authority,OPS-13,1,1.6,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-001,L6,Wells Administrator,WEL-14,1,0.8,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-002,L1,Production Technician,OPS-42,1,0.5,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-002,L2,Offshore Production Supervisor,OPS-13,1,0.5,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-002,L3,Well Integrity Engineer,WEL-11,1,5.7,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-002,L4,Well Integrity Lead,WEL-06,1,1.4,2024-01-01,,sized to modelled load
-ACE-WEL-PRS-002,L5,Well services contractor,,1,1.7,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L1,Author,IDK-11,2,48.4,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L2,Document Controller,IDK-07,1,13.1,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L3,Technical endorser,ENP-02,1,9.5,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L4,Document owner,HSE-07,1,3.2,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L5,Information Management Lead,IDK-04,1,3.2,2024-01-01,,sized to modelled load
-ACE-DOC-PRS-001,L6,Site document controller,OPS-40,1,6.4,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L1,Compliance & Assurance Manager,HSE-02,1,2.6,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L2,Lead auditor,HSE-13,1,31.1,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L3,Auditee manager,OPS-04,1,0.5,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L4,Action owner,OPS-07,1,11.2,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L5,Internal Auditor,EXEC-04,1,2.2,2024-01-01,,sized to modelled load
-ACE-PRF-PRS-001,L6,Head of Internal Audit,EXEC-02,1,5.4,2024-01-01,,sized to modelled load
+ACE-COW-PRS-001,L1,Performing Authority,OPS-37,8,281.1,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-COW-PRS-001,L2,Permit Coordinator,OPS-25,5,183.9,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-COW-PRS-001,L3,Area Authority,OPS-13,9,306.8,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-COW-PRS-001,L4,Isolating Authority and Gas Tester,OPS-42,12,400.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-COW-PRS-001,L5,Contractor work party,,34,1121.8,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L1,Operator (originator),OPS-42,1,22.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L2,Area Authority,OPS-13,1,45.4,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L3,Maintenance Planner,OPS-19,7,245.1,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-MNT-PRS-001,L4,Discipline Technical Authority,ENP-13,1,17.5,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-MNT-PRS-001,L5,Storekeeper,SCM-12,3,98.8,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L6,Maintenance Superintendent,OPS-07,2,80.3,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L7,Maintenance Technician,OPS-37,22,847.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-001,L8,Reliability Engineer,OPS-27,1,46.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-002,L1,Maintenance Superintendent (requester),OPS-07,1,1.9,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-002,L2,Process Safety Engineer,HSE-16,1,8.5,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-002,L3,SCE Technical Authority,ENP-06,1,4.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-MNT-PRS-002,L4,Offshore Operations Manager (risk acceptance),OPS-04,1,2.1,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-MNT-PRS-002,L5,Offshore Installation Manager,OPS-08,1,3.3,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-002,L6,Maintenance Planner,OPS-19,1,2.1,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-MNT-PRS-002,L7,E&I Technician,OPS-33,1,7.5,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-AIM-PRS-002,L1,Inspection Engineer,OPS-16,1,5.4,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-AIM-PRS-002,L2,Integrity Engineer,OPS-17,1,14.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-AIM-PRS-002,L3,Area Authority,OPS-13,1,0.3,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-AIM-PRS-002,L4,Materials and Corrosion TA,ENP-08,1,3.0,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-AIM-PRS-002,L5,Maintenance Planner,OPS-19,1,1.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-AIM-PRS-002,L6,Repair contractor,,1,21.4,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-AIM-PRS-002,L7,Inspection Lead,OPS-06,1,1.4,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-OPS-PRS-001,L1,Control Room Operator,OPS-30,1,1.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-OPS-PRS-001,L2,Operations Engineer,OPS-22,1,10.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-OPS-PRS-001,L3,Integrity Engineer,OPS-17,1,1.8,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-OPS-PRS-001,L4,Process Engineering TA,ENP-12,1,1.7,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times
+ACE-OPS-PRS-001,L5,I&C Engineer,ENP-18,1,1.5,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-OPS-PRS-001,L6,Offshore Installation Manager,OPS-08,1,0.3,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L1,Requester (planner),OPS-19,1,18.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L2,Logistics Coordinator,SCM-11,1,57.1,2024-01-01,,batch 1 model; sized to modelled load; resized to 85% load on average step times; raised 30%: four steps on every trip plus campaign trips
+ACE-LOG-PRS-001,L3,Offshore Installation Manager,OPS-08,1,18.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L4,Storekeeper,SCM-12,1,35.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L5,Marine Lead,SCM-05,1,8.5,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L6,Transport contractor,,3,196.6,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-LOG-PRS-001,L7,Marine and Helideck Coordinator,OPS-36,1,18.2,2024-01-01,,batch 1 model; sized to modelled load; resized to 72% load on average step times
+ACE-INC-PRS-001,L1,Site supervisor,OPS-13,1,18.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-INC-PRS-001,L2,HSE Adviser,HSE-12,1,46.2,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-INC-PRS-001,L3,Regulatory Compliance Specialist,HSE-17,1,0.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-INC-PRS-001,L4,Investigation lead,HSE-09,1,34.4,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-INC-PRS-001,L5,HSE Manager,HSE-04,1,6.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-INC-PRS-001,L6,Action owner,OPS-07,3,122.2,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-RSK-PRS-001,L1,Risk owner,OPS-04,1,6.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-RSK-PRS-001,L2,Control owner,OPS-10,1,6.7,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-RSK-PRS-001,L3,Risk coordinator,HSE-16,1,6.1,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-RSK-PRS-001,L4,HSE Manager,HSE-04,1,1.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-RSK-PRS-001,L5,Internal Auditor,EXEC-04,1,3.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-RSK-PRS-001,L6,VP HSE & Compliance,HSE-01,1,0.8,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-EMR-PRS-001,L1,Emergency Response Coordinator,HSE-10,1,10.1,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-EMR-PRS-001,L2,Offshore Installation Manager,OPS-08,1,9.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-EMR-PRS-001,L3,Site crew,OPS-42,1,4.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-EMR-PRS-001,L4,Emergency Response & Security Manager,HSE-03,1,4.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-EMR-PRS-001,L5,Action owner,OPS-07,1,5.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-ENG-PRS-410,L1,Process Safety Engineer,HSE-16,1,7.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-ENG-PRS-410,L2,I&C Engineer,ENP-18,1,26.0,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-ENG-PRS-410,L3,I&C Technical Authority,ENP-07,1,2.0,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-ENG-PRS-410,L4,SIS vendor,,1,19.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-ENG-PRS-410,L5,E&I Technician,OPS-33,1,10.1,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-ENG-PRS-410,L6,Offshore Installation Manager,OPS-08,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-ENG-PRS-410,L7,Process Safety Lead (FSA),HSE-09,1,3.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-001,L1,Completions Engineer,WEL-08,1,4.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-001,L2,Drilling Supervisor (wellsite),WEL-07,1,7.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-001,L3,Well Integrity Engineer,WEL-11,1,2.4,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-WEL-PRS-001,L4,Well Integrity Lead,WEL-06,1,0.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-001,L5,Receiving Area Authority,OPS-13,1,1.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-001,L6,Wells Administrator,WEL-14,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-002,L1,Production Technician,OPS-42,1,0.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-002,L2,Offshore Production Supervisor,OPS-13,1,0.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-002,L3,Well Integrity Engineer,WEL-11,1,6.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-002,L4,Well Integrity Lead,WEL-06,1,1.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-WEL-PRS-002,L5,Well services contractor,,1,2.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-DOC-PRS-001,L1,Author,IDK-11,2,64.7,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-DOC-PRS-001,L2,Document Controller,IDK-07,1,15.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-DOC-PRS-001,L3,Technical endorser,ENP-02,1,11.0,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-DOC-PRS-001,L4,Document owner,HSE-07,1,3.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-DOC-PRS-001,L5,Information Management Lead,IDK-04,1,3.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-DOC-PRS-001,L6,Site document controller,OPS-40,1,7.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-PRF-PRS-001,L1,Compliance & Assurance Manager,HSE-02,1,3.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-PRF-PRS-001,L2,Lead auditor,HSE-13,1,36.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-PRF-PRS-001,L3,Auditee manager,OPS-04,1,0.2,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-PRF-PRS-001,L4,Action owner,OPS-07,1,14.3,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-PRF-PRS-001,L5,Internal Auditor,EXEC-04,1,2.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-PRF-PRS-001,L6,Head of Internal Audit,EXEC-02,1,6.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
 ACE-CON-PRS-001,L1,Contract holder,OPS-07,1,0.5,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L2,Contracts Engineer,SCM-09,1,4.9,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L3,Contractor,,1,22.7,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L4,HSE Adviser,HSE-12,1,8.5,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L5,Quality Lead,SCM-06,1,8.5,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L6,Local Content Specialist,SCM-10,1,2.1,2024-01-01,,sized to modelled load
-ACE-CON-PRS-001,L7,Contracts Manager,SCM-02,1,0.5,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L1,Production Data Analyst,OPS-26,1,7.7,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L2,Laboratory Chemist,OPS-18,1,3.8,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L3,Custody Transfer Coordinator,OPS-15,1,3.8,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L4,Metering & Measurement Lead,ENP-09,1,6.4,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L5,Hydrocarbon Accountant,FIN-08,1,12.4,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L6,Marketing Manager (Gas & Crude),BDM-02,1,4.3,2024-01-01,,sized to modelled load
-ACE-HMA-PRS-001,L7,Buyer and partners,,1,0.5,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L1,Process owner,OPS-03,1,0.8,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L2,Strategy & Planning Analyst,EXEC-05,1,2.0,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L3,OMS Manager,HSE-07,1,2.2,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L4,Technical Writer,IDK-11,1,11.5,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L5,"Manager, Strategy & Planning",EXEC-03,1,0.8,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-001,L6,Document Controller,IDK-07,1,0.8,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L1,Process owner,OPS-03,1,6.4,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L2,Process analyst,EXEC-05,1,3.2,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L3,Lane representatives,OPS-19,1,0.8,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L4,"Manager, Strategy & Planning",EXEC-03,1,0.5,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L5,Technical Writer,IDK-11,1,6.2,2024-01-01,,sized to modelled load
-ACE-BPM-PRS-002,L6,OMS Manager,HSE-07,1,1.6,2024-01-01,,sized to modelled load
+ACE-CON-PRS-001,L2,Contracts Engineer,SCM-09,1,5.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-CON-PRS-001,L3,Contractor,,1,26.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-CON-PRS-001,L4,HSE Adviser,HSE-12,1,10.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-CON-PRS-001,L5,Quality Lead,SCM-06,1,10.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-CON-PRS-001,L6,Local Content Specialist,SCM-10,1,2.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-CON-PRS-001,L7,Contracts Manager,SCM-02,1,0.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L1,Production Data Analyst,OPS-26,1,9.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L2,Laboratory Chemist,OPS-18,1,4.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L3,Custody Transfer Coordinator,OPS-15,1,3.8,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L4,Metering & Measurement Lead,ENP-09,1,7.8,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L5,Hydrocarbon Accountant,FIN-08,1,14.5,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L6,Marketing Manager (Gas & Crude),BDM-02,1,5.0,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-HMA-PRS-001,L7,Buyer and partners,,1,0.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-001,L1,Process owner,OPS-03,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-001,L2,Strategy & Planning Analyst,EXEC-05,1,2.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-001,L3,OMS Manager,HSE-07,1,2.6,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-001,L4,Technical Writer,IDK-11,1,15.3,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-BPM-PRS-001,L5,"Manager, Strategy & Planning",EXEC-03,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-001,L6,Document Controller,IDK-07,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-002,L1,Process owner,OPS-03,1,7.7,2024-01-01,,sized to modelled load; resized to 85% load on average step times
+ACE-BPM-PRS-002,L2,Process analyst,EXEC-05,1,3.7,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-002,L3,Lane representatives,OPS-19,1,0.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-002,L4,"Manager, Strategy & Planning",EXEC-03,1,0.1,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-002,L5,Technical Writer,IDK-11,1,8.3,2024-01-01,,sized to modelled load; resized to 72% load on average step times
+ACE-BPM-PRS-002,L6,OMS Manager,HSE-07,1,1.9,2024-01-01,,sized to modelled load; resized to 72% load on average step times

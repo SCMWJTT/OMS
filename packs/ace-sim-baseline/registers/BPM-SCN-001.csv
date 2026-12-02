@@ -10,5 +10,5 @@ date,process_id,kind,description,step_id,ref
 2025-11-18,ACE-AIM-PRS-001,assurance,Conformance check rates C-AIM-004 (deferral safeguards) Degraded,S04,CI-2025-003
 2026-02-09,ACE-AIM-PRS-001,deviation,PL-101 inspection deferral extended to August 2026,S04,
 2026-05-11,ACE-MOC-PRS-001,improvement,DMAIC study opened on the Technical Authority review queue,S04,CI-2026-006
-2026-07-14,ACE-AIM-PRS-001,incident,Pinhole leak on PL-101 (near miss),S04,EV-2026-155
+2026-07-14,ACE-AIM-PRS-001,incident,Pinhole leak on PL-101 (near miss),S04,EV-2026-152
 2026-07-20,ACE-AIM-PRS-001,improvement,DMAIC study: stop campaign bundling driving deferrals of critical lines,S03,CI-2026-007

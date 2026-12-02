@@ -1,8 +1,8 @@
 # ONE Simulation Model Specification
 
-**Version 0.2 · 1 December 2026 · Owner: Cynmark Systems Limited (ONE)**
+**Version 0.3 · 2 December 2026 · Owner: Cynmark Systems Limited (ONE)**
 
-*v0.2 records the review decisions of 1 December 2026 (section 15): replay 2024–2026, staff list fixed, TT$ and US$ with a market schedule, ACE storylines kept, operating cost by category. Stage 1 is built to this version.*
+*v0.2 recorded the review decisions of 1 December 2026 (section 15). v0.3 (2 December 2026) adds all 20 processes: lanes as hours budgets, and the processes described by their model's `drivers` block (section 7.5). The calibration check now also judges each process against its own design (section 12).*
 
 How ONE simulates a company's year (or any period) so that every register, KPI, process ledger, highlight and news story in a data pack comes from one consistent chain of cause and effect. The simulator writes **data packs** (`packs/<pack>/`, see `packs/README.md`) in exactly the shape the ONE Data Standard and the ONE Process Data Requirement already define. The portal does not know or care whether a pack was simulated.
 
@@ -239,6 +239,23 @@ The process models are **not changed** by the simulator. It only supplies the fl
 
 **Process findings** (bottleneck, longest wait, rework loops, overloaded lanes, waste cost, drift from step targets) are worked out **from the ledgers** by ONE's findings layer, not by the simulator. That is the point: the simulator plants a cause, and ONE has to find it.
 
+**Lanes as hours budgets (v0.3).** Each lane has the hours `BPM-CAP-001` gives it for the process. They are a budget over a rolling window, long enough to hold about ten of the lane's largest tasks (`lane_window_tasks`, at least `lane_window_days`). A task starts as soon as the lane has hours left in the window. People make time when work arrives, so a part-time lane is not slowed artificially. Queues ("resource" waits) form only when work keeps arriving faster than the lane's share of time: at normal load most tasks start at once, at 85% delays are occasional, and at 100% queues of weeks build up.
+
+**Processes described by their `drivers` block (v0.3).** For every model except MOC and Inspection (which keep their own rules), the simulator reads the model itself:
+
+| Model field | What the simulator does |
+|---|---|
+| `drivers.arrivals` | Cases from a rate, a plan, recorded events (Incident: every recorded event except audit findings; Operating Limits: IOW excursions and Tier 3; Annulus: well integrity events), maintenance hours (permits = the permits KPI), or another process's outcome (an inspection anomaly starts Anomaly Management; an SCE test failure starts an SCE Deviation; a failed control starts a Risk Review; a closed MOC may start a SIF change or a document revision; a serious event may bring an extra audit or drill). The rate for cases not tied to anything else is `arrival_rate` |
+| `drivers.branches` | The named branch's share is multiplied by e^(k × sum of driver indices) and the others rescaled (k = `driver_k`) |
+| `drivers.waits` | The step's waiting time is multiplied the same way, and carries the named reason |
+| `drivers.outcomes` | Hand-offs to another process, with probabilities in the parameter file (`handoff_p`); hand-offs into the busy processes (permits, work orders, trips) are not added, as those have their own arrival rule |
+| `sim_defaults.ledger_sample` | Share of cases simulated in detail for busy processes; `ledger_sample` in the parameter file sets the share written to the ledger (site size). KPIs keep the full count |
+| `due_days` | Due date of a case with none of its own |
+
+**State driver indices** (0 = the baseline company, 1 = noticeably worse, capped at −2 and 6): budget pressure ÷ 20; workload (demand ÷ capacity − 1) ÷ 0.1; absence above normal ÷ 0.05; competence below 88 ÷ 5; fatigue ÷ 20; culture below reference ÷ 10; asset condition below reference ÷ 5; control health below reference ÷ 5; weather 1 in the rainy season plus shut-in days; campaigns 1 while campaigns or a maintenance campaign run.
+
+**Company measures from the process records:** drills done on time (`DRILLS`), risk reviews overdue (`RISK-REVIEW`), permit non-conformances (`PTW-NC`) and permits issued (`PTW-ISSUED`, which sets the permit arrivals) come from the process records, so the dashboards and the process pages tell the same story.
+
 ### 7.6 Events and safety
 
 Events are drawn every month for each site from a **rate**, then given a severity.
@@ -464,6 +481,8 @@ A run writes a complete pack in the existing shapes:
 | Critical roles vacant | 2–4 | same range |
 
 Public ranges (industry reporting on injury rates, lifting costs and production efficiency) are used only to check that the baseline is plausible. They are named in the parameter register's `source` column, and never shown on the site.
+
+**Process check (v0.3).** Each process is also judged against its own model: cases a year within ±30% of `volume_per_year`, no lane above 100% of its hours, and at least 60% of cases closed by their due date. MOC and Inspection are judged against the reference pack instead. `sim/check.py` prints this as a second table.
 
 **Sensitivity check.** Each starter scenario must move the outcomes it is meant to move, in the right direction, and by a believable amount. For example, the cost-cutting year should show PM compliance falling within 2–4 months, and events rising 3–9 months later.
 
