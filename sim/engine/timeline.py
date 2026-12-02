@@ -59,8 +59,8 @@ def build(w):
         d = D(c.get("date") or (c["from"] + "-01"))
         if not inrange(d): continue
         out.append(dict(date=d, type=mo.get("type", "company"), importance=mo.get("importance", 2), tone=mo.get("tone", "neutral"), site=mo.get("site", "HOF"),
-                        element=mo.get("element", ""), title=mo["title"], summary=mo.get("summary", c.get("note", "")), links=mo.get("links", []), source="scenario",
-                        why=c.get("should_cause", ""), view=c.get("view", ""), kpi=(mo.get("links") or [""])[0].replace("KPI:", "") if mo.get("links") else "",
+                        element=mo.get("element", ""), title=mo["title"], summary=mo.get("summary", c.get("note", "")), public=bool(mo.get("summary")), links=mo.get("links", []), source="scenario",
+                        why=c.get("should_cause", ""), view=c.get("view", ""), kpi=next((l[4:] for l in mo.get("links", []) if l.startswith("KPI:")), ""),
                         cause=c.get("note", "")))
     # ---- serious recorded events
     planted = {id(p.get("_event")) for p in w.plants if p.get("_event")}
@@ -94,7 +94,7 @@ def build(w):
             op, tv = tg[(kid, mo[:4])]
             out.append(dict(date=D(mo + "-01"), type="milestone" if ok else "warning", importance=2, tone="good" if ok else "bad", site="ACE",
                             element=d.get("element", ""), title=f"{d['name']} {'back on' if ok else 'off'} target",
-                            summary=f"{d['name']} {'met' if ok else 'missed'} its {mo[:4]} target ({op} {tv:g} {d.get('unit', '')}) from {mo} and stayed {'on' if ok else 'off'} it for three months.",
+                            summary=f"{d['name']} {'met' if ok else 'missed'} its {mo[:4]} target ({op} {tv:g} {d.get('unit', '')}) from {["January","February","March","April","May","June","July","August","September","October","November","December"][int(mo[5:]) - 1]} {mo[:4]} and stayed {'on' if ok else 'off'} it for three months.",
                             links=[f"KPI:{kid}"], source="kpi", why="", view=f"KPI page {kid}", kpi=kid, cause=""))
     # ---- ids, briefs
     out.sort(key=lambda x: (x["date"], -x["importance"]))
@@ -118,11 +118,13 @@ def _figures(w, kpi, d):
 
 def write(w, root):
     ms = build(w)
+    from . import news
+    w.news_counts = news.write(w, root, ms)   # stories and highlights, each naming its moment
     tdir = os.path.join(root, "timeline"); bdir = os.path.join(tdir, "briefs"); os.makedirs(bdir, exist_ok=True)
     rows = []
     for m in ms:
         rows.append(dict(moment_id=m["moment_id"], date=m["date"].isoformat(), type=m["type"], importance=m["importance"], tone=m["tone"], site=m["site"],
-                         element=m["element"], title=m["title"], summary=m["summary"], links="; ".join(m["links"]), brief=m["brief"], source=m["source"], story=""))
+                         element=m["element"], title=m["title"], summary=m["summary"], links="; ".join(m["links"]), brief=m["brief"], source=m["source"], story=m.get("story", "")))
         text = f"""---
 moment: {m['moment_id']}
 date: {m['date'].isoformat()}

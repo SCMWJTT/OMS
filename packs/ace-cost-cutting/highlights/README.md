@@ -1,3 +1,3 @@
 # highlights/
 
-Simulated packs get their highlights from the news writer (simulation stage 5). Empty for now.
+Written by the ONE news writer (sim/engine/news.py) from this pack's timeline. Each file names its moment.

@@ -2,6 +2,7 @@
 "use strict";
 const D = window.ONE_DATA;
 const PACKP = (D.pack && D.pack.path) || "packs/ace-default/"; // the active data pack folder, for "drawn from" notes
+const PACKS = D.packs || []; const PACKID = (D.pack && D.pack.id) || "";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -51,6 +52,9 @@ const EVENTS = REG["INC-REG-001_events"]; const EVBY = Object.fromEntries(EVENTS
 const ACTIONS = REG["INC-REG-001_actions"]; const MOCS = REG["MOC-REG-001"];
 const KPIS = REG["PRF-REG-001_kpis"];
 const SERIES = {}; for (const r of REG["PRF-REG-001_monthly"]) if (r.site === "ACE") (SERIES[r.kpi_id] ||= []).push([r.month, +r.value]);
+// measures kept by site (counts, volumes) get a company line too: the sum of the sites, month by month
+{ const add = {}; for (const r of REG["PRF-REG-001_monthly"]) if (r.site !== "ACE" && !SERIES[r.kpi_id] && r.value !== "" && (KPIS.find((k) => k.kpi_id === r.kpi_id) || {}).scope === "site") { const m = (add[r.kpi_id] ||= {}); m[r.month] = (m[r.month] || 0) + +r.value; }
+  for (const [k, m] of Object.entries(add)) SERIES[k] = Object.keys(m).sort().map((mo) => [mo, Math.round(m[mo] * 1000) / 1000]); }
 const sysEls = (s) => D.protocol.systems[s]?.elements || [];
 
 // element of a control: the primary OMS tag of the section it is written in
@@ -122,7 +126,7 @@ const NAV = [
   ["#/", "OMS wheel"], ["#/library", "Library", DOCS.length], ["#/review", "Comments and edits", ""], ["sep"],
   ["#/barriers", "Barriers"], ["#/risk", "Risks", RISKS.length], ["#/controls", "Controls", CTLS.length], ["sep"],
   ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
-  ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
+  ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/scenarios", "Company realities", PACKS.length || ""], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
 ];
 $("#nav").innerHTML = NAV.map(([h, l, c]) => h === "sep" ? `<li class="sep" aria-hidden="true"></li>` : h === "head" ? `<li class="navhead">${l}</li>` : `<li><a href="${h}">${l}<span class="count" ${h === "#/review" ? 'id="navNotes"' : ""}>${c ?? ""}</span></a></li>`).join("");
 $("#built").textContent = `Built ${fmt(new Date(D.built))} from ${DOCS.length} documents and ${Object.keys(REG).length} registers in the repository.`;
@@ -171,7 +175,9 @@ function band(on) {
   const chips = ELS.map((e) => `<a class="echip${w && w[e.id] ? " on" : w ? " dim" : ""}" style="--c:${ECOL[e.id]}" href="#/el/${e.id}"><b style="color:${ON(e.id)}">${e.id}</b>${SHORT[e.id]}</a>`).join("");
   return `<div class="band"><svg viewBox="-6 -6 112 112" role="img" aria-label="OMS wheel">${segs}<circle cx="50" cy="50" r="19" fill="#fff"/><text x="50" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#17262E">ONE</text></svg><nav class="chips" aria-label="OMS elements">${chips}</nav></div>`;
 }
-function page(on, html) { $("#main").innerHTML = band(on) + html; }
+// the company reality (data pack) on show: a strip at the top of every page, linking to its page under Company
+const packBar = () => D.pack ? `<div class="packbar"><span>Company reality: <b>${esc(D.pack.name || PACKID)}</b>${PACKID === "ace-default" ? " (the hand-built reference)" : " · simulated 2024–2026"}</span><a href="#/scenario/${PACKID}">What is happening in this reality →</a></div>` : "";
+function page(on, html) { $("#main").innerHTML = packBar() + band(on) + html; }
 document.addEventListener("click", (e) => { const s = e.target.closest?.("[data-goel]"); if (s) location.hash = `#/el/${s.dataset.goel}`; });
 
 // ---------- home: the OMS wheel ----------
