@@ -1,0 +1,39 @@
+{
+ "process_id": "ACE-WEL-PRS-002",
+ "owner": "Shalini Jaggernauth — Well Integrity Lead",
+ "data_champion": "OMS data champion (to be appointed)",
+ "refresh": "daily extract",
+ "demo_note": "ACE has no live systems: the ledger is written by the simulator (sim/) into packs/<pack>/registers/ in this shape.",
+ "cases": {
+  "source": "Annulus pressure log",
+  "fields": {
+   "case_id": "record number",
+   "opened": "date raised",
+   "closed": "date closed",
+   "outcome": "final status",
+   "due": "target or expiry date",
+   "site": "location"
+  }
+ },
+ "events": {
+  "source": "status history of the same system, plus the permit and CMMS records it links to",
+  "fields": {
+   "arrived": "status changed to waiting at this step",
+   "started": "assignee began work",
+   "finished": "status moved on",
+   "branch": "decision recorded",
+   "wait_reason": "reason drop-down (to be added to the form)",
+   "rework_reason": "return reason drop-down"
+  }
+ },
+ "capacity": {
+  "source": "rosters and role assignments, monthly",
+  "file": "registers/BPM-CAP-001.csv"
+ },
+ "costs": {
+  "source": "ERP and logistics booking",
+  "fields": {
+   "trip": "booking or flight reference"
+  }
+ }
+}

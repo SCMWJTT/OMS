@@ -1,0 +1,628 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-BPM-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Process Register Maintenance Process",
+ "summary": "Keeps the Process Register true: a process owner requests a new, changed or retired process; it is placed in the architecture, its golden thread to policy and documents checked, the PRS pair and model file written and validated, the owner appointed, and the register reconciled with the document register.",
+ "character": "information",
+ "apqc": {
+  "l1": "12 Manage Business Performance",
+  "l2": "12.4 Manage processes",
+  "l3": "Process Register Maintenance Process"
+ },
+ "owner": "Gary Ho Sing — Manager, Strategy & Planning",
+ "function": "CEO Office",
+ "policy": "ACE-OMS-POL-001",
+ "commitments": [
+  "ACE-OMS-POL-001#COM_PROCESS_APPROACH",
+  "ACE-OMS-POL-001#COM_MATURITY"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-BPM-PRA-001",
+ "oms_tags": [
+  "7.1",
+  "1.7"
+ ],
+ "objectives": [
+  "OBJ-26-08"
+ ],
+ "ledger": "BPM-LOG-ACE-BPM-PRS-001",
+ "case_label": "register change",
+ "sipoc": {
+  "suppliers": [
+   "Process owners",
+   "MOC",
+   "OMS Manager"
+  ],
+  "inputs": [
+   "Change request",
+   "Architecture",
+   "Documents"
+  ],
+  "process": [
+   "Request",
+   "Place",
+   "Check",
+   "Model",
+   "Approve",
+   "Reconcile"
+  ],
+  "outputs": [
+   "Current Process Register",
+   "Model files",
+   "Appointed owners"
+  ],
+  "customers": [
+   "Everyone using ONE",
+   "Audit"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Process owner",
+   "role_id": "OPS-03",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Strategy & Planning Analyst",
+   "role_id": "EXEC-05",
+   "function": "EXEC"
+  },
+  {
+   "id": "L3",
+   "role": "OMS Manager",
+   "role_id": "HSE-07",
+   "function": "HSE"
+  },
+  {
+   "id": "L4",
+   "role": "Technical Writer",
+   "role_id": "IDK-11",
+   "function": "IDK"
+  },
+  {
+   "id": "L5",
+   "role": "Manager, Strategy & Planning",
+   "role_id": "EXEC-03",
+   "function": "EXEC"
+  },
+  {
+   "id": "L6",
+   "role": "Document Controller",
+   "role_id": "IDK-07",
+   "function": "IDK"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Process to add, change or retire",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Request the register change",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H010"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "mo.process",
+   "element": 1,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Place it in the process architecture",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H004",
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H006",
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H007"
+   ],
+   "controls": [
+    "C-BPM-002",
+    "C-BPM-003"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "mo.process",
+   "element": 1,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Check the golden thread",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H003",
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H009"
+   ],
+   "controls": [
+    "C-BPM-001",
+    "C-BPM-005",
+    "C-BPM-006",
+    "C-BPM-004"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "mo.compliance",
+   "element": 1,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Traceable?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "Traceable",
+     "p": 0.8
+    },
+    {
+     "to": "S03",
+     "label": "Gaps",
+     "p": 0.2,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 1,
+   "target_days": 1
+  },
+  {
+   "id": "S06",
+   "lane": "L4",
+   "type": "task",
+   "name": "Write the PRS pair and model file",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-BPM-PRA-002#ACE_BPM_PRA_002_H003",
+    "ACE-BPM-PRA-002#ACE_BPM_PRA_002_H005",
+    "ACE-BPM-PRA-002#ACE_BPM_PRA_002_H006"
+   ],
+   "controls": [
+    "C-BPM-020",
+    "C-BPM-021",
+    "C-BPM-022"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     40
+    ],
+    "wait_h": 120,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "doc.generic",
+   "element": 7,
+   "target_days": 21,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L4",
+   "type": "task",
+   "name": "Validate the model file",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-002#ACE_BPM_PRA_002_H008",
+    "ACE-BPM-PRA-002#ACE_BPM_PRA_002_H010"
+   ],
+   "controls": [
+    "C-BPM-023",
+    "C-BPM-024",
+    "C-BPM-025"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "st.effective",
+   "element": 7,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L5",
+   "type": "task",
+   "name": "Approve and appoint the owner",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H007",
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H014"
+   ],
+   "controls": [
+    "C-BPM-008"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 96,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "flow.approval",
+   "element": 1,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L6",
+   "type": "task",
+   "name": "Update the register and reconcile",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H010",
+    "ACE-BPM-PRA-001#ACE_BPM_PRA_001_H012"
+   ],
+   "controls": [
+    "C-BPM-007",
+    "C-BPM-009"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 72,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "data.register",
+   "element": 7,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "end",
+   "name": "Register current",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S06",
+   "to": "S07",
+   "type": "information",
+   "carries": "Model file"
+  },
+  {
+   "from": "S09",
+   "to": "ACE-DOC-PRS-001",
+   "type": "information",
+   "carries": "PRS documents for publication"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from request to register current (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 45 days",
+   "threshold": 45,
+   "better": "down"
+  },
+  {
+   "name": "Changes traceable first time",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 80%",
+   "threshold": 80,
+   "better": "up"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "While a process waits for its owner and model it runs unmanaged. Each day is costed at a share of the owner's time that is not being spent on it.",
+  "delay_key": "BPM_DELAY_DAY",
+  "keys": [
+   "BPM_DELAY_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-BPM-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 30,
+  "rates_per_h": {
+   "L1": 60,
+   "L2": 21,
+   "L3": 42,
+   "L4": 21,
+   "L5": 60,
+   "L6": 21
+  }
+ },
+ "due_days": 45,
+ "stages": [
+  {
+   "id": "request",
+   "name": "Request and place",
+   "icon": "mo.process",
+   "element": 1,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "summary": "The change is placed in the architecture and its golden thread checked."
+  },
+  {
+   "id": "model",
+   "name": "Document and model",
+   "icon": "doc.generic",
+   "element": 7,
+   "steps": [
+    "S06",
+    "S07"
+   ],
+   "summary": "The PRS pair and model file are written and validated."
+  },
+  {
+   "id": "approve",
+   "name": "Approve and record",
+   "icon": "data.register",
+   "element": 7,
+   "steps": [
+    "S08",
+    "S09",
+    "S10"
+   ],
+   "summary": "An owner is appointed and the register reconciled."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Process Register",
+   "icon": "data.register",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Process architecture",
+   "icon": "mo.process",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Document register",
+   "icon": "data.register",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "PRS pair and model file",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Process Architecture Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-BPM-PRA-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-BPM-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "rate",
+   "per_month": 2.5,
+   "from": "requests from process owners",
+   "plus": [
+    "organisational MOC",
+    "growth adds processes"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "Gaps",
+    "rises_with": [
+     "workload",
+     "low_competence"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S06": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S08": {
+    "reason": "approval",
+    "rises_with": [
+     "absence"
+    ]
+   },
+   "S09": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S09": [
+    "documents through ACE-DOC-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:PROC-CURRENT"
+  ]
+ },
+ "learning": {
+  "steady": "A couple of changes a month, register reconciled quarterly.",
+  "drifting": "Model writing (S06) backs up; reconciliation skipped; register drifts from documents.",
+  "recovery": "Processes revised after an event; writer lane busy.",
+  "cost_cutting": "Writer lane cut; changes wait.",
+  "growth": "New processes for new assets; architecture checks queue."
+ }
+}

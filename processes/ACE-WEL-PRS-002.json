@@ -1,0 +1,690 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-WEL-PRS-002",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Annulus Pressure Management Process",
+ "summary": "Answers abnormal annulus pressure before it becomes a well integrity failure: record and compare with MAASP, tell Well Integrity, diagnose the source, approve any bleed-down or test plan, run it, and re-categorise the well if pressure builds back. Monitoring is updated before the case closes.",
+ "character": "mixed",
+ "apqc": {
+  "l1": "2 Develop and Manage Wells",
+  "l2": "2.4 Manage well integrity",
+  "l3": "Annulus Pressure Management Process"
+ },
+ "owner": "Shalini Jaggernauth — Well Integrity Lead",
+ "function": "Wells",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_ASSET_INTEGRITY",
+  "ACE-LDR-POL-001#COM_OPERATING_LIMITS"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-WEL-PRA-001",
+ "oms_tags": [
+  "6.4"
+ ],
+ "objectives": [
+  "OBJ-26-03",
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-WEL-PRS-002",
+ "case_label": "annulus case",
+ "sipoc": {
+  "suppliers": [
+   "Operator rounds",
+   "Unmanned platform visits",
+   "Well handover"
+  ],
+  "inputs": [
+   "Annulus readings",
+   "MAASP",
+   "Schematic"
+  ],
+  "process": [
+   "Record",
+   "Notify",
+   "Diagnose",
+   "Bleed and test",
+   "Re-categorise",
+   "Close"
+  ],
+  "outputs": [
+   "Explained pressure",
+   "Re-categorised wells",
+   "Repair requests"
+  ],
+  "customers": [
+   "Operations",
+   "Wells",
+   "Risk and Control Review"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Production Technician",
+   "role_id": "OPS-42",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Offshore Production Supervisor",
+   "role_id": "OPS-13",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Well Integrity Engineer",
+   "role_id": "WEL-11",
+   "function": "WEL"
+  },
+  {
+   "id": "L4",
+   "role": "Well Integrity Lead",
+   "role_id": "WEL-06",
+   "function": "WEL"
+  },
+  {
+   "id": "L5",
+   "role": "Well services contractor",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Abnormal annulus pressure seen",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Record it and compare with MAASP",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H006",
+    "ACE-WEL-STD-001#ACE_WEL_STD_001_H208"
+   ],
+   "controls": [
+    "C-WEL-006",
+    "C-WEL-011"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 1,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "data.reading",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Notify Well Integrity",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H006"
+   ],
+   "controls": [
+    "C-WEL-008"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "wait_h": 4,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "flow.information",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Diagnose the source",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H006"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "mo.finding",
+   "element": 6,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Needs action?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S10",
+     "label": "Within limits, explained",
+     "p": 0.6
+    },
+    {
+     "to": "S06",
+     "label": "Needs action",
+     "p": 0.4
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L4",
+   "type": "task",
+   "name": "Approve the bleed-down or test plan",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H006"
+   ],
+   "controls": [
+    "C-WEL-007"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "flow.approval",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L5",
+   "type": "task",
+   "name": "Bleed down and run diagnostic tests",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H006"
+   ],
+   "controls": [
+    "C-WEL-007"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 120,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "org.contractor",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Pressure builds back?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S10",
+     "label": "Stable",
+     "p": 0.7
+    },
+    {
+     "to": "S09",
+     "label": "Builds back",
+     "p": 0.3
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L4",
+   "type": "task",
+   "name": "Change the category and plan the repair",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H005"
+   ],
+   "controls": [
+    "C-WEL-004",
+    "C-WEL-005"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 72,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "st.degraded",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L3",
+   "type": "task",
+   "name": "Update monitoring and close",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H009"
+   ],
+   "controls": [
+    "C-WEL-012"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "flow.timer",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L3",
+   "type": "end",
+   "name": "Annulus case closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S03",
+   "to": "S04",
+   "type": "information",
+   "carries": "Pressure trend"
+  },
+  {
+   "from": "S07",
+   "to": "S07",
+   "type": "people",
+   "carries": "Well services crew by boat"
+  },
+  {
+   "from": "S09",
+   "to": "ACE-MNT-PRS-001",
+   "type": "information",
+   "carries": "Repair or workover request"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from abnormal reading to closed case (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 14 days",
+   "threshold": 14,
+   "better": "down"
+  },
+  {
+   "name": "Annulus cases closed within 21 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 85%",
+   "threshold": 85,
+   "better": "up"
+  },
+  {
+   "name": "Cases where pressure builds back",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 30%",
+   "threshold": 30,
+   "better": "down",
+   "step": "S08",
+   "branch": "Builds back"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "An unexplained annulus pressure is an early sign of barrier failure. Each open day is costed at a small chance of a well integrity incident times its cost.",
+  "delay_key": "ANN_RISK_DAY",
+  "keys": [
+   "ANN_RISK_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-WEL-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 40,
+  "rates_per_h": {
+   "L1": 12,
+   "L2": 32,
+   "L3": 21,
+   "L4": 42,
+   "L5": 85
+  }
+ },
+ "due_days": 21,
+ "stages": [
+  {
+   "id": "detect",
+   "name": "Detect and notify",
+   "icon": "data.reading",
+   "element": 6,
+   "steps": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "summary": "The reading is compared with MAASP and Well Integrity told."
+  },
+  {
+   "id": "diagnose",
+   "name": "Diagnose",
+   "icon": "mo.finding",
+   "element": 6,
+   "steps": [
+    "S04",
+    "S05"
+   ],
+   "summary": "Well Integrity finds the source and decides whether action is needed."
+  },
+  {
+   "id": "act",
+   "name": "Bleed and test",
+   "icon": "org.contractor",
+   "element": 6,
+   "steps": [
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ],
+   "summary": "An approved plan is run; wells where pressure builds back are re-categorised."
+  },
+  {
+   "id": "close",
+   "name": "Close",
+   "icon": "flow.timer",
+   "element": 6,
+   "steps": [
+    "S10",
+    "S11"
+   ],
+   "summary": "Monitoring is updated and the case closed."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Annulus pressure log",
+   "icon": "data.reading",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "MAASP sheet",
+   "icon": "data.register",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Well barrier schematic",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Bleed-down plan",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Integrity category",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A06",
+   "name": "Well Integrity Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-WEL-PRA-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-WEL-PRS-002.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "events",
+   "per_month": 3.3,
+   "from": "annulus readings above threshold",
+   "plus": [
+    "restrictions from ACE-WEL-PRS-001:S08",
+    "rises as asset_condition falls"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "Needs action",
+    "rises_with": [
+     "asset_condition"
+    ]
+   },
+   "S08": {
+    "label": "Builds back",
+    "rises_with": [
+     "asset_condition"
+    ]
+   }
+  },
+  "waits": {
+   "S04": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S06": {
+    "reason": "approval",
+    "rises_with": [
+     "absence"
+    ]
+   },
+   "S07": {
+    "reason": "transport",
+    "rises_with": [
+     "weather",
+     "campaigns"
+    ]
+   }
+  },
+  "outcomes": {
+   "S09": [
+    "workover or repair through ACE-MNT-PRS-001",
+    "may raise a deviation"
+   ]
+  },
+  "feeds": [
+   "KPI:DEFER-OIL"
+  ]
+ },
+ "learning": {
+  "steady": "A few cases a month, most explained by thermal effects and closed in two weeks.",
+  "drifting": "More cases need action as wells age; bleed-downs wait for boats; more wells re-categorised.",
+  "recovery": "Burst of re-categorisation after an event; Well Integrity Lead lane busy.",
+  "cost_cutting": "Contractor visits bundled; cases stay open longer.",
+  "growth": "New wells add readings; engineer lane is the gap."
+ }
+}

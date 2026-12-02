@@ -1,0 +1,686 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-EMR-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Emergency Drill and Exercise Process",
+ "summary": "Proves that people and equipment are ready: set the scenario and objectives from the exercise programme, plan major exercises with agencies, brief and run the drill, debrief and record findings, fix what failed and update the emergency plan.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "7 Manage HSE",
+  "l2": "7.5 Prepare for emergencies",
+  "l3": "Emergency Drill and Exercise Process"
+ },
+ "owner": "Jenelle Paul — Emergency Response & Security Manager",
+ "function": "HSE & Compliance",
+ "policy": "ACE-RSK-POL-001",
+ "commitments": [
+  "ACE-RSK-POL-001#COM_EMERGENCY"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-EMR-STD-001",
+ "oms_tags": [
+  "7.3"
+ ],
+ "objectives": [
+  "OBJ-26-01",
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-EMR-PRS-001",
+ "case_label": "drill",
+ "sipoc": {
+  "suppliers": [
+   "Exercise programme",
+   "Agencies",
+   "Sites"
+  ],
+  "inputs": [
+   "Scenario",
+   "Emergency response plan",
+   "Crew"
+  ],
+  "process": [
+   "Plan",
+   "Brief",
+   "Run",
+   "Debrief",
+   "Fix"
+  ],
+  "outputs": [
+   "Exercise report",
+   "Actions",
+   "Updated plan"
+  ],
+  "customers": [
+   "Sites",
+   "Regulator",
+   "Leadership"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Emergency Response Coordinator",
+   "role_id": "HSE-10",
+   "function": "HSE"
+  },
+  {
+   "id": "L2",
+   "role": "Offshore Installation Manager",
+   "role_id": "OPS-08",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Site crew",
+   "role_id": "OPS-42",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Emergency Response & Security Manager",
+   "role_id": "HSE-03",
+   "function": "HSE"
+  },
+  {
+   "id": "L5",
+   "role": "Action owner",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Drill falls due in the programme",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Set the scenario and objectives",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H016"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "doc.PLN",
+   "element": 7,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L1",
+   "type": "xor",
+   "name": "Exercise type?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L1"
+   },
+   "branches": [
+    {
+     "to": "S04",
+     "label": "Site drill",
+     "p": 0.85
+    },
+    {
+     "to": "S05",
+     "label": "Major exercise with agencies",
+     "p": 0.15
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "task",
+   "name": "Plan with agencies and partners",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H018",
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H019"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 168,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "ext.regulator",
+   "element": 7,
+   "target_days": 21,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "task",
+   "name": "Brief the site and schedule the drill",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H016"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "flow.timer",
+   "element": 7,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Goes ahead as scheduled?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "Runs",
+     "p": 0.85
+    },
+    {
+     "to": "S04",
+     "label": "Postponed",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "weather"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1
+  },
+  {
+   "id": "S07",
+   "lane": "L3",
+   "type": "task",
+   "name": "Run the drill",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H009",
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H031"
+   ],
+   "controls": [
+    "C-EMR-001"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     3
+    ],
+    "wait_h": 0,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "org.team",
+   "element": 7,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L2",
+   "type": "task",
+   "name": "Debrief and record findings",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H017",
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H033"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     1.5,
+     3
+    ],
+    "wait_h": 4,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "mo.finding",
+   "element": 7,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Objectives met?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S10",
+     "label": "Met",
+     "p": 0.75
+    },
+    {
+     "to": "S11",
+     "label": "Not met",
+     "p": 0.25
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L5",
+   "type": "task",
+   "name": "Close findings and fix equipment",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H017"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     6,
+     16
+    ],
+    "wait_h": 240,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "mo.action",
+   "element": 7,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L1",
+   "type": "task",
+   "name": "Update the plan and readiness record",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H017",
+    "ACE-EMR-STD-001#ACE_EMR_STD_001_H027"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 72,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "doc.PLN",
+   "element": 7,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L1",
+   "type": "end",
+   "name": "Drill closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S05",
+   "to": "S04",
+   "type": "information",
+   "carries": "Agency roles and timings"
+  },
+  {
+   "from": "S07",
+   "to": "S07",
+   "type": "people",
+   "carries": "Crew to muster and response stations"
+  },
+  {
+   "from": "S11",
+   "to": "ACE-MNT-PRS-001",
+   "type": "information",
+   "carries": "Repairs to emergency equipment"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from drill due to drill closed (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 30 days",
+   "threshold": 30,
+   "better": "down"
+  },
+  {
+   "name": "Drills postponed",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 10%",
+   "threshold": 10,
+   "better": "down",
+   "step": "S06",
+   "branch": "Postponed"
+  },
+  {
+   "name": "Drills that did not meet objectives",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 25%",
+   "threshold": 25,
+   "better": "down",
+   "step": "S09",
+   "branch": "Not met"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "Each day a due drill is not done, or its findings stay open, the site's readiness is unproven. That gap is costed at a small daily share of the cost of a poor response.",
+  "delay_key": "EMR_DRILL_DAY",
+  "keys": [
+   "EMR_DRILL_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-EMR-STD-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 100,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 42,
+   "L3": 12,
+   "L4": 60,
+   "L5": 42
+  }
+ },
+ "due_days": 30,
+ "stages": [
+  {
+   "id": "plan",
+   "name": "Plan",
+   "icon": "doc.PLN",
+   "element": 7,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S05"
+   ],
+   "summary": "The scenario and objectives are set; major exercises are planned with the agencies."
+  },
+  {
+   "id": "run",
+   "name": "Run",
+   "icon": "org.team",
+   "element": 7,
+   "steps": [
+    "S04",
+    "S06",
+    "S07"
+   ],
+   "summary": "The site is briefed and the drill runs, or is postponed."
+  },
+  {
+   "id": "learn",
+   "name": "Debrief and fix",
+   "icon": "mo.finding",
+   "element": 7,
+   "steps": [
+    "S08",
+    "S09",
+    "S11",
+    "S10",
+    "S12"
+   ],
+   "summary": "Findings are recorded, fixed and fed back into the emergency plan."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Exercise programme",
+   "icon": "doc.PLN",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Drill scenario and objectives",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Exercise report",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Drill actions",
+   "icon": "mo.action",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A05",
+   "name": "Site emergency response plan",
+   "icon": "doc.PLN",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Emergency Response Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-EMR-STD-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-EMR-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "asset_plan",
+   "per_month": 8.5,
+   "from": "the yearly exercise programme",
+   "plus": [
+    "extra drills after an incident in ACE-INC-PRS-001"
+   ]
+  },
+  "branches": {
+   "S06": {
+    "label": "Postponed",
+    "rises_with": [
+     "weather",
+     "workload",
+     "campaigns"
+    ]
+   },
+   "S09": {
+    "label": "Not met",
+    "rises_with": [
+     "low_competence",
+     "absence",
+     "fatigue"
+    ]
+   }
+  },
+  "waits": {
+   "S04": {
+    "reason": "window",
+    "rises_with": [
+     "campaigns",
+     "workload"
+    ]
+   },
+   "S05": {
+    "reason": "information"
+   },
+   "S11": {
+    "reason": "parts",
+    "rises_with": [
+     "budget_pressure"
+    ]
+   }
+  },
+  "outcomes": {
+   "S11": [
+    "equipment repairs in ACE-MNT-PRS-001"
+   ],
+   "S10": [
+    "plan revision in ACE-DOC-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:DRILLS"
+  ]
+ },
+ "learning": {
+  "steady": "Drills on schedule; most meet objectives; findings closed within a month.",
+  "drifting": "Postponements at S06 rise during busy periods; drills shortened; objectives missed more often.",
+  "recovery": "Extra drills after an event; findings at S11 spike.",
+  "cost_cutting": "Major exercises dropped; equipment findings wait for budget.",
+  "growth": "New sites need new plans; coordinator lane runs hot."
+ }
+}

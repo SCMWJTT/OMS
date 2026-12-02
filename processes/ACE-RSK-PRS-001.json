@@ -1,0 +1,786 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-RSK-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Risk and Control Review Process",
+ "summary": "Keeps each significant risk and its controls honest: gather the incidents, KPIs and control health, test the controls with evidence, escalate failures, then reassess the risk with its owner. Risks above appetite go to the right level to accept or demand more controls. Critical controls get an independent test on their cycle.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "7 Manage HSE",
+  "l2": "7.1 Manage risk",
+  "l3": "Risk and Control Review Process"
+ },
+ "owner": "Christina Bain — HSE Manager",
+ "function": "HSE & Compliance",
+ "policy": "ACE-RSK-POL-001",
+ "commitments": [
+  "ACE-RSK-POL-001#COM_ASSESS",
+  "ACE-RSK-POL-001#COM_BARRIERS",
+  "ACE-RSK-POL-001#COM_EARLY_WARNING"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-RSK-PRA-001",
+ "oms_tags": [
+  "5.1",
+  "5.2"
+ ],
+ "objectives": [
+  "OBJ-26-02",
+  "OBJ-26-03"
+ ],
+ "ledger": "BPM-LOG-ACE-RSK-PRS-001",
+ "case_label": "risk review",
+ "sipoc": {
+  "suppliers": [
+   "Incident investigation",
+   "Control owners",
+   "KPIs"
+  ],
+  "inputs": [
+   "Risk register",
+   "Control health",
+   "Incidents"
+  ],
+  "process": [
+   "Gather",
+   "Test",
+   "Reassess",
+   "Decide",
+   "Record",
+   "Assure"
+  ],
+  "outputs": [
+   "Reviewed risk",
+   "Control health",
+   "Recovery actions",
+   "Acceptance decisions"
+  ],
+  "customers": [
+   "Leadership",
+   "Audit",
+   "Process owners"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Risk owner",
+   "role_id": "OPS-04",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Control owner",
+   "role_id": "OPS-10",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Risk coordinator",
+   "role_id": "HSE-16",
+   "function": "HSE"
+  },
+  {
+   "id": "L4",
+   "role": "HSE Manager",
+   "role_id": "HSE-04",
+   "function": "HSE"
+  },
+  {
+   "id": "L5",
+   "role": "Internal Auditor",
+   "role_id": "EXEC-04",
+   "function": "EXEC"
+  },
+  {
+   "id": "L6",
+   "role": "VP HSE & Compliance",
+   "role_id": "HSE-01",
+   "function": "HSE"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L3",
+   "type": "start",
+   "name": "Review falls due or a trigger",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L3",
+   "type": "task",
+   "name": "Gather incidents, KPIs and control health",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H006",
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H007"
+   ],
+   "controls": [
+    "C-RSK-006"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "data.dashboard",
+   "element": 5,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Test the controls and record evidence",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H008"
+   ],
+   "controls": [
+    "C-RSK-008"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 96,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "st.effective",
+   "element": 5,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Any control failed or untested?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "All effective",
+     "p": 0.6
+    },
+    {
+     "to": "S05",
+     "label": "Failed or untested",
+     "p": 0.4
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 5,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "task",
+   "name": "Escalate and set recovery actions",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H008"
+   ],
+   "controls": [
+    "C-RSK-007"
+   ],
+   "commitment": "ACE-RSK-POL-001#COM_EARLY_WARNING",
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 24,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "st.failed",
+   "element": 5,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L1",
+   "type": "task",
+   "name": "Reassess the risk with its owner",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H003",
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H009"
+   ],
+   "controls": [
+    "C-RSK-001",
+    "C-RSK-002"
+   ],
+   "commitment": "ACE-RSK-POL-001#COM_ASSESS",
+   "sim": {
+    "dur_h": [
+     2,
+     3,
+     6
+    ],
+    "wait_h": 72,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "mo.risk",
+   "element": 5,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L1",
+   "type": "xor",
+   "name": "Within appetite?",
+   "value": "BVA",
+   "threshold": "ACE-RSK-POL-001#DR_APPETITE",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L1"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "Within appetite",
+     "p": 0.8
+    },
+    {
+     "to": "S08",
+     "label": "Above appetite",
+     "p": 0.2
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 5,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L6",
+   "type": "task",
+   "name": "Decide to accept or require more controls",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-RSK-POL-001#DR_ACCEPTANCE"
+   ],
+   "controls": [
+    "C-RSK-009"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     3
+    ],
+    "wait_h": 120,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "flow.approval",
+   "element": 5,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "xor",
+   "name": "Risk accepted?",
+   "value": "BVA",
+   "threshold": "ACE-RSK-POL-001#DR_ACCEPTANCE",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L6"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "Accepted",
+     "p": 0.7
+    },
+    {
+     "to": "S06",
+     "label": "More controls",
+     "p": 0.3,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 5,
+   "target_days": 1
+  },
+  {
+   "id": "S09",
+   "lane": "L3",
+   "type": "task",
+   "name": "Update the risk and controls registers",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H005",
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H006"
+   ],
+   "controls": [
+    "C-RSK-004",
+    "C-RSK-005",
+    "C-RSK-003"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "data.register",
+   "element": 5,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Critical control due an independent test?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S12",
+     "label": "Test due",
+     "p": 0.25
+    },
+    {
+     "to": "S13",
+     "label": "Not due",
+     "p": 0.75
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 5,
+   "target_days": 1
+  },
+  {
+   "id": "S12",
+   "lane": "L5",
+   "type": "task",
+   "name": "Independently test the critical controls",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H011",
+    "ACE-RSK-PRA-001#ACE_RSK_PRA_001_H013"
+   ],
+   "controls": [
+    "C-RSK-010",
+    "C-RSK-011",
+    "C-RSK-012"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 240,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "mo.compliance",
+   "element": 10,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    },
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L3",
+   "type": "end",
+   "name": "Risk reviewed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Control health and incidents"
+  },
+  {
+   "from": "S05",
+   "to": "ACE-MNT-PRS-001",
+   "type": "information",
+   "carries": "Work to restore a failed control"
+  },
+  {
+   "from": "S09",
+   "to": "S11",
+   "type": "information",
+   "carries": "Updated registers"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from review due to completed review (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 30 days",
+   "threshold": 30,
+   "better": "down"
+  },
+  {
+   "name": "Reviews completed within 30 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  },
+  {
+   "name": "Reviews finding a failed or untested control",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 20%",
+   "threshold": 20,
+   "better": "down",
+   "step": "S04",
+   "branch": "Failed or untested"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "A risk whose controls have not been checked can drift unseen. Each overdue review-day is costed at a small daily chance that a degraded control goes unnoticed times its consequence.",
+  "delay_key": "RSK_REVIEW_DAY",
+  "keys": [
+   "RSK_REVIEW_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-RSK-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 60,
+  "rates_per_h": {
+   "L1": 60,
+   "L2": 42,
+   "L3": 21,
+   "L4": 60,
+   "L5": 21,
+   "L6": 106
+  }
+ },
+ "due_days": 30,
+ "stages": [
+  {
+   "id": "gather",
+   "name": "Gather and test",
+   "icon": "st.effective",
+   "element": 5,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "summary": "Evidence is gathered and the controls tested; failures are escalated at once."
+  },
+  {
+   "id": "assess",
+   "name": "Reassess",
+   "icon": "mo.risk",
+   "element": 5,
+   "steps": [
+    "S06",
+    "S07",
+    "S08",
+    "S10"
+   ],
+   "summary": "The owner reassesses the risk; anything above appetite goes up for a decision."
+  },
+  {
+   "id": "record",
+   "name": "Record and assure",
+   "icon": "data.register",
+   "element": 5,
+   "steps": [
+    "S09",
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "summary": "Registers are updated and critical controls get their independent test."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Risk register",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "Controls register",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A03",
+   "name": "Incident and KPI data",
+   "icon": "data.dashboard",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A04",
+   "name": "Control test evidence",
+   "icon": "rec.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Recovery actions",
+   "icon": "mo.action",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A06",
+   "name": "Risk and Controls Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-RSK-PRA-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-RSK-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "asset_plan",
+   "per_month": 5,
+   "from": "review dates in RSK-REG-001",
+   "plus": [
+    "failed controls found in ACE-INC-PRS-001:S10",
+    "MOC that changes a barrier"
+   ]
+  },
+  "branches": {
+   "S04": {
+    "label": "Failed or untested",
+    "rises_with": [
+     "control_health",
+     "workload"
+    ]
+   },
+   "S07": {
+    "label": "Above appetite",
+    "rises_with": [
+     "asset_condition",
+     "control_health"
+    ]
+   },
+   "S10": {
+    "label": "More controls",
+    "rises_with": [
+     "culture"
+    ],
+    "falls_with": [
+     "budget_pressure"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S08": {
+    "reason": "approval",
+    "rises_with": [
+     "absence"
+    ]
+   },
+   "S12": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S05": [
+    "restoration work in ACE-MNT-PRS-001"
+   ],
+   "S04:Failed or untested": [
+    "control health falls in RSK-REG-002_health"
+   ]
+  },
+  "feeds": [
+   "KPI:RISK-REVIEW",
+   "register:RSK-REG-002_health",
+   "register:RSK-REG-001_history"
+  ]
+ },
+ "learning": {
+  "steady": "Reviews on time; a minority find a weak control; few risks above appetite.",
+  "drifting": "Reviews slip; tests at S03 become desk checks; failed controls found late; more risks above appetite.",
+  "recovery": "Burst of triggered reviews after an incident; escalations at S05 spike.",
+  "cost_cutting": "Independent tests (S12) deferred; acceptance at S10 comes faster.",
+  "growth": "New risks and controls; coordinator lane is the gap."
+ }
+}

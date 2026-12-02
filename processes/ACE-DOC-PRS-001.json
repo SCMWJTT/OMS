@@ -1,0 +1,687 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-DOC-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Controlled Document Publication Process",
+ "summary": "Takes a controlled document from change request to a revision in force: register and assign it, draft in the ONE template, quality check, technical endorsement, approval, automated publishing to ONE and a briefing for users. Urgent safety corrections take a short route to approval.",
+ "character": "information",
+ "apqc": {
+  "l1": "11 Manage Knowledge",
+  "l2": "11.3 Control documents",
+  "l3": "Controlled Document Publication Process"
+ },
+ "owner": "Sanjay Jagessar — Information Management Lead",
+ "function": "IT, Data & Knowledge",
+ "policy": "ACE-DOC-POL-001",
+ "commitments": [
+  "ACE-DOC-POL-001#COM_PERIODIC_REVIEW"
+ ],
+ "policies_also": [
+  "ACE-OMS-POL-001"
+ ],
+ "parent": "ACE-DOC-PRC-001",
+ "oms_tags": [
+  "1.7",
+  "7.4"
+ ],
+ "objectives": [
+  "OBJ-26-08"
+ ],
+ "ledger": "BPM-LOG-ACE-DOC-PRS-001",
+ "case_label": "revision",
+ "sipoc": {
+  "suppliers": [
+   "Document owners",
+   "MOC",
+   "Incident lessons",
+   "Audit"
+  ],
+  "inputs": [
+   "Change request",
+   "ONE template",
+   "Technical input"
+  ],
+  "process": [
+   "Register",
+   "Draft",
+   "Check",
+   "Endorse",
+   "Approve",
+   "Publish",
+   "Brief"
+  ],
+  "outputs": [
+   "Revision in force",
+   "Briefing records"
+  ],
+  "customers": [
+   "Everyone who uses OMS documents"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Author",
+   "role_id": "IDK-11",
+   "function": "IDK"
+  },
+  {
+   "id": "L2",
+   "role": "Document Controller",
+   "role_id": "IDK-07",
+   "function": "IDK"
+  },
+  {
+   "id": "L3",
+   "role": "Technical endorser",
+   "role_id": "ENP-02",
+   "function": "ENP"
+  },
+  {
+   "id": "L4",
+   "role": "Document owner",
+   "role_id": "HSE-07",
+   "function": "HSE"
+  },
+  {
+   "id": "L5",
+   "role": "Information Management Lead",
+   "role_id": "IDK-04",
+   "function": "IDK"
+  },
+  {
+   "id": "L6",
+   "role": "Site document controller",
+   "role_id": "OPS-40",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L4",
+   "type": "start",
+   "name": "Change or periodic review needed",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L2",
+   "type": "task",
+   "name": "Register and assign the revision",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H006",
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H007"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "data.register",
+   "element": 7,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Urgent safety correction?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H016"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S03",
+     "label": "Normal",
+     "p": 0.95
+    },
+    {
+     "to": "S08",
+     "label": "Urgent",
+     "p": 0.05
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1
+  },
+  {
+   "id": "S03",
+   "lane": "L1",
+   "type": "task",
+   "name": "Draft in the ONE template",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H008"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     12,
+     32
+    ],
+    "wait_h": 120,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "doc.generic",
+   "element": 7,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "task",
+   "name": "Quality check",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H009",
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H037"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "rec.review",
+   "element": 7,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Passes the checks?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "Passes",
+     "p": 0.75
+    },
+    {
+     "to": "S03",
+     "label": "Back to author",
+     "p": 0.25,
+     "loop": "rework",
+     "reason": "incomplete"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1
+  },
+  {
+   "id": "S06",
+   "lane": "L3",
+   "type": "task",
+   "name": "Endorse the technical content",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H010"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "sim": {
+    "dur_h": [
+     1,
+     3,
+     6
+    ],
+    "wait_h": 168,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "flow.approval",
+   "element": 7,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Endorsed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S08",
+     "label": "Endorsed",
+     "p": 0.85
+    },
+    {
+     "to": "S03",
+     "label": "Comments to resolve",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 7,
+   "target_days": 1
+  },
+  {
+   "id": "S08",
+   "lane": "L4",
+   "type": "task",
+   "name": "Approve for issue",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H012"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 72,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "flow.approval",
+   "element": 7,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L5",
+   "type": "task",
+   "name": "Publish to ONE",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H011",
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H012"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "sys.docs",
+   "element": 7,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    },
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "task",
+   "name": "Brief the users",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H013"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "org.team",
+   "element": 3,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L2",
+   "type": "end",
+   "name": "Revision in force",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Assigned revision"
+  },
+  {
+   "from": "S09",
+   "to": "S10",
+   "type": "information",
+   "carries": "Revision notice"
+  },
+  {
+   "from": "S10",
+   "to": "S10",
+   "type": "people",
+   "carries": "Toolbox briefings at site"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from change raised to revision in force (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 45 days",
+   "threshold": 45,
+   "better": "down"
+  },
+  {
+   "name": "Revisions with no return to the author",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 70%",
+   "threshold": 70,
+   "better": "up"
+  },
+  {
+   "name": "Drafts sent back at quality check",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 25%",
+   "threshold": 25,
+   "better": "down",
+   "step": "S05",
+   "branch": "Back to author"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "While a revision waits, people work to an out-of-date document. Each day is costed at a small chance that this causes an error.",
+  "delay_key": "DOC_DELAY_DAY",
+  "keys": [
+   "DOC_DELAY_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-DOC-PRC-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 120,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 21,
+   "L3": 60,
+   "L4": 42,
+   "L5": 42,
+   "L6": 12
+  }
+ },
+ "due_days": 60,
+ "stages": [
+  {
+   "id": "start",
+   "name": "Register",
+   "icon": "data.register",
+   "element": 7,
+   "steps": [
+    "S01",
+    "S02",
+    "S12"
+   ],
+   "summary": "The change is registered and assigned; urgent safety corrections go straight to approval."
+  },
+  {
+   "id": "draft",
+   "name": "Draft and check",
+   "icon": "doc.generic",
+   "element": 7,
+   "steps": [
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "summary": "The author drafts in the ONE template and the Document Controller checks it."
+  },
+  {
+   "id": "approve",
+   "name": "Endorse and approve",
+   "icon": "flow.approval",
+   "element": 7,
+   "steps": [
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "summary": "The technical endorser and the owner sign it off."
+  },
+  {
+   "id": "issue",
+   "name": "Publish and brief",
+   "icon": "sys.docs",
+   "element": 7,
+   "steps": [
+    "S09",
+    "S10",
+    "S11"
+   ],
+   "summary": "ONE publishes the revision and users are briefed."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Document register",
+   "icon": "data.register",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Draft revision",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Endorsement record",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Published revision on ONE",
+   "icon": "doc.STD",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Briefing record",
+   "icon": "rec.training",
+   "system": "sys.training"
+  },
+  {
+   "id": "A06",
+   "name": "Document Control Procedure",
+   "icon": "doc.PRC",
+   "doc": "ACE-DOC-PRC-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-DOC-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "rate",
+   "per_month": 10,
+   "from": "periodic review dates in DOC-REG-001",
+   "plus": [
+    "ACE-MOC-PRS-001 implementation",
+    "ACE-INC-PRS-001:S15 lessons",
+    "ACE-PRF-PRS-001 findings"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "Back to author",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   },
+   "S07": {
+    "label": "Comments to resolve",
+    "rises_with": [
+     "workload"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S06": {
+    "reason": "approval",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S10": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S09": [
+    "document read counts in DOC-REG-001_reads"
+   ]
+  },
+  "feeds": [
+   "KPI:DOCS-ONE",
+   "KPI:DOCS-OVERDUE",
+   "KPI:PROC-CURRENT",
+   "register:DOC-REG-001_revisions"
+  ]
+ },
+ "learning": {
+  "steady": "Revisions in force in about six weeks; most pass the quality check.",
+  "drifting": "Endorsement queue (S06) grows; overdue reviews pile up; drafts returned more often.",
+  "recovery": "Surge of urgent corrections after an incident.",
+  "cost_cutting": "Briefings skipped; author lane thinner.",
+  "growth": "New sites and contractors need documents; author and endorser lanes overloaded."
+ }
+}

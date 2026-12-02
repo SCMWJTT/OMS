@@ -1,0 +1,722 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-PRF-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Audit Planning and Follow-up Process",
+ "summary": "Runs each audit in the risk-based plan from scope to closed actions: approve and resource it, write the charter and criteria, do the fieldwork, hold the exit meeting, grade the findings and issue the report, then track corrective actions to an independent effectiveness check. Extensions and repeat findings are escalated.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "12 Manage Business Performance",
+  "l2": "12.3 Assure and audit",
+  "l3": "Audit Planning and Follow-up Process"
+ },
+ "owner": "Dillon Haddad — Compliance & Assurance Manager",
+ "function": "HSE & Compliance",
+ "policy": "ACE-OMS-POL-001",
+ "commitments": [
+  "ACE-OMS-POL-001#COM_ASSURANCE"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-PRF-STD-002",
+ "oms_tags": [
+  "10.1",
+  "10.2"
+ ],
+ "objectives": [
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-PRF-PRS-001",
+ "case_label": "audit",
+ "sipoc": {
+  "suppliers": [
+   "Risk-based plan",
+   "Auditees"
+  ],
+  "inputs": [
+   "Audit universe",
+   "OMS expectations",
+   "Evidence"
+  ],
+  "process": [
+   "Plan",
+   "Charter",
+   "Fieldwork",
+   "Report",
+   "Act",
+   "Verify"
+  ],
+  "outputs": [
+   "Graded findings",
+   "Closed actions",
+   "Assurance report"
+  ],
+  "customers": [
+   "Leadership",
+   "Board",
+   "Process owners"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Compliance & Assurance Manager",
+   "role_id": "HSE-02",
+   "function": "HSE"
+  },
+  {
+   "id": "L2",
+   "role": "Lead auditor",
+   "role_id": "HSE-13",
+   "function": "HSE"
+  },
+  {
+   "id": "L3",
+   "role": "Auditee manager",
+   "role_id": "OPS-04",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Action owner",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  },
+  {
+   "id": "L5",
+   "role": "Internal Auditor",
+   "role_id": "EXEC-04",
+   "function": "EXEC"
+  },
+  {
+   "id": "L6",
+   "role": "Head of Internal Audit",
+   "role_id": "EXEC-02",
+   "function": "EXEC"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Audit due in the annual plan",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Approve the scope and resource the audit",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H212",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H214",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H215"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 120,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "doc.PLN",
+   "element": 10,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Write the charter and criteria",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H217",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H222"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 72,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "mo.requirement",
+   "element": 10,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Goes ahead as planned?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S05",
+     "label": "Runs",
+     "p": 0.85
+    },
+    {
+     "to": "S03",
+     "label": "Rescheduled",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "weather"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 10,
+   "target_days": 1
+  },
+  {
+   "id": "S05",
+   "lane": "L2",
+   "type": "task",
+   "name": "Do the fieldwork and gather evidence",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H218",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H219",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H223"
+   ],
+   "sim": {
+    "dur_h": [
+     24,
+     40,
+     80
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "mo.compliance",
+   "element": 10,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "task",
+   "name": "Hold the exit meeting and factual review",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H220",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H234"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     6
+    ],
+    "wait_h": 72,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "org.team",
+   "element": 10,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L6",
+   "type": "task",
+   "name": "Grade findings and issue the report",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H231",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H232",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H233"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 120,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "rec.review",
+   "element": 10,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L6",
+   "type": "xor",
+   "name": "Findings raised?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L6"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "Findings",
+     "p": 0.85
+    },
+    {
+     "to": "S13",
+     "label": "No findings",
+     "p": 0.15
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 10,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L4",
+   "type": "task",
+   "name": "Plan and complete the corrective actions",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H236",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H237"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     24,
+     60
+    ],
+    "wait_h": 480,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "mo.action",
+   "element": 10,
+   "target_days": 90,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Done by the due date?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "On time",
+     "p": 0.75
+    },
+    {
+     "to": "S12",
+     "label": "Extension",
+     "p": 0.25
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 10,
+   "target_days": 1
+  },
+  {
+   "id": "S12",
+   "lane": "L6",
+   "type": "task",
+   "name": "Approve an extension or escalate",
+   "value": "NVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H237",
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H239"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "st.overdue",
+   "element": 10,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L5",
+   "type": "task",
+   "name": "Check the actions independently",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-PRF-STD-002#ACE_PRF_STD_002_H238"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 240,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "st.effective",
+   "element": 10,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L1",
+   "type": "end",
+   "name": "Audit closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S05",
+   "to": "S05",
+   "type": "people",
+   "carries": "Audit team to site"
+  },
+  {
+   "from": "S07",
+   "to": "ACE-RSK-PRS-001",
+   "type": "information",
+   "carries": "Control weaknesses found"
+  },
+  {
+   "from": "S09",
+   "to": "ACE-DOC-PRS-001",
+   "type": "information",
+   "carries": "Document fixes"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from audit due to audit closed (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 180 days",
+   "threshold": 180,
+   "better": "down"
+  },
+  {
+   "name": "Audits closed within 180 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 80%",
+   "threshold": 80,
+   "better": "up"
+  },
+  {
+   "name": "Actions needing an extension",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 20%",
+   "threshold": 20,
+   "better": "down",
+   "step": "S10",
+   "branch": "Extension"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "An audit finding is a known gap. Each day its action stays open is costed at a small daily chance that the gap causes a loss.",
+  "delay_key": "AUDIT_ACTION_DAY",
+  "keys": [
+   "AUDIT_ACTION_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-PRF-STD-002 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 24,
+  "rates_per_h": {
+   "L1": 60,
+   "L2": 21,
+   "L3": 60,
+   "L4": 42,
+   "L5": 21,
+   "L6": 60
+  }
+ },
+ "due_days": 180,
+ "stages": [
+  {
+   "id": "plan",
+   "name": "Plan",
+   "icon": "doc.PLN",
+   "element": 10,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "The audit is scoped, resourced and chartered."
+  },
+  {
+   "id": "audit",
+   "name": "Audit and report",
+   "icon": "mo.compliance",
+   "element": 10,
+   "steps": [
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "summary": "Evidence is gathered, findings agreed, graded and reported."
+  },
+  {
+   "id": "follow",
+   "name": "Follow up",
+   "icon": "mo.action",
+   "element": 10,
+   "steps": [
+    "S09",
+    "S10",
+    "S12",
+    "S11",
+    "S13"
+   ],
+   "summary": "Corrective actions are tracked, extended only with approval, and independently checked."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Annual audit plan",
+   "icon": "doc.PLN",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Audit charter",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Working papers and evidence",
+   "icon": "rec.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Audit report",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Corrective action register",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A06",
+   "name": "Audit Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-PRF-STD-002"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-PRF-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "asset_plan",
+   "per_month": 2,
+   "from": "the annual audit plan",
+   "plus": [
+    "audits triggered by a Tier 1 or 2 event"
+   ]
+  },
+  "branches": {
+   "S04": {
+    "label": "Rescheduled",
+    "rises_with": [
+     "workload",
+     "campaigns",
+     "weather"
+    ]
+   },
+   "S08": {
+    "label": "Findings",
+    "rises_with": [
+     "control_health",
+     "culture"
+    ]
+   },
+   "S10": {
+    "label": "Extension",
+    "rises_with": [
+     "budget_pressure",
+     "workload"
+    ]
+   }
+  },
+  "waits": {
+   "S02": {
+    "reason": "batch"
+   },
+   "S07": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S09": {
+    "reason": "resource",
+    "rises_with": [
+     "budget_pressure",
+     "workload"
+    ]
+   },
+   "S11": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S09": [
+    "work in ACE-MNT-PRS-001 and ACE-DOC-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:AUDIT-PLAN",
+   "KPI:AUDIT-FIND",
+   "KPI:AUDIT-ACT",
+   "KPI:ACT-OVERDUE"
+  ]
+ },
+ "learning": {
+  "steady": "Plan delivered; most actions closed on time.",
+  "drifting": "Audits rescheduled at S04; extensions at S10 become routine; repeat findings appear.",
+  "recovery": "Triggered audits after an event; findings jump.",
+  "cost_cutting": "Fewer audits; actions wait for budget; effectiveness checks skipped.",
+  "growth": "Audit universe grows; lead auditor lane short."
+ }
+}

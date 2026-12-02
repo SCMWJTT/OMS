@@ -112,7 +112,7 @@ const kpiOk = (k, v) => v == null || k.threshold == null ? null : k.better === "
 const YEARS = ["2024", "2025", "2026"];
 
 const FLOWSTYLE = { information: { c: "#2F7FB8" }, material: { c: "#8E6A2E" }, people: { c: "#7A4FA0" } };
-const wrap = (t, n = 17, max = 3) => { const w = String(t).split(" "); const L = [""]; for (const x of w) { if ((L[L.length - 1] + " " + x).trim().length > n && L[L.length - 1]) L.push(x); else L[L.length - 1] = (L[L.length - 1] + " " + x).trim(); } return L.slice(0, max); };
+const wrap = (t, n = 17, max = 3) => { const w = String(t).split(" "); const L = [""]; for (const x of w) { if ((L[L.length - 1] + " " + x).trim().length > n && L[L.length - 1]) L.push(x); else L[L.length - 1] = (L[L.length - 1] + " " + x).trim(); } if (L.length > max) { L.length = max; L[max - 1] = L[max - 1].replace(/[ ,;:]*$/, "") + "…"; } return L; };
 // ---------------------------------------------------------------- icons (standards/icons/one-icons.json)
 const ICONS = D.icons?.icons || {}; const IPRE = D.icons?.base_set?.prefix || "fa-solid fa-";
 function ico(key, size = 30, o = {}) {
@@ -245,7 +245,7 @@ function drawStage(m, g, o) {
     let fill = "#FFFFFF";
     if (o.lens === "neck" && isWork(s) && w != null) fill = tg ? (w + (k || 0) / 24 > 2 * tg ? "#F7C1C1" : w + (k || 0) / 24 > tg ? "#FAE0A6" : "#FFFFFF") : w > 7 ? "#F7C1C1" : w > 2 ? "#FAE0A6" : "#FFFFFF";
     const icol = s.element ? ECOL[s.element] : null;
-    let g2 = `<g class="sg-n${sel ? " sel" : ""}${dim ? " dim" : ""}" data-step="${id}" tabindex="0" role="button" aria-label="${id} ${esc(s.name)}">`;
+    let g2 = `<g class="sg-n${sel ? " sel" : ""}${dim ? " dim" : ""}" data-step="${id}" tabindex="0" role="button" aria-label="${id} ${esc(s.name)}"><title>${esc(s.name)}</title>`;
     if (s.type === "start" || s.type === "end") {
       g2 += `<circle cx="${p.x + 24}" cy="${p.y + BH / 2}" r="22" fill="#fff" stroke="#17262E" stroke-width="${s.type === "end" ? 3.5 : 1.5}"/>` + fo(p.x + 9, p.y + BH / 2 - 15, 34, 34, ico(s.icon || (s.type === "start" ? "flow.start" : "flow.end"), 28, { tip: s.name }))
         + wrap(s.name, 18).map((t, i) => `<text x="${p.x + 54}" y="${p.y + BH / 2 - 2 + i * 13}" class="sg-nt2">${esc(t)}</text>`).join("");
@@ -419,7 +419,7 @@ function drawCard(m, sid, st, more, util) {
       <div class="small" style="margin-top:6px">${ico("mo.cost", 20)} People cost per pass <b>${usd((ss.workSum * laneRate(m, s.lane)) / Math.max(1, ss.n))}</b> at ${usd(laneRate(m, s.lane))} an hour for ${esc(l.role)} (<a href="#/value">rates</a>).</div>`; }
   else if (PSTATE.lens === "fn") { const ins = m.steps.filter((x) => outs(x).includes(sid)), out = outs(s).map((id) => m.steps.find((x) => x.id === id)).filter(Boolean);
     body = `<div class="small">Receives from ${ins.map((x) => `<b style="color:${fcol(laneFn(m, x.lane))}">${esc(fname(laneFn(m, x.lane)))}</b> (${x.id})`).join(", ") || "–"}; passes to ${out.map((x) => `<b style="color:${fcol(laneFn(m, x.lane))}">${esc(fname(laneFn(m, x.lane)))}</b> (${x.id})`).join(", ") || "–"}.</div>`; }
-  else body = `<div class="small">${(s.inputs || []).map(esc).join(", ") || "–"} → ${(s.outputs || []).map(esc).join(", ") || "–"}</div>${(m.flows || []).filter((f) => f.from === sid).map((f) => `<div class="crow">${ico(`flow.${f.type}`, 22)}<span class="small">${esc(f.carries || "")}</span></div>`).join("")}`;
+  else body = `${(s.inputs || []).length || (s.outputs || []).length ? `<div class="small">${(s.inputs || []).map(esc).join(", ") || "–"} → ${(s.outputs || []).map(esc).join(", ") || "–"}</div>` : ""}${(m.flows || []).filter((f) => f.from === sid).map((f) => `<div class="crow">${ico(`flow.${f.type}`, 22)}<span class="small">${esc(f.carries || "")}</span></div>`).join("")}`;
   el.innerHTML = `<div class="chead">${ico(s.icon || "mo.process", 44, { colour: s.element ? ECOL[s.element] : undefined })}<div><div class="crumb">Step ${s.id}${s.element ? ` · element ${s.element} ${esc(SHORT[s.element] || "")}` : ""}${s.value ? ` · ${{ VA: "value-added", BVA: "needed by the business", NVA: "waste" }[s.value]}` : ""}</div><h2>${esc(s.name)}</h2>
     <div class="small">${ico(`org.function.${l.function || "CTR"}`, 20)} ${ROLE[l.role_id] ? roleLink(ROLE[l.role_id], l.role) : esc(l.role)} · <span style="color:${fcol(l.function)}">${esc(fname(l.function))}</span></div></div>
     <div class="cnums">${(hasLedger(m) ? [["Passes", ss.n.toLocaleString()], ["Median wait", dfmt(w)], ["Median work", hfmt(k)], ["Target", s.target_days ? s.target_days + " d" : "–"], ["Queue", `${Math.round(more.Q[sid] || 0)}`], ["Open now", ss.inQ]]
@@ -538,7 +538,7 @@ route(/^\/process$/, () => {
   page([7, 10], head("Processes", "The process layer sits between the Standards and Practices that say what must be true and the procedures that say how one task is done. Each mapped process is drawn from its model file and measured from its ledger of real cases.") + `
   <div class="figures" style="margin-bottom:18px"><div><b>${BPMREG.length}</b><span>processes in the register</span></div><div><b>${PRS.length}</b><span>mapped</span></div><div><b>${PRS.filter(hasLedger).length}</b><span>measured in this pack</span></div><div><b>${pols.length}</b><span>governing policies</span></div><div><b>${open.length}</b><span>open improvement items</span></div><div><b>${PRS.reduce((a, m) => a + ledger(m).cases.length, 0).toLocaleString()}</b><span>real cases in the ledgers</span></div></div>
   <div class="pcards">${PRS.map((m) => { const st = stats(m, pick(m, { year: "2026" })); const ks = (m.kpis || []).slice(0, 2); return `<a class="pcard panel" href="#/process/${m.id}">
-    <div class="small muted">${esc(m.apqc?.l2 || "")} · ${esc(m.character || "")}</div><h2>${esc(m.title)}</h2><p class="small">${esc((m.summary || "").split(". ")[0])}.</p>
+    <div class="small muted">${esc(m.apqc?.l2 || "")} · ${esc(m.character || "")}</div><h2>${esc(m.title)}</h2><p class="small">${esc((m.summary || "").split(". ")[0].replace(/\.$/, ""))}.</p>
     <div class="pc-figs">${!hasLedger(m) ? `<div class="design"><b>Designed</b><span>mapped, awaiting data in this pack</span></div><div><b>${m.steps.filter(isWork).length}</b><span>steps</span></div><div><b>${(m.sim_defaults?.volume_per_year || 0).toLocaleString()}</b><span>${esc(casePlural(m.case_label))} a year expected</span></div>` : `<div><b>${st.n}</b><span>${esc(casePlural(m.case_label))} in 2026</span></div>${ks.map((k) => { const v = kpiVal(k, st); return `<div class="${kpiOk(k, v) === false ? "bad" : ""}"><b>${kpiFmt(k, v)}</b><span>${esc(k.name)}</span></div>`; }).join("")}<div><b>${pct(st.flowEff)}</b><span>flow efficiency</span></div>`}</div>
     <div class="small muted">Owner ${esc(nameOf(m.owner))} · ${m.lanes.length} roles · ${new Set(m.lanes.map((l) => l.function)).size} functions · governed by ${esc(m.policy)}</div></a>`; }).join("")}</div>
   <div class="panel" style="margin-top:18px"><h2>The ACE process architecture</h2><p class="small muted">Levels 1 and 2 from ACE-BPM-PRA-001 §4. Filled tiles are mapped and measured; outlined tiles are in the register; dashes mark groups with no process yet.</p>
