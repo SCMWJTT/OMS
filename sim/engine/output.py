@@ -184,6 +184,9 @@ def write_pack(w, pack, run_info):
                 rows.append(dict(month=mo, site=s, value=fmt(v, dec), note=w.kpi_note.get((d["kpi_id"], s, mo), "")))
         nrows += write_csv(os.path.join(kdir, "history", d["kpi_id"] + ".csv"), rows, ["month", "site", "value", "note"])
     counts["kpi rows"] = nrows
+    # ---------------- the guide for this reality (written by hand from the results, kept in sim/guides/)
+    g = os.path.join(w.root, "sim", "guides", pack + ".md")
+    if os.path.exists(g): shutil.copyfile(g, os.path.join(root, "guide.md"))
     # ---------------- timeline (ONE Data Standard Part G), then news and highlights written from it
     from . import timeline
     counts["timeline moments"] = timeline.write(w, root)
