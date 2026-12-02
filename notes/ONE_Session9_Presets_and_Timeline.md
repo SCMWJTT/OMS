@@ -80,3 +80,11 @@ Edit `one.config.json` on GitHub and change the pack name (for example `ace-drif
 - **Portal**: every pack is built. The page carries the shared data; the chosen pack's data is fetched from `packs/<pack>/data.json` (pictures in `packs/<pack>/media/`). Choice: `?pack=` in the address, then the browser's last choice, then `one.config.json`.
 - Picker under the ONE logo, above the search box; bigger brand (Big Shoulders Display). A strip on every page names the reality on show. Company → Company realities lists them; `#/scenario/<pack>` shows the timeline. KPI charts carry timeline markers that link to the stories. Site-only measures (injuries, PSE tiers, spills) now get a company line (the sum of sites).
 - Still to do: the five guides (step 4).
+
+## Session 10b: the five guides
+
+- Guides written from each preset's actual results: sim/guides/<pack>.md (source), copied into packs/<pack>/guide.md at every run.
+- Sections: In one line, The stages, What is happening to the business, Where ONE picks it up, Recommended actions (by OMS element), and Behind the scenario (the answer key).
+- The site shows the guide on the reality's page (Company → Company realities → the reality on show). "Behind the scenario" is folded away under "Show what is really happening".
+- Every link in the guides (KPIs, processes, stories) was checked against the built data: none broken.
+- Near misses that really happen vs recorded, 2026 Jan–Oct: Steady 197/176, Drifting 205/150, Recovery 184/184, Cost-cutting 231/210, Growth 259/233.

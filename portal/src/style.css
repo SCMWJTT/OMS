@@ -382,3 +382,9 @@ details.fig .fbody table { margin: 0; }
 .mlist .mdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .pcards .panel.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+
+.guide .mdbody { max-width: 95ch; } .guide .mdbody h3 { font-size: 18px; margin: 22px 0 8px; } .guide .mdbody h3:first-child { margin-top: 0; }
+.guide .mdbody li { margin-bottom: 6px; }
+details.behind { margin-top: 18px; border: 1px dashed #C9A15A; border-radius: var(--r); background: #FFFAF0; }
+details.behind summary { cursor: pointer; padding: 10px 14px; font-weight: 600; color: #8A5A00; }
+details.behind .mdbody { padding: 0 16px 12px; margin-top: 0; }

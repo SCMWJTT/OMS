@@ -263,7 +263,7 @@ route(/^\/scenarios$/, () => {
   page(null, head("Company realities", "The same company, the same people and the same documents, living through different years. Each reality is a data pack: registers, KPIs, process records, news and a timeline. Choose one to see the whole site through it. The choice is kept in this browser; the picker under the logo does the same.", `<a href="#/company">Company</a>`) + `
   <div class="pcards">${PACKS.map((p) => `<div class="panel${p.id === PACKID ? " on" : ""}"><h2>${esc(p.name)}${p.reference ? ' <span class="muted small">reference</span>' : ""}</h2><p>${esc(p.description)}</p>
     <p class="small muted">${p.reference ? "Hand-built history" : "Simulated, January 2024 to October 2026"} · ${plural(p.stories, "story", "stories")} · ${plural(p.moments, "timeline moment")}</p>
-    ${p.id === PACKID ? `<p><b>On show now.</b> <a href="#/scenario/${p.id}">See its timeline →</a></p>` : `<p><button class="btn" onclick="ONE_SETPACK('${p.id}')">Show this reality</button></p>`}</div>`).join("")}</div>`);
+    ${p.id === PACKID ? `<p><b>On show now.</b> <a href="#/scenario/${p.id}">${p.guide ? "Read the guide and timeline" : "See its timeline"} →</a></p>` : `<p><button class="btn" onclick="ONE_SETPACK('${p.id}')">Show this reality</button></p>`}</div>`).join("")}</div>`);
 });
 route(/^\/scenario\/([\w-]+)$/, (id) => {
   const p = PACKS.find((x) => x.id === id);
@@ -272,7 +272,10 @@ route(/^\/scenario\/([\w-]+)$/, (id) => {
   const years = [...new Set(TL.map((m) => m.date.slice(0, 4)))];
   const row = (m) => `<li><time class="small muted">${esc(fmt(toDate(m.date)))}</time><span class="mdot" style="background:${TONEC[m.tone] || TONEC.neutral}" title="${esc(m.tone)}"></span><div>${m.story ? `<a href="#/news/${m.story}"><b>${esc(m.title)}</b></a>` : `<b>${esc(m.title)}</b>`}
     <div class="small muted">${esc(TYPEN[m.type] || m.type)} · ${esc(m.site === "ACE" ? "Company" : SITENAME(m.site))}${m.links.filter((l) => l.startsWith("KPI:")).map((l) => ` · <a href="#/kpi/${l.slice(4)}">${esc(KDEF[l.slice(4)]?.name || l.slice(4))}</a>`).join("")}</div></div></li>`;
+  const G = D.guide;
   page(null, head(esc(p.name), esc(p.description), `<a href="#/company">Company</a> / <a href="#/scenarios">Company realities</a>`) + `
+  ${G ? `<div class="panel guide"><div class="mdbody">${G.html}</div>${G.behind ? `<details class="behind"><summary>Show what is really happening (the answer key)</summary><div class="mdbody">${G.behind}</div></details>` : ""}
+    <p class="small muted" style="margin-top:12px">Guide: <code>${PACKP}guide.md</code>, written from this reality's results.</p></div>` : ""}
   <div class="panel"><h2>Timeline</h2><p class="small muted">${plural(TL.length, "moment")} from <code>${PACKP}timeline/moments.csv</code>. Green went well, red went badly, amber is a warning sign. A title with a link has a news story. The same moments mark the KPI charts.</p>
   ${TL.length ? years.map((y) => `<h3>${y}</h3><ul class="mlist">${TL.filter((m) => m.date.startsWith(y)).map(row).join("")}</ul>`).join("") : `<p class="muted">This pack has no timeline yet.</p>`}</div>`);
 });

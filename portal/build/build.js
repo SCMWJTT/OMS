@@ -149,7 +149,11 @@ async function readDoc(file, folder) {
     const tf = path.join(PACK.dir, "timeline", "moments.csv");
     const timeline = fs.existsSync(tf) ? csv(`${PACK.rel}timeline/moments.csv`).map((m) => ({ ...m, importance: +m.importance || 1, links: (m.links || "").split(";").map((x) => x.trim()).filter(Boolean),
       story: (m.story || "").replace(/^news\/|\.(md|docx)$/g, "") })) : [];
-    const pd = { pack: { ...PACK.meta, id: PACK.id, path: PACK.rel }, registers: reg,
+    // the guide (packs/<pack>/guide.md): what happens, where ONE picks it up, what to do; "Behind the scenario" is kept apart so the page can hide it
+    const gf = path.join(PACK.dir, "guide.md"); let guide = null;
+    if (fs.existsSync(gf)) { const fm = PK.frontMatter(fs.readFileSync(gf, "utf8")); const body = fm.body || ""; const k = body.search(/^##\s+Behind the scenario\s*$/m);
+      guide = { title: (fm.fields || fm.f || {}).title || "", html: PK.mdToHtml(k >= 0 ? body.slice(0, k) : body, () => null), behind: k >= 0 ? PK.mdToHtml(body.slice(k).replace(/^##[^\n]*\n/, ""), () => null) : "" }; }
+    const pd = { pack: { ...PACK.meta, id: PACK.id, path: PACK.rel }, registers: reg, guide,
       kpi: kpi ? { defs: kpi.defs, targets: kpi.targets, notes: kpi.monthly.filter((m) => m.note).map(({ month, site, kpi_id, note }) => ({ month, site, kpi_id, note })) } : null,
       highlights: highlights.items, news: news.items, timeline };
     // pictures sit beside the pack's data: point the page at them
@@ -159,7 +163,7 @@ async function readDoc(file, folder) {
     const z = new JSZip(); const add = (dir, at) => { for (const f of fs.readdirSync(dir)) { const p = path.join(dir, f); if (fs.statSync(p).isDirectory()) add(p, `${at}${f}/`); else z.file(`${at}${f}`, fs.readFileSync(p)); } };
     add(PACK.dir, `${PACK.id}/`); fs.writeFileSync(path.join(OUT, "packs", `${PACK.id}.zip`), await z.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
     packList.push({ id: PACK.id, name: PACK.meta.name || PACK.id, description: PACK.meta.description || "", reference: PACK.id === "ace-default", period: PACK.meta.period || null,
-      moments: timeline.length, stories: news.items.length });
+      moments: timeline.length, stories: news.items.length, guide: !!guide });
     reports.push({ line: `— ${PACK.id} (${PACK.meta.name || "no name"})`, problems: [] }, kpi && kpi.report, highlights.report, news.report);
     if (!first) first = JSON.parse(json);
   }
