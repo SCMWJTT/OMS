@@ -125,6 +125,9 @@
     "ACE-CON-STD-001#ACE_CON_STD_001_H004",
     "ACE-CON-POL-001#DR_CONTRACT_RISK"
    ],
+   "controls": [
+    "C-CON-001"
+   ],
    "sim": {
     "dur_h": [
      0.5,
@@ -225,6 +228,9 @@
    "doc_refs": [
     "ACE-CON-STD-001#ACE_CON_STD_001_H007"
    ],
+   "controls": [
+    "C-CON-002"
+   ],
    "sim": {
     "dur_h": [
      2,
@@ -262,6 +268,9 @@
     "ACE-CON-STD-001#ACE_CON_STD_001_H021"
    ],
    "commitment": "ACE-CON-POL-001#COM_SUPPLIER_QUALITY",
+   "controls": [
+    "C-CON-003"
+   ],
    "sim": {
     "dur_h": [
      2,
@@ -297,6 +306,9 @@
    "doc_refs": [
     "ACE-CON-POL-001#COM_LOCAL_CONTENT",
     "ACE-CON-POL-001#DR_LOCAL_CONTENT"
+   ],
+   "controls": [
+    "C-CON-006"
    ],
    "sim": {
     "dur_h": [
@@ -372,6 +384,9 @@
     "ACE-CON-STD-001#ACE_CON_STD_001_H008",
     "ACE-CON-STD-001#ACE_CON_STD_001_H013"
    ],
+   "controls": [
+    "C-CON-005"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -402,6 +417,9 @@
    "value": "BVA",
    "doc_refs": [
     "ACE-CON-STD-001#ACE_CON_STD_001_H028"
+   ],
+   "controls": [
+    "C-CON-004"
    ],
    "sim": {
     "dur_h": [
@@ -482,6 +500,15 @@
    "better": "down",
    "step": "S08",
    "branch": "Approved with conditions"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
   },
   {
    "name": "Cases that followed the modelled path",
