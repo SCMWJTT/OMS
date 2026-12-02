@@ -7,10 +7,11 @@ let sharp = null; try { sharp = require("sharp"); } catch (e) { /* pictures are 
 const MAXW = 1600;
 // the active pack: one.config.json at the top of the repository names it; messages name files from the repository root
 let REL = "";
-function activePack(ROOT) {
+function activePack(ROOT, want) {
   let id = "ace-default";
   const cfg = path.join(ROOT, "one.config.json");
   if (fs.existsSync(cfg)) { const c = JSON.parse(fs.readFileSync(cfg, "utf8")); if (c.active_pack) id = c.active_pack; }
+  if (want) id = want;
   const dir = path.join(ROOT, "packs", id);
   if (!fs.existsSync(dir)) throw new Error(`Data pack "${id}" named in one.config.json was not found in packs/`);
   const mf = path.join(dir, "pack.json");
@@ -241,4 +242,10 @@ function printReport(reps) {
   for (const r of reps) { if (!r) continue; console.log(`${r.line}: ${r.problems.length ? `${r.problems.length} problem(s)` : "OK"}`); for (const p of r.problems) console.log(`  - ${p}`); }
 }
 
-module.exports = { activePack, savePicture, readKpis, kpiRegisters, readHighlights, readNews, printReport, parseCsv, frontMatter, mdToHtml };
+/** Every pack in packs/ (a folder with a pack.json), the default named in one.config.json first. */
+function allPacks(ROOT) {
+  const def = activePack(ROOT).id;
+  const ids = fs.readdirSync(path.join(ROOT, "packs")).filter((d) => fs.existsSync(path.join(ROOT, "packs", d, "pack.json")));
+  return [def, ...ids.filter((d) => d !== def && d !== "ace-default").sort(), ...(def !== "ace-default" && ids.includes("ace-default") ? ["ace-default"] : [])];
+}
+module.exports = { activePack, allPacks, savePicture, readKpis, kpiRegisters, readHighlights, readNews, printReport, parseCsv, frontMatter, mdToHtml };

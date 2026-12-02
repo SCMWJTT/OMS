@@ -209,7 +209,7 @@ function bigChart(id, site = "ACE") {
   const W = 820, H = 280, L = 48, R = 14, T = 14, B = 30; const d = KDEF[id]; const n = +d.element || 0; const col = n ? ECOL[n] : "#5B6B73";
   const years = [...new Set(s.map((p) => p[0].slice(0, 4)))];
   const tg = years.map((y) => [y, kTarget(id, y, site) || (site !== "ACE" ? kTarget(id, y) : null)]).filter(([, t]) => t && t.value !== "" && t.operator);
-  const v = s.map((p) => p[1]); const all = [...v, ...tg.map(([, t]) => +t.value)]; let lo = Math.min(0, ...all), hi = Math.max(...all); if (d.unit === "%") { lo = Math.max(0, Math.min(...all) - 5); hi = Math.min(100, Math.max(...all) + 3); } if (hi === lo) hi = lo + 1;
+  const v = s.map((p) => p[1]); const all = [...v, ...tg.map(([, t]) => +t.value)]; let lo = Math.min(0, ...all), hi = Math.max(...all); if (d.unit === "%") { lo = Math.max(0, Math.min(...all) - 5); hi = Math.min(100, Math.max(...all) + 3); } if (+(d.decimals ?? 1) === 0 && hi - lo < 4) hi = lo + 4; if (hi === lo) hi = lo + 1;
   const sx = (i) => L + (i / (s.length - 1)) * (W - L - R), sy = (x) => T + (1 - (x - lo) / (hi - lo)) * (H - T - B);
   let g = "";
   for (let k = 0; k <= 4; k++) { const val = lo + (hi - lo) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${sy(val)}" y2="${sy(val)}" stroke="#E8EDEF"/><text x="${L - 8}" y="${sy(val) + 4}" text-anchor="end" class="ax">${kFmt(id, val)}</text>`; }
@@ -220,6 +220,9 @@ function bigChart(id, site = "ACE") {
   g += `<path d="${path} L${sx(v.length - 1)},${H - B} L${L},${H - B} Z" fill="${col}" opacity=".08"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
   const notes = KNOTE.filter((x) => x.kpi_id === id && x.site === site);
   s.forEach(([m, x], i) => { const nt = notes.find((z) => z.month === m); g += `<circle cx="${sx(i)}" cy="${sy(x)}" r="${nt ? 6 : 3}" fill="${nt ? "#fff" : col}" stroke="${col}" stroke-width="${nt ? 2.5 : 0}" data-tip="<b>${monthName(m)}: ${kFmt(id, x)} ${esc(kUnit(id))}</b>${nt ? esc(nt.note) : ""}"/>`; });
+  // moments from the pack's timeline that name this measure: a marker on their month, linking to the story
+  for (const mo of momentsFor("KPI:" + id, site)) { const i = s.findIndex((p) => p[0] === mo.date.slice(0, 7)); if (i < 0) continue; const c = TONEC[mo.tone] || TONEC.neutral; const x = sx(i).toFixed(1);
+    g += `<a class="tlmark" href="${mo.story ? `#/news/${mo.story}` : `#/scenario/${PACKID}`}"><line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 3" data-tip="<b>${esc(fmt(toDate(mo.date)))}: ${esc(mo.title)}</b>${esc(mo.story ? "Click for the story" : mo.summary || "")}"/><path d="M${x} ${T - 2} l6 7 -6 7 -6 -7z" fill="${c}" data-tip="<b>${esc(fmt(toDate(mo.date)))}: ${esc(mo.title)}</b>${esc(mo.story ? "Click for the story" : mo.summary || "")}"/></a>`; }
   return `<svg class="bigchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.name)} by month">${g}</svg>`;
 }
 route(/^\/kpi\/([A-Z0-9-]+)(?:\/([A-Z]{3}))?$/, (id, site = "ACE") => {
@@ -248,4 +251,28 @@ route(/^\/kpis$/, () => {
     `<div class="kcount">${["good", "warn", "bad", "none"].map((s) => `<span>${stDot(s, 11)} ${cnt[s]} ${STW[s].toLowerCase()}</span>`).join("")}</div>`) +
   [...ELS.map((e) => [e.id, all.filter((d) => +d.element === e.id)]), [0, all.filter((d) => !+d.element)]].filter(([, l]) => l.length).map(([n, l]) =>
     `<div class="sechead"><h2>${n ? `<span class="edot" style="--c:${ECOL[n]}"></span>${n}. ${esc(EL[n].title)}` : "Business measures"}</h2>${n ? `<a href="#/wheel/${n}">Open on the wheel →</a>` : ""}</div><div class="pgrid wide">${l.map((d) => pulseCard(d.kpi_id)).join("")}</div>`).join(""));
+});
+
+
+// ---------- company realities (data packs) and their timelines (ONE Data Standard Part G) ----------
+const TL = (D.timeline || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+const TONEC = { good: "#2E8B57", bad: "#C8402F", warning: "#D98B19", neutral: "#7D8D95" };
+const momentsFor = (link, site = "ACE") => TL.filter((m) => m.links.includes(link) && (site === "ACE" || m.site === site || m.site === "ACE" || m.site === "HOF"));
+const TYPEN = { incident: "Incident", operations: "Operations", improvement: "Improvement", company: "Company", warning: "Warning sign", milestone: "Milestone", market: "Market" };
+route(/^\/scenarios$/, () => {
+  page(null, head("Company realities", "The same company, the same people and the same documents, living through different years. Each reality is a data pack: registers, KPIs, process records, news and a timeline. Choose one to see the whole site through it. The choice is kept in this browser; the picker under the logo does the same.", `<a href="#/company">Company</a>`) + `
+  <div class="pcards">${PACKS.map((p) => `<div class="panel${p.id === PACKID ? " on" : ""}"><h2>${esc(p.name)}${p.reference ? ' <span class="muted small">reference</span>' : ""}</h2><p>${esc(p.description)}</p>
+    <p class="small muted">${p.reference ? "Hand-built history" : "Simulated, January 2024 to October 2026"} · ${plural(p.stories, "story", "stories")} · ${plural(p.moments, "timeline moment")}</p>
+    ${p.id === PACKID ? `<p><b>On show now.</b> <a href="#/scenario/${p.id}">See its timeline →</a></p>` : `<p><button class="btn" onclick="ONE_SETPACK('${p.id}')">Show this reality</button></p>`}</div>`).join("")}</div>`);
+});
+route(/^\/scenario\/([\w-]+)$/, (id) => {
+  const p = PACKS.find((x) => x.id === id);
+  if (!p) return page(null, head("Not found", "There is no company reality called " + esc(id) + ".", `<a href="#/scenarios">Company realities</a>`));
+  if (id !== PACKID) return page(null, head(esc(p.name), esc(p.description), `<a href="#/company">Company</a> / <a href="#/scenarios">Company realities</a>`) + `<div class="panel"><p>This reality is not on show. Load it to see its timeline and the site through it.</p><button class="btn" onclick="ONE_SETPACK('${p.id}')">Show this reality</button></div>`);
+  const years = [...new Set(TL.map((m) => m.date.slice(0, 4)))];
+  const row = (m) => `<li><time class="small muted">${esc(fmt(toDate(m.date)))}</time><span class="mdot" style="background:${TONEC[m.tone] || TONEC.neutral}" title="${esc(m.tone)}"></span><div>${m.story ? `<a href="#/news/${m.story}"><b>${esc(m.title)}</b></a>` : `<b>${esc(m.title)}</b>`}
+    <div class="small muted">${esc(TYPEN[m.type] || m.type)} · ${esc(m.site === "ACE" ? "Company" : SITENAME(m.site))}${m.links.filter((l) => l.startsWith("KPI:")).map((l) => ` · <a href="#/kpi/${l.slice(4)}">${esc(KDEF[l.slice(4)]?.name || l.slice(4))}</a>`).join("")}</div></div></li>`;
+  page(null, head(esc(p.name), esc(p.description), `<a href="#/company">Company</a> / <a href="#/scenarios">Company realities</a>`) + `
+  <div class="panel"><h2>Timeline</h2><p class="small muted">${plural(TL.length, "moment")} from <code>${PACKP}timeline/moments.csv</code>. Green went well, red went badly, amber is a warning sign. A title with a link has a news story. The same moments mark the KPI charts.</p>
+  ${TL.length ? years.map((y) => `<h3>${y}</h3><ul class="mlist">${TL.filter((m) => m.date.startsWith(y)).map(row).join("")}</ul>`).join("") : `<p class="muted">This pack has no timeline yet.</p>`}</div>`);
 });

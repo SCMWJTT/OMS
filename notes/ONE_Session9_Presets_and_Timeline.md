@@ -73,3 +73,10 @@
 ## To view a preset now
 
 Edit `one.config.json` on GitHub and change the pack name (for example `ace-drifting`). The picker under Company replaces this in step 3.
+
+## Session 10: news writer and preset picker
+
+- **News writer** (`sim/engine/news.py`, called after the timeline): every preset now gets `news/` and `highlights/` in the existing formats (front matter, author Ryan Ramsaran, pictures in `news/images/`). Each story carries `moment: MOM-…` and the moment's `story` column names the file. Each story gets a scene picture and a chart of its measure (the moment marked, the target dashed). Scenario notes (the answer key) never appear in a story.
+- **Portal**: every pack is built. The page carries the shared data; the chosen pack's data is fetched from `packs/<pack>/data.json` (pictures in `packs/<pack>/media/`). Choice: `?pack=` in the address, then the browser's last choice, then `one.config.json`.
+- Picker under the ONE logo, above the search box; bigger brand (Big Shoulders Display). A strip on every page names the reality on show. Company → Company realities lists them; `#/scenario/<pack>` shows the timeline. KPI charts carry timeline markers that link to the stories. Site-only measures (injuries, PSE tiers, spills) now get a company line (the sum of sites).
+- Still to do: the five guides (step 4).

@@ -184,13 +184,10 @@ def write_pack(w, pack, run_info):
                 rows.append(dict(month=mo, site=s, value=fmt(v, dec), note=w.kpi_note.get((d["kpi_id"], s, mo), "")))
         nrows += write_csv(os.path.join(kdir, "history", d["kpi_id"] + ".csv"), rows, ["month", "site", "value", "note"])
     counts["kpi rows"] = nrows
-    # ---------------- highlights and news (written by the news writer in stage 5)
-    for f in ("highlights", "news"):
-        os.makedirs(os.path.join(root, f, "images"))
-        open(os.path.join(root, f, "README.md"), "w").write(f"# {f}/\n\nSimulated packs get their {f} from the news writer (simulation stage 5). Empty for now.\n")
-    # ---------------- timeline: moments and briefs (ONE Data Standard Part E)
+    # ---------------- timeline (ONE Data Standard Part G), then news and highlights written from it
     from . import timeline
     counts["timeline moments"] = timeline.write(w, root)
+    counts["news stories, highlights"] = getattr(w, "news_counts", (0, 0))
     # ---------------- answer key
     tdir = os.path.join(root, "truth"); os.makedirs(os.path.join(tdir, "true_kpis"))
     for (k, s), vals in w.kpi_true.items():
