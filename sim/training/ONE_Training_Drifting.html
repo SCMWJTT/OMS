@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONE training — Drifting into failure</title>
+<style>
+  :root { --ink:#17252B; --ink2:#4E5F68; --ink3:#7D8D95; --line:#DDE4E7; --bg:#F6F8F9; --panel:#fff; --teal:#0B5563; --red:#C8402F; --amber:#D98B19; --green:#2E8B57; --r:8px; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--teal); color:#fff; padding:22px 32px 18px; }
+  header h1 { margin:0; font-size:26px; letter-spacing:.01em; }
+  header p { margin:6px 0 0; color:#CFE6EA; max-width:900px; }
+  .wrap { display:grid; grid-template-columns:270px minmax(0,1fr); gap:24px; padding:22px 32px 60px; max-width:1400px; }
+  nav { position:sticky; top:14px; align-self:start; }
+  nav button { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--panel); border-radius:var(--r); padding:10px 12px; margin-bottom:8px; cursor:pointer; font:inherit; color:var(--ink); }
+  nav button small { display:block; color:var(--ink3); font-size:12.5px; }
+  nav button.on { border-color:var(--teal); box-shadow:inset 4px 0 0 var(--teal); }
+  nav button .done { float:right; color:var(--green); font-weight:700; }
+  nav .tools { margin-top:14px; font-size:13px; color:var(--ink3); }
+  nav .tools button { text-align:center; background:#EEF4F5; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px 22px; margin-bottom:16px; }
+  h2 { margin:0 0 4px; font-size:22px; } h3 { margin:0 0 8px; font-size:16.5px; }
+  .who { display:flex; gap:16px; align-items:center; }
+  .avatar { width:54px; height:54px; border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-weight:700; font-size:19px; flex:none; }
+  .meta { color:var(--ink2); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+  .box { border-radius:var(--r); padding:10px 13px; background:#F1F5F6; }
+  .box b { display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); margin-bottom:3px; }
+  .step { border:1px solid var(--line); border-radius:var(--r); margin-bottom:12px; background:var(--panel); }
+  .step > header { all:unset; display:flex; gap:12px; align-items:center; padding:12px 16px; cursor:pointer; }
+  .num { width:28px; height:28px; border-radius:50%; background:#E3EEF0; color:var(--teal); display:grid; place-items:center; font-weight:700; flex:none; }
+  .step.ok .num { background:var(--green); color:#fff; }
+  .step .body { padding:0 18px 14px 56px; }
+  .step .body p { margin:6px 0; }
+  .lbl { font-weight:600; color:var(--teal); }
+  .go { display:inline-block; margin:4px 6px 4px 0; padding:5px 11px; border-radius:20px; background:var(--teal); color:#fff; text-decoration:none; font-size:13.5px; }
+  .go.alt { background:#fff; color:var(--teal); border:1px solid var(--teal); }
+  .means { border-left:4px solid var(--amber); background:#FFF8EC; padding:8px 12px; border-radius:0 var(--r) var(--r) 0; margin:8px 0; }
+  .fruit { border-left:4px solid #8E6CC2; background:#F5F0FB; padding:8px 12px; border-radius:0 var(--r) var(--r) 0; margin:8px 0; font-size:14px; }
+  .fruit::before { content:"Gap spotted — "; font-weight:700; color:#6B4BA0; }
+  .act { border-left:4px solid var(--green); background:#EEF8F2; padding:10px 14px; border-radius:0 var(--r) var(--r) 0; }
+  .act ul { margin:4px 0 0; padding-left:20px; }
+  textarea { width:100%; min-height:54px; margin-top:8px; font:inherit; font-size:14px; padding:7px 9px; border:1px dashed #BFCBD0; border-radius:var(--r); background:#FCFDFD; resize:vertical; }
+  label.chk { display:inline-flex; gap:6px; align-items:center; font-size:13.5px; color:var(--ink2); margin-top:6px; cursor:pointer; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; } th { color:var(--ink3); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; }
+  .tl { display:grid; grid-template-columns:110px 14px 1fr; gap:6px 10px; font-size:14px; }
+  .dot { width:10px; height:10px; border-radius:50%; margin-top:6px; }
+  code { background:#EEF2F3; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .muted { color:var(--ink3); }
+  @media (max-width:900px) { .wrap { grid-template-columns:1fr; } nav { position:static; } .grid3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ONE training: watching a company drift into failure</h1>
+  <p>Six people at Acme Caribbean Energy walk through the ONE site. Each has a job to do, a question to answer and a decision to make. Follow along with the live site open in another tab.</p>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const SITE = "https://oms.cynmark.app/?pack=ace-drifting#";
+const STEADY = "https://oms.cynmark.app/?pack=ace-sim-baseline#";
+const L = (path, text, alt) => `<a class="go${alt ? " alt" : ""}" href="${(alt === "steady" ? STEADY : SITE) + path}" target="one">${text} ↗</a>`;
+
+/* ---------------------------------------------------------------- the content */
+const INTRO = `
+<div class="card">
+  <h2>Before you start</h2>
+  <p><b>The reality:</b> <i>Drifting into failure</i>. It is the most consequential of the five. Nothing dramatic happens for 18 months. Then the corroded Pommerac A export pipeline (PL-101) fails on <b>22 June 2026</b>: about 45 bbl of crude to sea, a Tier 1 process safety event, and the line shut in.</p>
+  <p><b>The question this training asks:</b> could the people at ACE have seen it coming from the ONE site, and does the site help each of them do their own job?</p>
+  <p><b>A fair warning:</b> the business layer is fixed. ACE does not react to what ONE shows, because nobody in the simulation acts on the warnings. So this is not "how ACE adapted". It is <b>what ONE showed, to whom, and when</b>, and what each person <i>should</i> have done.</p>
+  <p>${L("/scenario/ace-drifting", "1. Open the site on this reality")} The yellow strip at the top should say <i>Company reality: Drifting into failure</i>. If it doesn't, choose it in the picker under the ONE logo.</p>
+  <p>${L("/", "Open the same page in Steady for comparison", "steady")} Steady is the same company without the drift. Opening it in another tab is the best way to judge any chart. Your choice of reality is remembered in your browser, so switch back to Drifting afterwards.</p>
+</div>
+<div class="card">
+  <h3>What happened (the short version)</h3>
+  <div class="tl">
+    <span>Jan 2025</span><span class="dot" style="background:var(--amber)"></span><span>Efficiency drive: operating spend held flat, functions pressed to spend less.</span>
+    <span>Mar–Jun 2025</span><span class="dot" style="background:var(--amber)"></span><span>On-call contractors run down, maintenance contract trimmed, refresher training slips, audits shortened.</span>
+    <span>Mar–May 2026</span><span class="dot" style="background:var(--red)"></span><span>Corrosion inhibitor on X-1500 below its operating window three times, each for over 72 hours.</span>
+    <span>15 Apr 2026</span><span class="dot" style="background:var(--red)"></span><span>Intelligent pigging of PL-101 deferred, with no expiry and no safeguards.</span>
+    <span>22 Jun 2026</span><span class="dot" style="background:var(--red)"></span><span><b>Loss of containment from PL-101.</b> Tier 1. Pommerac A production shut in.</span>
+  </div>
+  <p class="muted" style="margin-top:10px">Each journey below is set at a date in this story. The site always shows the whole period (to October 2026), so imagine you are standing on the journey's date and look only at the months before it.</p>
+</div>
+<div class="card">
+  <h3>How to use this file</h3>
+  <p>Pick a person on the left. Work through the steps in order; each has a link that opens the right page of the site in one tab named "one". Tick a step when you've done it. Write your own comments in the note boxes; they stay in this browser, and <b>Save my notes</b> (bottom left) downloads them as a text file.</p>
+  <p><span class="lbl">Purple boxes</span> are gaps I noticed while writing this: things the site could easily do for the user but doesn't yet. They are collected in the last section.</p>
+</div>`;
+
+const ROLES = [
+{ id:"ceo", name:"Satesh Sankar", title:"Chief Executive Officer", init:"SS",
+  when:"20 January 2026, the Management Review",
+  situation:"A year into the efficiency drive. Spend is flat as promised. The board wants to know whether the savings have cost anything.",
+  objective:"Decide whether the 2025 savings were safe to keep for 2026, and set the 2026 targets.",
+  steps:[
+   { t:"Start where you would start: the wheel", go:[["/","Home page"]],
+     see:"The OMS wheel with ten elements, headline figures (days without a lost time injury, crude per day, open changes) and the latest news.",
+     means:"The home page is a reassuring overview. Nothing on it is red. Nothing on it would make a CEO stop.",
+     fruit:"The home page has no 'what's getting worse' panel. A list of the five measures that moved most against target in the last six months would be the single most useful thing for a CEO." },
+   { t:"Look at the scorecard", go:[["/performance","Performance"]],
+     see:"Sixteen headline cards. Read <b>Near misses reported</b> (2025: 179, down from 186), <b>Overdue actions</b> (up from 9 to 15), <b>Preventive maintenance compliance</b> (90.5% to 87.5%) and <b>Lifting cost</b> (US$24.0 to 24.6).",
+     means:"The savings didn't even lower lifting cost: it rose. Maintenance compliance and overdue actions moved the wrong way. Fewer near misses looks good, but is it?" },
+   { t:"Test the good-looking number", go:[["/kpi/NEAR-MISS","Near misses"],["/kpi/STOP-WORK","Stop-work interventions"],["/kpi/NEAR-MISS","Same chart in Steady","steady"]],
+     see:"Near misses by site, with the 2026 target dashed. The status reads <b>On target</b>. Then look at stop-work interventions: they fall too.",
+     means:"Near misses and stop-work cards falling <i>together</i> is the classic sign that people have stopped reporting, not that the work got safer. The site shows both, but never puts them side by side or warns about it.",
+     fruit:"No 'read with' links on KPI pages. Near misses should point to stop-work, permit non-conformances and leadership visits, with a sentence on how to read them together." },
+   { t:"Your own measure", go:[["/kpi/LEAD-VISITS","Leadership site visits"]],
+     see:"Visits fall through 2025. The 2026 target (10 a month) is set by you.",
+     means:"Leaders went to site less in the year they cut spend. People read that as 'the work matters less'." }],
+  act:["Keep the savings that didn't touch safety-critical work; restore on-call maintenance cover and refresher training for safety-critical roles.",
+       "Add 'reporting health' to the review: near misses, stop-work and permit non-conformances read together.",
+       "Lead from the front: hold the leadership-visit target, and ask every VP to report theirs."],
+  fruit2:"No time slider: you can't see the site 'as it was on 20 January 2026'. For a review, you want the scorecard frozen at that date." },
+
+{ id:"corr", name:"Sophia de Souza", title:"Materials & Corrosion Lead", init:"SdS",
+  when:"12 May 2026, after the third inhibitor excursion",
+  situation:"The corrosion inhibitor injection on X-1500 at Pommerac A has fallen below its operating window for more than 72 hours three times in ten weeks (9 March, 6 April, 11 May).",
+  objective:"Decide whether this is a nuisance or a threat to PL-101, and get the right people to act.",
+  steps:[
+   { t:"See the pattern", go:[["/kpi/IOW-EXC","IOW excursions"],["/kpi/IOW-EXC/PAP","Pommerac A only"]],
+     see:"A step up in 2026 after a quiet 2025. The three news stories sit under the chart, and the chart carries timeline markers on each month.",
+     means:"Three excursions on the same injection point in ten weeks is a trend, not bad luck.",
+     fruit:"The measure has 'No target set'. A safety-critical injection point should have one (zero excursions over 72 h), so the site can turn it red." },
+   { t:"Read what the company was told", go:[["/news","News"]],
+     see:"Three stories, all saying 'Reported at Pommerac A… The investigation is under way.'",
+     means:"Each excursion was reported on its own. Nobody joined them up in the news.",
+     fruit:"News never follows up. A second story when an investigation closes, or a 'third time this year' line when the same thing repeats, would make the pattern visible." },
+   { t:"Find the risk it threatens", go:[["/risk/R-PAP-01","Risk R-PAP-01"]],
+     see:"The bow-tie for 'Loss of containment from the Pommerac A crude export pipeline'. Threats include <b>inhibitor under-delivery</b> and <b>deferred intelligent pigging</b>. Scroll to <b>Rating history</b>: Medium from April 2024 until 1 July 2026.",
+     means:"The register lists your exact threat, but the rating doesn't move until <i>after</i> the leak. The risk was reviewed by the calendar, not by the evidence.",
+     fruit:"Events don't feed risk ratings. Three excursions against a named threat should flag R-PAP-01 for re-rating, with a banner on the risk page." },
+   { t:"Check your own control", go:[["/control/C-AIM-005","Control C-AIM-005"],["/control/C-OPS-012","Control C-OPS-012"]],
+     see:"'Inhibitor performance is verified' (yours) and 'Pommerac A inhibitor injection verified daily' both show <b>Effective</b>.",
+     means:"The controls claim to be working while the KPI says the inhibitor is failing. One of them is wrong. This is the most important thing to notice in this journey.",
+     fruit:"Control health isn't checked against the events that test it. An IOW excursion on the injection point should mark C-OPS-012 'Degraded' automatically." }],
+  act:["Raise the excursions as one anomaly on PL-101 through the Anomaly Management Process, with a corrosion-rate estimate.",
+       "Ask the risk owner (Allison Mitchell) to re-rate R-PAP-01 now, not at the next quarterly review.",
+       "Mark C-AIM-005 and C-OPS-012 Degraded and find out why the daily check didn't catch it."] },
+
+{ id:"insp", name:"Wayne Rajkumar", title:"Inspection Lead", init:"WR",
+  when:"15 April 2026, the day the pigging is deferred",
+  situation:"The intelligent pigging run on PL-101 can't go ahead: the vessel isn't available. The deferral has been approved with no expiry date and no interim safeguards.",
+  objective:"Understand what the deferral means for the pipeline, and whether your process is coping.",
+  steps:[
+   { t:"Your process at a glance", go:[["/process/ACE-AIM-PRS-001","Inspection process"]],
+     see:"The process page: owner (you), values, policy, objectives, the risks it controls (R-PAP-01 High), then the headline tiles: median lead time, share of time anyone is working, share done by the original due date, cost per inspection.",
+     means:"This page joins the whole chain on one screen: policy → objective (OBJ-26-03 zero loss of containment) → process → risk." },
+   { t:"Find the bottleneck", go:[["/process/ACE-AIM-PRS-001","Inspection process"]],
+     see:"Use the <b>Year</b> filter to compare 2024 and 2026, and the <b>Site</b> filter for Offshore platforms. Open the <b>Bottlenecks</b> and <b>Time and cost</b> tabs. 'Prepare and mobilise' is where offshore work waits.",
+     means:"Offshore inspection waits for boats, helicopters and permits. Cutting logistics and contractors made the wait longer, and the deferral is what that looks like for a single job.",
+     fruit:"No 'compare with another reality' button. Seeing Drifting and Steady side by side on a process page would show the cost of the cuts in one look." },
+   { t:"Count the deferrals", go:[["/kpi/DEFERRALS","Open inspection deferrals"],["/kpi/INSP-DONE","Inspections done to plan"]],
+     see:"Deferrals rose to about 7 open in 2025. Inspections done to plan slips and goes off target from July 2026.",
+     means:"Deferrals are ordinary. A deferral on a pipeline with three inhibitor excursions is not." },
+   { t:"Check the control you own", go:[["/control/C-AIM-004","Control C-AIM-004"]],
+     see:"'SCE deferral has expiry and safeguards'. Health over time: <b>Not tested</b>, then <b>Failed</b> on 22 June 2026, the day of the leak.",
+     means:"The control failed on 15 April, when the deferral was approved without an expiry. ONE only records it as failed when the pipeline does.",
+     fruit:"A deferral record without an expiry date should fail C-AIM-004 the day it is entered. The data to do that is already in the pack." },
+   { t:"The deviation route", go:[["/process/ACE-MNT-PRS-002","SCE Deviation process"]],
+     see:"The SCE Deviation Process: how a safety-critical task that can't be done on time should be risk-assessed, approved by the Technical Authority and given an expiry.",
+     means:"This is the process the deferral should have gone through." }],
+  act:["Re-submit the PL-101 deferral through the SCE Deviation Process: risk assessment, TA approval, expiry, interim safeguards (reduced pressure, extra patrols, inhibitor checks).",
+       "Find another vessel or a shorter scope rather than an open-ended deferral.",
+       "Tell Sophia de Souza: deferral plus inhibitor excursions on the same line is one problem, not two."] },
+
+{ id:"hse", name:"Christina Bain", title:"HSE Manager", init:"CB",
+  when:"23 June 2026, the day after the release",
+  situation:"About 45 bbl of crude has gone to sea from PL-101. It is a Tier 1 process safety event. The regulator has been notified and the CEO wants a briefing by the end of the day.",
+  objective:"Brief the CEO on what happened, then find out what ONE showed before the event.",
+  steps:[
+   { t:"The story the company sees", go:[["/news/2026-06-22-loss-of-containment-from-corroded-pl-101-about-4","The news story"]],
+     see:"The story with its scene picture and a chart of Tier 1 events with the month marked in red, links to the measure, the risk and the event, and the actions raised.",
+     means:"The story is written from the event record: the facts are consistent with the registers." },
+   { t:"Rewind: the timeline", go:[["/scenario/ace-drifting","Timeline of this reality"]],
+     see:"Every moment from 2024, coloured by tone. Read 2026 from the top: leadership visits off target (February), inhibitor excursions (March, April, May), MOCs overdue (April), pigging deferred (April), the release (June).",
+     means:"There were six visible warnings in four months, spread across five different people's areas. Nobody owned the whole picture.",
+     fruit:"The timeline doesn't group moments by the risk they threaten. A 'chain' view for R-PAP-01 (every moment linked to it, in order) would have shown the pattern before June." },
+   { t:"Is the safety culture slipping?", go:[["/kpi/PTW-NC","Permit non-conformances"],["/kpi/STOP-WORK","Stop-work"],["/kpi/PTW-NC","Same chart in Steady","steady"]],
+     see:"Permit non-conformances fall in 2025 and then double in 2026 (about 16 a month against 8 in Steady). Stop-work interventions sit well below the target of 6 a month.",
+     means:"Fewer non-conformances in 2025 was less checking, not better permits. When checking came back, so did the findings." },
+   { t:"The investigation itself", go:[["/process/ACE-INC-PRS-001","Incident Investigation process"]],
+     see:"The investigation process, its steps, lanes and on-time record; actions flow from it into the action register.",
+     means:"This is where the actions from this event will be tracked, including the MOC raised for the lasting fix." }],
+  act:["Brief: what failed (PL-101), why (corrosion with inhibitor under-delivery and deferred inspection), which barriers failed (C-AIM-004, C-RSK-011).",
+       "Open a wider investigation: the warning signs crossed five owners; the fix is organisational, not only the pipe.",
+       "Ask for a review of every open deferral on a safety-critical element."] },
+
+{ id:"lc", name:"Andrea Farfan", title:"Learning & Competence Manager", init:"AF",
+  when:"1 July 2026, mid-year review",
+  situation:"Training compliance is well below the 95% target you set in January. Competence scores are slipping too.",
+  objective:"Show the leadership team where the competence gap is and what it is costing.",
+  steps:[
+   { t:"Your measures", go:[["/kpi/TRAIN-COMP","Training compliance"],["/kpi/COMP-SCR","Competence assessment"]],
+     see:"Training slides from about 93% to 86–88%, competence to about 85%. Both off target, both owned by you.",
+     means:"The slide began in April 2025, when refresher training was deferred to save money." },
+   { t:"Who does the safety-critical work?", go:[["/roles","Roles"],["/org","Organisation"],["/people","People"]],
+     see:"The organisation, roles and people pages: who reports to whom, and which roles carry OMS duties.",
+     means:"The site knows who holds safety-critical roles, but not who is overdue on training.",
+     fruit:"Training and competence are company totals only. A list of safety-critical roles with overdue training (by site) is what you would actually act on. Even a simulated register would make this real." },
+   { t:"Where people are stretched", go:[["/kpi/VAC-CRIT","Critical roles vacant"],["/kpi/HRS-CON","Contractor hours"]],
+     see:"Critical roles vacant goes off target from July 2026. Contractor hours fall in late 2025.",
+     means:"Fewer contractors, vacancies left open and training deferred all land on the same people." }],
+  act:["Restore refresher training for safety-critical roles first (control room, Area Authorities, integrity, permit coordinators).",
+       "Report competence by role and site, not only as a company percentage.",
+       "Once role-level data exists, check whether the 2026 injuries were in roles with overdue refreshers."] },
+
+{ id:"assure", name:"Dillon Haddad", title:"Compliance & Assurance Manager", init:"DH",
+  when:"September 2026, planning the 2027 audit programme",
+  situation:"After the release, the board asks why audits didn't find anything. In June 2025 the assurance programme was streamlined into shorter audits.",
+  objective:"Show what the shorter audits missed, and design a programme that would catch drift.",
+  steps:[
+   { t:"The number that looked good", go:[["/kpi/AUDIT-FIND","Audit findings"],["/kpi/AUDIT-FIND","Same chart in Steady","steady"]],
+     see:"Findings fall after June 2025. The 'streamlined audits' story sits under the chart. There is no target.",
+     means:"Fewer findings from shorter audits means less looking, not a healthier system." },
+   { t:"Actions that don't close", go:[["/kpi/ACT-OVERDUE","Overdue actions"]],
+     see:"Overdue actions go from 9 at the end of 2024 to 15 at the end of 2025, against a target of zero.",
+     means:"Even the findings that were raised weren't being closed." },
+   { t:"Your own process", go:[["/process/ACE-PRF-PRS-001","Audit process"]],
+     see:"The Audit Planning and Follow-up Process: plan, audit and report, grade, track actions, check effectiveness. Note 'Risks it controls: None linked yet'.",
+     means:"The audit process isn't tied to any risk, so nobody can see which risks went unaudited.",
+     fruit:"No measure of audit depth (audit days, or controls sampled per audit). Add one, so a 'streamlining' shows up as a number." },
+   { t:"Where the written system is thin", go:[["/gaps","Gaps"],["/el/10","Element 10: Assurance"]],
+     see:"The gaps page: expectations with few binding statements, planned documents not issued, and 135 controls not yet tied to a process step.",
+     means:"These are the gaps in the written system. Drift happens where the written system is thin and nobody checks." }],
+  act:["Fix audit depth for safety-critical areas; never shorten an audit to save money.",
+       "Plan 2027 audits by risk: R-PAP-01 and every risk with an open deferral first.",
+       "Report findings and overdue actions together, as one view of assurance health."] }
+];
+
+const SUMMARY = `
+<div class="card">
+  <h2>What this exercise shows</h2>
+  <h3>What ONE already does well</h3>
+  <ul>
+    <li><b>Every warning sign was on the site, in the right place, owned by a named person.</b> IOW excursions, the deferral, falling training, falling near misses, overdue actions and MOCs.</li>
+    <li><b>The chain from values to risk is on one page.</b> Process pages join policy, objectives, process, risks and controls.</li>
+    <li><b>Bow-ties name the actual threats.</b> R-PAP-01 lists inhibitor under-delivery and deferred pigging before either happens.</li>
+    <li><b>News, timeline markers and charts agree,</b> because they come from the same data.</li>
+    <li><b>Comparing realities</b> (Drifting against Steady) works, with two tabs.</li>
+  </ul>
+  <h3>What it doesn't do yet</h3>
+  <p>ONE <b>shows</b> the signs but doesn't <b>join them up</b>. Every warning sat with a different owner, and nothing on the site connected them before the event. That is the gap to close.</p>
+</div>
+<div class="card">
+  <h2>Gaps spotted (low-hanging fruit)</h2>
+  <table>
+    <tr><th>#</th><th>Gap</th><th>Where</th><th>Effort</th></tr>
+    <tr><td>1</td><td>"What's getting worse" panel: the measures moving most against target in the last 6 months.</td><td>Home page</td><td>Small</td></tr>
+    <tr><td>2</td><td>"Read with" links between related KPIs (near misses ↔ stop-work ↔ permit non-conformances ↔ leadership visits), with a sentence on how to read them.</td><td>KPI pages</td><td>Small</td></tr>
+    <tr><td>3</td><td>Events and moments flag the risk they threaten for re-rating ("3 events against R-PAP-01 since the last review").</td><td>Risk page</td><td>Small</td></tr>
+    <tr><td>4</td><td>Control health checked against the events that test it: an excursion degrades C-OPS-012, and a deferral with no expiry fails C-AIM-004 the day it is entered.</td><td>Simulator + controls</td><td>Medium</td></tr>
+    <tr><td>5</td><td>A "chain" view per risk: every moment linked to it, in order.</td><td>Risk page / timeline</td><td>Small</td></tr>
+    <tr><td>6</td><td>Time slider, "show the site as at date X", so reviews and journeys can stand on a date.</td><td>Whole site</td><td>Large</td></tr>
+    <tr><td>7</td><td>Compare this reality with another on KPI and process pages (two lines on one chart).</td><td>KPI + process pages</td><td>Medium</td></tr>
+    <tr><td>8</td><td>Targets for safety-critical measures that have none (IOW excursions, audit findings).</td><td>Pack targets</td><td>Small</td></tr>
+    <tr><td>9</td><td>A measure of audit depth (audit days or controls sampled).</td><td>Simulator + KPIs</td><td>Small</td></tr>
+    <tr><td>10</td><td>Follow-up news: an investigation-closed story, and a "third time this year" line when an event repeats.</td><td>News writer</td><td>Small</td></tr>
+    <tr><td>11</td><td>Training and competence by role and site, listing safety-critical roles that are overdue.</td><td>Simulator + people pages</td><td>Medium</td></tr>
+    <tr><td>12</td><td>Link the audit process to the risks it covers ("Risks it controls: none linked").</td><td>Process data</td><td>Small</td></tr>
+  </table>
+  <p class="muted">Items 1, 2, 3, 5, 8 and 10 can be done without touching the simulator.</p>
+</div>`;
+
+/* ---------------------------------------------------------------- the page */
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("onetrain." + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("onetrain." + k, JSON.stringify(v)); } catch (e) {} } };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const PAGES = [{ id:"intro", nav:"Start here", sub:"The reality and how to use this" }, ...ROLES.map((r) => ({ id:r.id, nav:r.name, sub:r.title })), { id:"summary", nav:"What we learned", sub:"Strengths and gaps" }];
+
+function roleHtml(r) {
+  const steps = r.steps.map((s, i) => {
+    const k = `${r.id}.${i}`; const ok = store.get("ok." + k, false);
+    return `<div class="step${ok ? " ok" : ""}" data-k="${k}"><header><span class="num">${i + 1}</span><b>${s.t}</b></header><div class="body">
+      <p>${s.go.map((g) => L(g[0], g[1], g[2])).join("")}</p>
+      <p><span class="lbl">What you see.</span> ${s.see}</p>
+      <div class="means"><span class="lbl" style="color:#8A5A00">What it means.</span> ${s.means}</div>
+      ${s.fruit ? `<div class="fruit">${s.fruit}</div>` : ""}
+      <label class="chk"><input type="checkbox" ${ok ? "checked" : ""} data-ok="${k}"> Done</label>
+      <textarea placeholder="My notes on this step…" data-note="${k}">${esc(store.get("note." + k, ""))}</textarea></div></div>`;
+  }).join("");
+  return `<div class="card"><div class="who"><div class="avatar">${r.init}</div><div><h2>${r.name}</h2><div class="meta">${r.title}, Acme Caribbean Energy</div></div></div>
+    <div class="grid3"><div class="box"><b>When</b>${r.when}</div><div class="box"><b>What has happened</b>${r.situation}</div><div class="box"><b>What you are trying to do</b>${r.objective}</div></div></div>
+    ${steps}
+    <div class="card act"><h3>What ${r.name.split(" ")[0]} should do</h3><ul>${r.act.map((a) => `<li>${a}</li>`).join("")}</ul></div>
+    ${r.fruit2 ? `<div class="fruit">${r.fruit2}</div>` : ""}
+    <div class="card"><h3>My notes on this journey</h3><textarea style="min-height:90px" data-note="${r.id}.all" placeholder="Overall: did ONE help this person? What would you change?">${esc(store.get("note." + r.id + ".all", ""))}</textarea></div>`;
+}
+
+function show(id) {
+  store.set("page", id);
+  document.querySelectorAll("nav button[data-p]").forEach((b) => b.classList.toggle("on", b.dataset.p === id));
+  const main = document.getElementById("main");
+  main.innerHTML = PAGES.map((p) => `<section id="s-${p.id}" class="${p.id === id ? "on" : ""}"></section>`).join("");
+  const sec = document.getElementById("s-" + id);
+  sec.innerHTML = id === "intro" ? INTRO : id === "summary" ? SUMMARY + `<div class="card"><h3>My overall notes</h3><textarea style="min-height:120px" data-note="summary.all" placeholder="What did we accomplish? What comes next?">${esc(store.get("note.summary.all", ""))}</textarea></div>` : roleHtml(ROLES.find((r) => r.id === id));
+  const i = PAGES.findIndex((p) => p.id === id);
+  sec.insertAdjacentHTML("beforeend", `<p style="display:flex;justify-content:space-between">${i > 0 ? `<a href="#" class="go alt" data-to="${PAGES[i - 1].id}">← ${PAGES[i - 1].nav}</a>` : "<span></span>"}${i < PAGES.length - 1 ? `<a href="#" class="go" data-to="${PAGES[i + 1].id}">${PAGES[i + 1].nav} →</a>` : ""}</p>`);
+  window.scrollTo(0, 0); drawNav();
+}
+function drawNav() {
+  const cur = store.get("page", "intro");
+  document.getElementById("nav").innerHTML = PAGES.map((p) => {
+    const r = ROLES.find((x) => x.id === p.id); const done = r && r.steps.every((s, i) => store.get(`ok.${r.id}.${i}`, false));
+    return `<button data-p="${p.id}" class="${p.id === cur ? "on" : ""}">${done ? '<span class="done">✓</span>' : ""}${p.nav}<small>${p.sub}</small></button>`;
+  }).join("") + `<div class="tools"><button id="save">Save my notes</button><p>Notes stay in this browser until you save them.</p></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p]"); if (b) return show(b.dataset.p);
+  const t = e.target.closest("[data-to]"); if (t) { e.preventDefault(); return show(t.dataset.to); }
+  if (e.target.id === "save") return saveNotes();
+});
+document.addEventListener("change", (e) => {
+  if (e.target.dataset.ok) { store.set("ok." + e.target.dataset.ok, e.target.checked); e.target.closest(".step").classList.toggle("ok", e.target.checked); drawNav(); }
+});
+document.addEventListener("input", (e) => { if (e.target.dataset.note) store.set("note." + e.target.dataset.note, e.target.value); });
+function saveNotes() {
+  const out = ["ONE training notes — Drifting into failure", "Saved " + new Date().toLocaleString(), ""];
+  for (const r of ROLES) {
+    out.push(`== ${r.name}, ${r.title}`);
+    r.steps.forEach((s, i) => { const n = store.get(`note.${r.id}.${i}`, ""); const ok = store.get(`ok.${r.id}.${i}`, false); out.push(`  ${i + 1}. ${s.t} ${ok ? "[done]" : ""}`); if (n) out.push("     " + n.replace(/\n/g, "\n     ")); });
+    const a = store.get(`note.${r.id}.all`, ""); if (a) out.push("  Overall: " + a.replace(/\n/g, "\n  ")); out.push("");
+  }
+  const s = store.get("note.summary.all", ""); if (s) out.push("== Overall", s);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out.join("\n")], { type: "text/plain" })); a.download = "ONE-training-notes.txt"; a.click();
+}
+show(store.get("page", "intro"));
+</script>
+</body>
+</html>
