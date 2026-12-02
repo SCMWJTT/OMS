@@ -1,0 +1,409 @@
+month,category,currency,amount,amount_ttd_m
+2024-01,Staff,TTD,10316441.0,10.316
+2024-01,Contractors (local),TTD,13460324.0,13.46
+2024-01,Contractors (international specialists),USD,25464.0,0.173
+2024-01,Logistics: helicopters,USD,140400.0,0.953
+2024-01,Logistics: vessels,USD,737000.0,5.001
+2024-01,Maintenance materials (imported),USD,492776.0,3.344
+2024-01,Chemicals and consumables,USD,293199.0,1.99
+2024-01,"Incidents (repairs, clean-up, investigation)",USD,265000.0,1.798
+2024-01,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-01,Revenue: crude,USD,19452227,132.007
+2024-01,Revenue: gas,USD,7406959,50.265
+2024-01,Operating budget,TTD,68000000,68.0
+2024-02,Staff,TTD,10316441.0,10.316
+2024-02,Contractors (local),TTD,13181549.0,13.182
+2024-02,Contractors (international specialists),USD,28207.0,0.191
+2024-02,Logistics: helicopters,USD,163800.0,1.112
+2024-02,Logistics: vessels,USD,703000.0,4.771
+2024-02,Maintenance materials (imported),USD,482647.0,3.276
+2024-02,Chemicals and consumables,USD,274256.0,1.861
+2024-02,"Incidents (repairs, clean-up, investigation)",USD,250000.0,1.697
+2024-02,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-02,Revenue: crude,USD,18292557,124.144
+2024-02,Revenue: gas,USD,6746178,45.784
+2024-02,Operating budget,TTD,68000000,68.0
+2024-03,Staff,TTD,10316441.0,10.316
+2024-03,Contractors (local),TTD,13231576.0,13.232
+2024-03,Contractors (international specialists),USD,27731.0,0.188
+2024-03,Logistics: helicopters,USD,148200.0,1.006
+2024-03,Logistics: vessels,USD,695000.0,4.717
+2024-03,Maintenance materials (imported),USD,484308.0,3.287
+2024-03,Chemicals and consumables,USD,291793.0,1.98
+2024-03,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2024-03,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-03,Revenue: crude,USD,19192901,130.262
+2024-03,Revenue: gas,USD,7643411,51.876
+2024-03,Operating budget,TTD,68000000,68.0
+2024-04,Staff,TTD,10316441.0,10.316
+2024-04,Contractors (local),TTD,13348061.0,13.348
+2024-04,Contractors (international specialists),USD,21531.0,0.146
+2024-04,Logistics: helicopters,USD,163800.0,1.112
+2024-04,Logistics: vessels,USD,713000.0,4.839
+2024-04,Maintenance materials (imported),USD,478491.0,3.248
+2024-04,Chemicals and consumables,USD,277646.0,1.884
+2024-04,"Incidents (repairs, clean-up, investigation)",USD,45000.0,0.305
+2024-04,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-04,Revenue: crude,USD,18297929,124.195
+2024-04,Revenue: gas,USD,7244482,49.171
+2024-04,Operating budget,TTD,68000000,68.0
+2024-05,Staff,TTD,10316441.0,10.316
+2024-05,Contractors (local),TTD,13720073.0,13.72
+2024-05,Contractors (international specialists),USD,22022.0,0.149
+2024-05,Logistics: helicopters,USD,163800.0,1.112
+2024-05,Logistics: vessels,USD,716000.0,4.86
+2024-05,Maintenance materials (imported),USD,486510.0,3.302
+2024-05,Chemicals and consumables,USD,286761.0,1.946
+2024-05,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2024-05,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-05,Revenue: crude,USD,18876447,128.126
+2024-05,Revenue: gas,USD,7508330,50.964
+2024-05,Operating budget,TTD,68000000,68.0
+2024-06,Staff,TTD,10316441.0,10.316
+2024-06,Contractors (local),TTD,13675938.0,13.676
+2024-06,Contractors (international specialists),USD,23248.0,0.158
+2024-06,Logistics: helicopters,USD,148200.0,1.006
+2024-06,Logistics: vessels,USD,699000.0,4.745
+2024-06,Maintenance materials (imported),USD,475113.0,3.225
+2024-06,Chemicals and consumables,USD,281566.0,1.911
+2024-06,"Incidents (repairs, clean-up, investigation)",USD,0.0,0.0
+2024-06,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-06,Revenue: crude,USD,18420804,125.037
+2024-06,Revenue: gas,USD,7477814,50.758
+2024-06,Operating budget,TTD,68000000,68.0
+2024-07,Staff,TTD,10316441.0,10.316
+2024-07,Contractors (local),TTD,13654769.0,13.655
+2024-07,Contractors (international specialists),USD,22185.0,0.151
+2024-07,Logistics: helicopters,USD,171600.0,1.165
+2024-07,Logistics: vessels,USD,723000.0,4.908
+2024-07,Maintenance materials (imported),USD,483528.0,3.282
+2024-07,Chemicals and consumables,USD,282060.0,1.915
+2024-07,"Incidents (repairs, clean-up, investigation)",USD,26000.0,0.176
+2024-07,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-07,Revenue: crude,USD,18411361,124.976
+2024-07,Revenue: gas,USD,7376590,50.072
+2024-07,Operating budget,TTD,68000000,68.0
+2024-08,Staff,TTD,9761794.0,9.762
+2024-08,Contractors (local),TTD,13435165.0,13.435
+2024-08,Contractors (international specialists),USD,25799.0,0.175
+2024-08,Logistics: helicopters,USD,156000.0,1.059
+2024-08,Logistics: vessels,USD,702000.0,4.765
+2024-08,Maintenance materials (imported),USD,489752.0,3.324
+2024-08,Chemicals and consumables,USD,281292.0,1.909
+2024-08,"Incidents (repairs, clean-up, investigation)",USD,98000.0,0.665
+2024-08,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-08,Revenue: crude,USD,18007871,122.239
+2024-08,Revenue: gas,USD,7657301,51.979
+2024-08,Operating budget,TTD,68000000,68.0
+2024-09,Staff,TTD,10316441.0,10.316
+2024-09,Contractors (local),TTD,13936861.0,13.937
+2024-09,Contractors (international specialists),USD,22956.0,0.156
+2024-09,Logistics: helicopters,USD,148200.0,1.006
+2024-09,Logistics: vessels,USD,699000.0,4.745
+2024-09,Maintenance materials (imported),USD,474864.0,3.223
+2024-09,Chemicals and consumables,USD,271240.0,1.841
+2024-09,"Incidents (repairs, clean-up, investigation)",USD,283000.0,1.921
+2024-09,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-09,Revenue: crude,USD,17544071,119.091
+2024-09,Revenue: gas,USD,6722534,45.633
+2024-09,Operating budget,TTD,68000000,68.0
+2024-10,Staff,TTD,10316441.0,10.316
+2024-10,Contractors (local),TTD,13382967.0,13.383
+2024-10,Contractors (international specialists),USD,22477.0,0.153
+2024-10,Logistics: helicopters,USD,163800.0,1.112
+2024-10,Logistics: vessels,USD,730000.0,4.955
+2024-10,Maintenance materials (imported),USD,477486.0,3.241
+2024-10,Chemicals and consumables,USD,282380.0,1.917
+2024-10,"Incidents (repairs, clean-up, investigation)",USD,90000.0,0.611
+2024-10,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-10,Revenue: crude,USD,17798161,120.817
+2024-10,Revenue: gas,USD,7360139,49.962
+2024-10,Operating budget,TTD,68000000,68.0
+2024-11,Staff,TTD,10316441.0,10.316
+2024-11,Contractors (local),TTD,13190579.0,13.191
+2024-11,Contractors (international specialists),USD,16248.0,0.11
+2024-11,Logistics: helicopters,USD,132600.0,0.9
+2024-11,Logistics: vessels,USD,692000.0,4.697
+2024-11,Maintenance materials (imported),USD,479787.0,3.257
+2024-11,Chemicals and consumables,USD,266364.0,1.808
+2024-11,"Incidents (repairs, clean-up, investigation)",USD,30000.0,0.204
+2024-11,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-11,Revenue: crude,USD,16396970,111.306
+2024-11,Revenue: gas,USD,7222901,49.03
+2024-11,Operating budget,TTD,68000000,68.0
+2024-12,Staff,TTD,9761794.0,9.762
+2024-12,Contractors (local),TTD,13684501.0,13.685
+2024-12,Contractors (international specialists),USD,20812.0,0.141
+2024-12,Logistics: helicopters,USD,148200.0,1.006
+2024-12,Logistics: vessels,USD,723000.0,4.908
+2024-12,Maintenance materials (imported),USD,489708.0,3.324
+2024-12,Chemicals and consumables,USD,283259.0,1.923
+2024-12,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2024-12,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2024-12,Revenue: crude,USD,17330252,117.641
+2024-12,Revenue: gas,USD,7518832,51.039
+2024-12,Operating budget,TTD,68000000,68.0
+2025-01,Staff,TTD,10316441.0,10.316
+2025-01,Contractors (local),TTD,13566151.0,13.566
+2025-01,Contractors (international specialists),USD,30713.0,0.208
+2025-01,Logistics: helicopters,USD,179400.0,1.218
+2025-01,Logistics: vessels,USD,730000.0,4.955
+2025-01,Maintenance materials (imported),USD,477304.0,3.24
+2025-01,Chemicals and consumables,USD,280291.0,1.903
+2025-01,"Incidents (repairs, clean-up, investigation)",USD,30000.0,0.204
+2025-01,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2025-01,Revenue: crude,USD,16863628,114.475
+2025-01,Revenue: gas,USD,7379373,50.093
+2025-01,Operating budget,TTD,68000000,68.0
+2025-02,Staff,TTD,10316441.0,10.316
+2025-02,Contractors (local),TTD,13517546.0,13.518
+2025-02,Contractors (international specialists),USD,19398.0,0.132
+2025-02,Logistics: helicopters,USD,140400.0,0.953
+2025-02,Logistics: vessels,USD,679000.0,4.609
+2025-02,Maintenance materials (imported),USD,485648.0,3.297
+2025-02,Chemicals and consumables,USD,254462.0,1.727
+2025-02,"Incidents (repairs, clean-up, investigation)",USD,62000.0,0.421
+2025-02,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2025-02,Revenue: crude,USD,13811952,93.76
+2025-02,Revenue: gas,USD,6707701,45.534
+2025-02,Operating budget,TTD,68000000,68.0
+2025-03,Staff,TTD,10316441.0,10.316
+2025-03,Contractors (local),TTD,13752748.0,13.753
+2025-03,Contractors (international specialists),USD,14258.0,0.097
+2025-03,Logistics: helicopters,USD,148200.0,1.006
+2025-03,Logistics: vessels,USD,716000.0,4.86
+2025-03,Maintenance materials (imported),USD,486300.0,3.301
+2025-03,Chemicals and consumables,USD,276094.0,1.874
+2025-03,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2025-03,"Fixed costs (offices, leases, insurance, IT)",TTD,35000000.0,35.0
+2025-03,Revenue: crude,USD,13299000,90.279
+2025-03,Revenue: gas,USD,7430281,50.44
+2025-03,Operating budget,TTD,68000000,68.0
+2025-04,Staff,TTD,10316441.0,10.316
+2025-04,Contractors (local),TTD,14731568.0,14.732
+2025-04,Contractors (international specialists),USD,16247.0,0.11
+2025-04,Logistics: helicopters,USD,171600.0,1.165
+2025-04,Logistics: vessels,USD,727000.0,4.935
+2025-04,Maintenance materials (imported),USD,361222.0,2.452
+2025-04,Chemicals and consumables,USD,269518.0,1.83
+2025-04,"Incidents (repairs, clean-up, investigation)",USD,304000.0,2.064
+2025-04,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-04,Revenue: crude,USD,11962800,81.211
+2025-04,Revenue: gas,USD,6850992,46.509
+2025-04,Operating budget,TTD,53040000,53.04
+2025-05,Staff,TTD,10526796.0,10.527
+2025-05,Contractors (local),TTD,14168954.0,14.169
+2025-05,Contractors (international specialists),USD,35159.0,0.239
+2025-05,Logistics: helicopters,USD,140400.0,0.953
+2025-05,Logistics: vessels,USD,744000.0,5.051
+2025-05,Maintenance materials (imported),USD,357514.0,2.427
+2025-05,Chemicals and consumables,USD,270066.0,1.833
+2025-05,"Incidents (repairs, clean-up, investigation)",USD,397000.0,2.695
+2025-05,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-05,Revenue: crude,USD,11308800,76.773
+2025-05,Revenue: gas,USD,7073015,48.017
+2025-05,Operating budget,TTD,53040000,53.04
+2025-06,Staff,TTD,10526796.0,10.527
+2025-06,Contractors (local),TTD,11342885.0,11.343
+2025-06,Contractors (international specialists),USD,8049.0,0.055
+2025-06,Logistics: helicopters,USD,109200.0,0.741
+2025-06,Logistics: vessels,USD,678000.0,4.603
+2025-06,Maintenance materials (imported),USD,352163.0,2.391
+2025-06,Chemicals and consumables,USD,271950.0,1.846
+2025-06,"Incidents (repairs, clean-up, investigation)",USD,30000.0,0.204
+2025-06,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-06,Revenue: crude,USD,11130000,75.562
+2025-06,Revenue: gas,USD,7277541,49.407
+2025-06,Operating budget,TTD,53040000,53.04
+2025-07,Staff,TTD,10526796.0,10.527
+2025-07,Contractors (local),TTD,11979032.0,11.979
+2025-07,Contractors (international specialists),USD,40278.0,0.273
+2025-07,Logistics: helicopters,USD,109200.0,0.741
+2025-07,Logistics: vessels,USD,716000.0,4.861
+2025-07,Maintenance materials (imported),USD,350062.0,2.377
+2025-07,Chemicals and consumables,USD,279117.0,1.895
+2025-07,"Incidents (repairs, clean-up, investigation)",USD,111000.0,0.754
+2025-07,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-07,Revenue: crude,USD,11436768,77.649
+2025-07,Revenue: gas,USD,7433234,50.467
+2025-07,Operating budget,TTD,53040000,53.04
+2025-08,Staff,TTD,9960744.0,9.961
+2025-08,Contractors (local),TTD,11534360.0,11.534
+2025-08,Contractors (international specialists),USD,25170.0,0.171
+2025-08,Logistics: helicopters,USD,101400.0,0.688
+2025-08,Logistics: vessels,USD,681000.0,4.624
+2025-08,Maintenance materials (imported),USD,356567.0,2.421
+2025-08,Chemicals and consumables,USD,278316.0,1.89
+2025-08,"Incidents (repairs, clean-up, investigation)",USD,500000.0,3.395
+2025-08,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-08,Revenue: crude,USD,12025024,81.648
+2025-08,Revenue: gas,USD,6858641,46.569
+2025-08,Operating budget,TTD,53040000,53.04
+2025-09,Staff,TTD,10526796.0,10.527
+2025-09,Contractors (local),TTD,11455405.0,11.455
+2025-09,Contractors (international specialists),USD,19133.0,0.13
+2025-09,Logistics: helicopters,USD,101400.0,0.689
+2025-09,Logistics: vessels,USD,706000.0,4.794
+2025-09,Maintenance materials (imported),USD,353247.0,2.399
+2025-09,Chemicals and consumables,USD,265295.0,1.801
+2025-09,"Incidents (repairs, clean-up, investigation)",USD,55000.0,0.373
+2025-09,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-09,Revenue: crude,USD,11674800,79.274
+2025-09,Revenue: gas,USD,6995313,47.5
+2025-09,Operating budget,TTD,53040000,53.04
+2025-10,Staff,TTD,10526796.0,10.527
+2025-10,Contractors (local),TTD,11605443.0,11.605
+2025-10,Contractors (international specialists),USD,19691.0,0.134
+2025-10,Logistics: helicopters,USD,101400.0,0.689
+2025-10,Logistics: vessels,USD,702000.0,4.767
+2025-10,Maintenance materials (imported),USD,347985.0,2.363
+2025-10,Chemicals and consumables,USD,270135.0,1.834
+2025-10,"Incidents (repairs, clean-up, investigation)",USD,144000.0,0.978
+2025-10,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-10,Revenue: crude,USD,12517986,85.007
+2025-10,Revenue: gas,USD,6556506,44.524
+2025-10,Operating budget,TTD,53040000,53.04
+2025-11,Staff,TTD,10526796.0,10.527
+2025-11,Contractors (local),TTD,11866139.0,11.866
+2025-11,Contractors (international specialists),USD,31042.0,0.211
+2025-11,Logistics: helicopters,USD,109200.0,0.742
+2025-11,Logistics: vessels,USD,713000.0,4.842
+2025-11,Maintenance materials (imported),USD,351633.0,2.388
+2025-11,Chemicals and consumables,USD,264655.0,1.797
+2025-11,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2025-11,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-11,Revenue: crude,USD,12389760,84.144
+2025-11,Revenue: gas,USD,7056643,47.924
+2025-11,Operating budget,TTD,53040000,53.04
+2025-12,Staff,TTD,9960744.0,9.961
+2025-12,Contractors (local),TTD,11538365.0,11.538
+2025-12,Contractors (international specialists),USD,25778.0,0.175
+2025-12,Logistics: helicopters,USD,109200.0,0.742
+2025-12,Logistics: vessels,USD,688000.0,4.673
+2025-12,Maintenance materials (imported),USD,360150.0,2.446
+2025-12,Chemicals and consumables,USD,273277.0,1.856
+2025-12,"Incidents (repairs, clean-up, investigation)",USD,0.0,0.0
+2025-12,"Fixed costs (offices, leases, insurance, IT)",TTD,29000000.0,29.0
+2025-12,Revenue: crude,USD,13272402,90.149
+2025-12,Revenue: gas,USD,7106312,48.267
+2025-12,Operating budget,TTD,53040000,53.04
+2026-01,Staff,TTD,10526796.0,10.527
+2026-01,Contractors (local),TTD,11960818.0,11.961
+2026-01,Contractors (international specialists),USD,12713.0,0.086
+2026-01,Logistics: helicopters,USD,101400.0,0.689
+2026-01,Logistics: vessels,USD,674000.0,4.578
+2026-01,Maintenance materials (imported),USD,360577.0,2.449
+2026-01,Chemicals and consumables,USD,273721.0,1.859
+2026-01,"Incidents (repairs, clean-up, investigation)",USD,0.0,0.0
+2026-01,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-01,Revenue: crude,USD,13446498,91.342
+2026-01,Revenue: gas,USD,7227385,49.096
+2026-01,Operating budget,TTD,59840000,59.84
+2026-02,Staff,TTD,10510603.0,10.511
+2026-02,Contractors (local),TTD,11911797.0,11.912
+2026-02,Contractors (international specialists),USD,27113.0,0.184
+2026-02,Logistics: helicopters,USD,124800.0,0.848
+2026-02,Logistics: vessels,USD,707000.0,4.803
+2026-02,Maintenance materials (imported),USD,355581.0,2.416
+2026-02,Chemicals and consumables,USD,246302.0,1.673
+2026-02,"Incidents (repairs, clean-up, investigation)",USD,30000.0,0.204
+2026-02,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-02,Revenue: crude,USD,12322688,83.718
+2026-02,Revenue: gas,USD,6409408,43.544
+2026-02,Operating budget,TTD,59840000,59.84
+2026-03,Staff,TTD,10526796.0,10.527
+2026-03,Contractors (local),TTD,12468134.0,12.468
+2026-03,Contractors (international specialists),USD,33089.0,0.225
+2026-03,Logistics: helicopters,USD,101400.0,0.689
+2026-03,Logistics: vessels,USD,716000.0,4.865
+2026-03,Maintenance materials (imported),USD,361060.0,2.453
+2026-03,Chemicals and consumables,USD,269524.0,1.831
+2026-03,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2026-03,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-03,Revenue: crude,USD,13646820,92.727
+2026-03,Revenue: gas,USD,7092085,48.189
+2026-03,Operating budget,TTD,59840000,59.84
+2026-04,Staff,TTD,10526796.0,10.527
+2026-04,Contractors (local),TTD,11777792.0,11.778
+2026-04,Contractors (international specialists),USD,11093.0,0.075
+2026-04,Logistics: helicopters,USD,109200.0,0.742
+2026-04,Logistics: vessels,USD,685000.0,4.655
+2026-04,Maintenance materials (imported),USD,363161.0,2.468
+2026-04,Chemicals and consumables,USD,260003.0,1.767
+2026-04,"Incidents (repairs, clean-up, investigation)",USD,76000.0,0.516
+2026-04,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-04,Revenue: crude,USD,13251000,90.051
+2026-04,Revenue: gas,USD,7065673,48.017
+2026-04,Operating budget,TTD,59840000,59.84
+2026-05,Staff,TTD,10526796.0,10.527
+2026-05,Contractors (local),TTD,12346699.0,12.347
+2026-05,Contractors (international specialists),USD,32131.0,0.218
+2026-05,Logistics: helicopters,USD,117000.0,0.795
+2026-05,Logistics: vessels,USD,793000.0,5.39
+2026-05,Maintenance materials (imported),USD,365899.0,2.487
+2026-05,Chemicals and consumables,USD,212986.0,1.448
+2026-05,"Incidents (repairs, clean-up, investigation)",USD,265000.0,1.801
+2026-05,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-05,Revenue: crude,USD,11108447,75.502
+2026-05,Revenue: gas,USD,5579510,37.923
+2026-05,Operating budget,TTD,59840000,59.84
+2026-06,Staff,TTD,10526796.0,10.527
+2026-06,Contractors (local),TTD,12307131.0,12.307
+2026-06,Contractors (international specialists),USD,23535.0,0.16
+2026-06,Logistics: helicopters,USD,109200.0,0.742
+2026-06,Logistics: vessels,USD,783000.0,5.323
+2026-06,Maintenance materials (imported),USD,365615.0,2.485
+2026-06,Chemicals and consumables,USD,240518.0,1.635
+2026-06,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2026-06,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-06,Revenue: crude,USD,12383280,84.18
+2026-06,Revenue: gas,USD,7005102,47.62
+2026-06,Operating budget,TTD,59840000,59.84
+2026-07,Staff,TTD,10526796.0,10.527
+2026-07,Contractors (local),TTD,11938483.0,11.938
+2026-07,Contractors (international specialists),USD,17969.0,0.122
+2026-07,Logistics: helicopters,USD,109200.0,0.742
+2026-07,Logistics: vessels,USD,772000.0,5.249
+2026-07,Maintenance materials (imported),USD,369121.0,2.51
+2026-07,Chemicals and consumables,USD,254425.0,1.73
+2026-07,"Incidents (repairs, clean-up, investigation)",USD,18000.0,0.122
+2026-07,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-07,Revenue: crude,USD,13269240,90.219
+2026-07,Revenue: gas,USD,7055768,47.973
+2026-07,Operating budget,TTD,59840000,59.84
+2026-08,Staff,TTD,9960744.0,9.961
+2026-08,Contractors (local),TTD,12574326.0,12.574
+2026-08,Contractors (international specialists),USD,18545.0,0.126
+2026-08,Logistics: helicopters,USD,101400.0,0.69
+2026-08,Logistics: vessels,USD,702000.0,4.774
+2026-08,Maintenance materials (imported),USD,367152.0,2.497
+2026-08,Chemicals and consumables,USD,254858.0,1.733
+2026-08,"Incidents (repairs, clean-up, investigation)",USD,78000.0,0.53
+2026-08,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-08,Revenue: crude,USD,13553107,92.164
+2026-08,Revenue: gas,USD,6910090,46.99
+2026-08,Operating budget,TTD,59840000,59.84
+2026-09,Staff,TTD,10526796.0,10.527
+2026-09,Contractors (local),TTD,12433943.0,12.434
+2026-09,Contractors (international specialists),USD,26003.0,0.177
+2026-09,Logistics: helicopters,USD,109200.0,0.743
+2026-09,Logistics: vessels,USD,671000.0,4.564
+2026-09,Maintenance materials (imported),USD,364358.0,2.478
+2026-09,Chemicals and consumables,USD,243208.0,1.654
+2026-09,"Incidents (repairs, clean-up, investigation)",USD,15000.0,0.102
+2026-09,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-09,Revenue: crude,USD,13073580,88.919
+2026-09,Revenue: gas,USD,6669676,45.363
+2026-09,Operating budget,TTD,59840000,59.84
+2026-10,Staff,TTD,10526796.0,10.527
+2026-10,Contractors (local),TTD,11828406.0,11.828
+2026-10,Contractors (international specialists),USD,17891.0,0.122
+2026-10,Logistics: helicopters,USD,117000.0,0.796
+2026-10,Logistics: vessels,USD,709000.0,4.823
+2026-10,Maintenance materials (imported),USD,371689.0,2.528
+2026-10,Chemicals and consumables,USD,253034.0,1.721
+2026-10,"Incidents (repairs, clean-up, investigation)",USD,48000.0,0.327
+2026-10,"Fixed costs (offices, leases, insurance, IT)",TTD,31000000.0,31.0
+2026-10,Revenue: crude,USD,13516248,91.946
+2026-10,Revenue: gas,USD,7112595,48.384
+2026-10,Operating budget,TTD,59840000,59.84

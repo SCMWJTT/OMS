@@ -1,0 +1,759 @@
+{
+ "name": "Cost-cutting year",
+ "pack": "ace-cost-cutting",
+ "pack_name": "Cost-cutting year",
+ "description": "The oil price falls to US$62 in 2025 and ACE cuts hard: the operating budget down 22%, contractors released, the maintenance contract reduced, the helicopter schedule cut and training frozen. Costs fall, but the backlog grows, permits and changes queue, and a cheaper inhibitor contract lets the Pommerac A corrosion advance faster, so the leak comes earlier, in May 2026. Shares ACE's history to the end of 2024.",
+ "seed": 42,
+ "period": {
+  "from": "2024-01",
+  "kpi_to": "2026-10",
+  "to_date": "2026-11-23",
+  "warmup_from": "2023-01"
+ },
+ "changes": [
+  {
+   "event": "log",
+   "from": "2024-01",
+   "date": "2024-01-01",
+   "scn": {
+    "process_id": "ACE-MOC-PRS-001",
+    "kind": "revision",
+    "description": "Rev 01 modelled from ACE-MOC-PRC-001",
+    "step_id": "",
+    "ref": ""
+   }
+  },
+  {
+   "event": "log",
+   "from": "2024-01",
+   "date": "2024-01-01",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "revision",
+    "description": "Rev 01 modelled from ACE-AIM-PRA-001 and ACE-AIM-STD-002",
+    "step_id": "",
+    "ref": ""
+   }
+  },
+  {
+   "event": "log",
+   "from": "2024-09",
+   "date": "2024-09-02",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "improvement",
+    "description": "Idea raised after three wasted trips: confirm readiness before travel",
+    "step_id": "S08",
+    "ref": "CI-2024-002"
+   }
+  },
+  {
+   "event": "log",
+   "from": "2024-10",
+   "date": "2024-10-07",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "improvement",
+    "description": "Offshore on-time inspections below target two quarters running",
+    "step_id": "S06",
+    "ref": "CI-2024-001"
+   }
+  },
+  {
+   "event": "log",
+   "from": "2024-11",
+   "date": "2024-11-04",
+   "scn": {
+    "process_id": "ACE-MOC-PRS-001",
+    "kind": "improvement",
+    "description": "MOCs open at month end above target",
+    "step_id": "S08",
+    "ref": "CI-2024-004"
+   }
+  },
+  {
+   "event": "log",
+   "from": "2025-03",
+   "date": "2025-03-01",
+   "scn": {
+    "process_id": "ACE-MOC-PRS-001",
+    "kind": "capacity",
+    "description": "Rotating equipment lead post vacant; MOC technical reviews shared by three leads",
+    "step_id": "S04",
+    "ref": ""
+   }
+  },
+  {
+   "event": "process_revision",
+   "process": "ACE-MOC-PRS-001",
+   "rev": "02",
+   "from": "2025-04",
+   "note": "MOC Rev 02: implementation joined to the weekly maintenance schedule (CI-2024-004)",
+   "scn": {
+    "process_id": "ACE-MOC-PRS-001",
+    "kind": "revision",
+    "description": "Rev 02: implementation joined to the weekly maintenance schedule",
+    "step_id": "S08",
+    "ref": "CI-2024-004"
+   },
+   "should_cause": "Shorter waits at S08 Implement change; fewer MOCs open",
+   "view": "MOC process page; MOC-OPEN",
+   "expected_by": "2025-09",
+   "moment": {
+    "title": "MOC process Rev 02: implementation joined to the weekly maintenance schedule",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "HOF",
+    "links": [
+     "PRS:ACE-MOC-PRS-001",
+     "CI:CI-2024-004",
+     "KPI:MOC-OPEN"
+    ],
+    "element": "7"
+   }
+  },
+  {
+   "set": "wait_mult",
+   "site": "ACE-MOC-PRS-001:S08",
+   "from": "2025-04",
+   "value": 0.55,
+   "note": "Rev 02 cuts the wait for a maintenance window"
+  },
+  {
+   "event": "process_revision",
+   "process": "ACE-AIM-PRS-001",
+   "rev": "02",
+   "from": "2025-06",
+   "note": "Inspection Rev 02: offshore inspections bundled into platform campaigns; readiness checked 48 hours before travel (CI-2024-001, CI-2024-002)",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "revision",
+    "description": "Rev 02: offshore inspections bundled into platform campaigns; readiness checked 48 hours before travel",
+    "step_id": "S06",
+    "ref": "CI-2024-001"
+   },
+   "should_cause": "Fewer offshore trips; longer batch waits; more offshore deferrals (side effect)",
+   "view": "Inspection process page; DEFERRALS; HELI",
+   "expected_by": "2026-01",
+   "moment": {
+    "title": "Inspection process Rev 02: offshore inspections bundled into platform campaigns",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "PAP",
+    "links": [
+     "PRS:ACE-AIM-PRS-001",
+     "CI:CI-2024-001",
+     "KPI:INSP-DONE",
+     "KPI:HELI"
+    ],
+    "element": "6"
+   }
+  },
+  {
+   "set": "campaigns_on",
+   "from": "2025-06",
+   "value": 1,
+   "note": "Campaign bundling on"
+  },
+  {
+   "set": "s08_notready_mult",
+   "from": "2025-06",
+   "value": 0.45,
+   "note": "Readiness check before travel"
+  },
+  {
+   "event": "log",
+   "from": "2025-11",
+   "date": "2025-11-18",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "assurance",
+    "description": "Conformance check rates C-AIM-004 (deferral safeguards) Degraded",
+    "step_id": "S04",
+    "ref": "CI-2025-003"
+   }
+  },
+  {
+   "event": "log",
+   "from": "2026-05",
+   "date": "2026-05-11",
+   "scn": {
+    "process_id": "ACE-MOC-PRS-001",
+    "kind": "improvement",
+    "description": "DMAIC study opened on the Technical Authority review queue",
+    "step_id": "S04",
+    "ref": "CI-2026-006"
+   }
+  },
+  {
+   "event": "log",
+   "from": "2026-07",
+   "date": "2026-07-20",
+   "scn": {
+    "process_id": "ACE-AIM-PRS-001",
+    "kind": "improvement",
+    "description": "DMAIC study: stop campaign bundling driving deferrals of critical lines",
+    "step_id": "S03",
+    "ref": "CI-2026-007"
+   }
+  },
+  {
+   "plant": "event",
+   "date": "2024-03-12",
+   "site": "CHB",
+   "type": "Near miss",
+   "severity": "3",
+   "risk_ids": "R-CHB-01",
+   "title": "Technician slipped on Chenet B boat landing ladder during transfer; held by fall arrest",
+   "note": "Storyline: boat transfer",
+   "should_cause": "Boat-transfer risk reviewed",
+   "view": "Events; R-CHB-01",
+   "expected_by": "2024-04"
+  },
+  {
+   "event": "weather_shutin",
+   "from": "2024-07",
+   "sites": [
+    "PAP",
+    "CHB",
+    "SAP"
+   ],
+   "days": 2,
+   "note": "Tropical storm: precautionary shut-in of the Gulf of Paria platforms for 2 days",
+   "should_cause": "Lower offshore production in July 2024",
+   "view": "PROD-OIL by site; PROD-EFF",
+   "expected_by": "2024-07"
+  },
+  {
+   "plant": "event",
+   "date": "2024-07-01",
+   "site": "PAP",
+   "type": "Weather shut-in",
+   "severity": "2",
+   "risk_ids": "R-HOF-12",
+   "title": "Tropical storm warning: precautionary shut-in of Gulf of Paria platforms for 2 days",
+   "note": "Storyline: storm"
+  },
+  {
+   "plant": "event",
+   "date": "2024-09-17",
+   "site": "CPF",
+   "type": "PSE Tier 2",
+   "severity": "3",
+   "risk_ids": "R-CPF-01",
+   "processes": "ACE-INC-PRS-001",
+   "downtime_days": 2.5,
+   "title": "Gas release from K-2301 compressor dry gas seal; unit tripped and blown down",
+   "note": "Storyline: K-2301 seal",
+   "rerate": true,
+   "should_cause": "Gas and flare spike; R-CPF-01 re-rated; MOC raised",
+   "view": "PSE-T2; FLARE; PROD-GAS; risk history",
+   "expected_by": "2024-10"
+  },
+  {
+   "set": "alarm_base",
+   "from": "2025-01",
+   "path": [
+    9.0,
+    11.2,
+    11.9,
+    10.2,
+    10.6,
+    9.4,
+    8.8,
+    8.1,
+    7.6,
+    7.0,
+    6.2,
+    5.8
+   ],
+   "note": "CPF alarm flood after a DCS upgrade, then alarm rationalisation",
+   "should_cause": "ALARM-RATE high in early 2025, Tier 3 alarm floods, then falling",
+   "view": "ALARM-RATE; PSE-T3",
+   "expected_by": "2025-06"
+  },
+  {
+   "set": "alarm_base",
+   "from": "2026-01",
+   "value": 5.2,
+   "note": "Alarm rationalisation complete",
+   "moment": {
+    "title": "CPF alarm rationalisation complete",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "CPF",
+    "links": [
+     "KPI:ALARM-RATE",
+     "RSK:R-CPF-03"
+    ]
+   }
+  },
+  {
+   "plant": "event",
+   "date": "2025-02-11",
+   "site": "CPF",
+   "type": "PSE Tier 3",
+   "severity": "2",
+   "risk_ids": "R-CPF-03",
+   "note": "Storyline: CPF alarm flood",
+   "title": "Alarm flood: 340 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100"
+  },
+  {
+   "plant": "event",
+   "date": "2025-03-27",
+   "site": "CPF",
+   "type": "PSE Tier 3",
+   "severity": "2",
+   "risk_ids": "R-CPF-03",
+   "note": "Storyline: CPF alarm flood",
+   "title": "Alarm flood: 410 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100"
+  },
+  {
+   "plant": "event",
+   "date": "2025-05-06",
+   "site": "CPF",
+   "type": "PSE Tier 3",
+   "severity": "2",
+   "risk_ids": "R-CPF-03",
+   "note": "Storyline: CPF alarm flood",
+   "title": "Alarm flood: 290 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100"
+  },
+  {
+   "set": "alloc_add",
+   "from": "2025-06",
+   "to": "2025-08",
+   "path": [
+    0.8,
+    1.0,
+    1.1
+   ],
+   "note": "Sales gas meter reading low after a flow computer update",
+   "should_cause": "Allocation imbalance above 0.5% for three months before the error is found",
+   "view": "ALLOC-IMB",
+   "expected_by": "2025-07"
+  },
+  {
+   "plant": "event",
+   "date": "2025-08-20",
+   "site": "CPF",
+   "type": "Measurement error",
+   "severity": "3",
+   "risk_ids": "R-CPF-05; R-HOF-02",
+   "note": "Storyline: Gas Buyer meter mismeasurement",
+   "title": "Gas Buyer sales gas meter found reading 1.3% low after flow computer update in May"
+  },
+  {
+   "set": "prod_add",
+   "site": "LND",
+   "from": "2025-06",
+   "value": 140,
+   "note": "Gas lift optimisation on the land leases (OPP-08)",
+   "moment": {
+    "title": "Gas lift optimisation on the land leases adds about 140 bbl/d",
+    "type": "operations",
+    "tone": "good",
+    "importance": 2,
+    "site": "LND",
+    "links": [
+     "KPI:PROD-OIL"
+    ]
+   }
+  },
+  {
+   "plant": "event",
+   "date": "2025-11-05",
+   "site": "LND",
+   "type": "Well integrity",
+   "severity": "3",
+   "risk_ids": "R-LND-01",
+   "downtime_days": 1,
+   "note": "Storyline: land annulus pressure",
+   "title": "SOU-15 A-annulus pressure above MAASP; well shut in and placed in Orange category"
+  },
+  {
+   "set": "prod_add",
+   "site": "LND",
+   "from": "2026-05",
+   "value": 200,
+   "note": "SOU-15 back on line after workover",
+   "moment": {
+    "title": "SOU-15 back on line after workover",
+    "type": "operations",
+    "tone": "good",
+    "importance": 1,
+    "site": "LND",
+    "links": [
+     "KPI:PROD-OIL",
+     "PRS:ACE-WEL-PRS-002"
+    ]
+   }
+  },
+  {
+   "set": "flare_factor",
+   "from": "2026-01",
+   "value": 0.85,
+   "note": "2026 flare reduction programme",
+   "moment": {
+    "title": "2026 flare reduction programme starts",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 1,
+    "site": "CPF",
+    "links": [
+     "KPI:FLARE",
+     "KPI:GHG"
+    ]
+   }
+  },
+  {
+   "event": "campaign",
+   "from": "2025-04",
+   "months": 2,
+   "hours": 12000,
+   "note": "CPF maintenance campaign",
+   "moment": {
+    "title": "CPF maintenance campaign",
+    "type": "operations",
+    "tone": "neutral",
+    "importance": 1,
+    "site": "CPF",
+    "links": [
+     "KPI:HRS-CON",
+     "KPI:PTW-ISSUED"
+    ]
+   }
+  },
+  {
+   "set": "wear_mult_asset",
+   "site": "PL-101",
+   "from": "2025-07",
+   "value": 3.5,
+   "note": "Corrosion inhibitor contract cut back; X-1500 under-delivers (hidden)",
+   "should_cause": "PL-101 condition falls; inspection anomalies; IOW excursions; rising chance of loss of containment",
+   "view": "IOW-EXC; inspection anomalies on A-PAP-026; R-PAP-01",
+   "expected_by": "2026-04"
+  },
+  {
+   "plant": "event",
+   "date": "2025-12-09",
+   "site": "PAP",
+   "type": "IOW excursion",
+   "severity": "2",
+   "risk_ids": "R-PAP-01",
+   "note": "Storyline: Pommerac A corrosion",
+   "title": "Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours"
+  },
+  {
+   "plant": "event",
+   "date": "2026-01-06",
+   "site": "PAP",
+   "type": "IOW excursion",
+   "severity": "2",
+   "risk_ids": "R-PAP-01",
+   "note": "Storyline: Pommerac A corrosion",
+   "title": "Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours"
+  },
+  {
+   "plant": "event",
+   "date": "2026-03-11",
+   "site": "PAP",
+   "type": "IOW excursion",
+   "severity": "2",
+   "risk_ids": "R-PAP-01",
+   "note": "Storyline: Pommerac A corrosion",
+   "title": "Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours"
+  },
+  {
+   "plant": "force_deferral",
+   "tag": "PL-101",
+   "date": "2026-02-10",
+   "window_days": 45,
+   "note": "PL-101 inspection deferred (vessel unavailable)"
+  },
+  {
+   "plant": "event",
+   "date": "2026-02-10",
+   "site": "PAP",
+   "type": "Deviation",
+   "severity": "2",
+   "risk_ids": "R-PAP-01",
+   "note": "Storyline: Pommerac A corrosion",
+   "title": "Intelligent pigging of PL-101 deferred (vessel unavailable); deferral approved without expiry or interim safeguards",
+   "should_cause": "A deferral on a critical line with no safeguards",
+   "view": "DEFERRALS; DEV-OPEN; C-AIM-004 health",
+   "expected_by": "2026-05"
+  },
+  {
+   "plant": "event",
+   "id": "pl101-leak",
+   "date": "2026-05-12",
+   "site": "PAP",
+   "type": "Near miss",
+   "severity": "4",
+   "risk_ids": "R-PAP-01",
+   "downtime_days": 12,
+   "rerate": true,
+   "title": "Pinhole leak found on PL-101 during monthly boat patrol; 0.3 bbl sheen; line shut in and clamped",
+   "note": "Storyline: Pommerac A corrosion",
+   "actions": [
+    {
+     "title": "Investigate the PL-101 near miss (root cause analysis)",
+     "owner": "Christina Bain",
+     "due": "2026-08-14",
+     "closed": "2026-08-21",
+     "result": "Investigation report INV-2026-011"
+    },
+    {
+     "title": "Run intelligent pigging on PL-101",
+     "owner": "Allison Mitchell",
+     "due": "2026-09-30",
+     "closed": "2026-09-12",
+     "result": "ILI report"
+    },
+    {
+     "title": "Restore corrosion inhibitor injection to the IOW and add a low-flow alarm",
+     "owner": "Michelle de Verteuil",
+     "due": "2026-08-31",
+     "closed": "2026-08-28",
+     "result": "Work order and alarm set"
+    },
+    {
+     "title": "Repair the two PL-101 features above 40% wall loss",
+     "owner": "Allison Mitchell",
+     "due": "2026-12-15",
+     "closed": null,
+     "result": ""
+    }
+   ],
+   "moc": {
+    "date": "2026-06-02",
+    "title": "Revise inhibitor IOW, pigging interval and deferral rule for PL-101",
+    "cls": "C3",
+    "system": "AIM",
+    "category": "Process",
+    "storyline": "Pommerac A",
+    "documents": "ACE-AIM-PRA-001; ACE-AIM-STD-002; ACE-OPS-STD-001",
+    "controls": "C-AIM-004; C-OPS-010"
+   },
+   "should_cause": "Pommerac A production lost in July; R-PAP-01 re-rated; C3 MOC; restriction to 80% MAOP",
+   "view": "PROD-OIL PAP; DEFER-OIL; risk history; MOC register",
+   "expected_by": "2026-08"
+  },
+  {
+   "set": "prod_factor",
+   "site": "PAP",
+   "from": "2026-06",
+   "path": [
+    0.78,
+    0.88
+   ],
+   "note": "PL-101 limited to 80% MAOP until the features are repaired"
+  },
+  {
+   "set": "wear_mult_asset",
+   "site": "PL-101",
+   "from": "2026-06",
+   "value": 1.0,
+   "note": "Inhibitor restored"
+  },
+  {
+   "set": "boat_add",
+   "from": "2026-05",
+   "to": "2026-07",
+   "value": 10,
+   "note": "Boat patrols and repair support for PL-101"
+  },
+  {
+   "plant": "event",
+   "date": "2026-07-20",
+   "site": "PAP",
+   "type": "Inspection",
+   "severity": "2",
+   "risk_ids": "R-PAP-01",
+   "processes": "ACE-AIM-PRS-001",
+   "note": "Storyline: Pommerac A corrosion",
+   "title": "Intelligent pigging of PL-101 completed; 14 internal metal-loss features, two above 40% wall"
+  },
+  {
+   "set": "oil_price",
+   "from": "2025-01",
+   "path": [
+    88,
+    80,
+    72,
+    66,
+    63,
+    62,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    78,
+    79,
+    80,
+    80,
+    81,
+    82
+   ],
+   "note": "Oil price falls to US$62 by mid-2025, recovers slowly",
+   "moment": {
+    "title": "Oil price falls below US$70",
+    "type": "market",
+    "tone": "bad",
+    "importance": 3,
+    "site": "ACE",
+    "links": [
+     "KPI:OPEX",
+     "KPI:LIFT-COST"
+    ]
+   }
+  },
+  {
+   "set": "opex_budget_factor",
+   "from": "2025-04",
+   "value": 0.78,
+   "note": "Operating budget cut 22%",
+   "should_cause": "Contractors released; maintenance deferred; training slips",
+   "view": "HRS-CON; PM-COMP; DEFERRALS; TRAIN-COMP",
+   "expected_by": "2025-07",
+   "moment": {
+    "title": "Operating budget cut 22% for the rest of 2025",
+    "type": "company",
+    "tone": "bad",
+    "importance": 3,
+    "site": "HOF",
+    "links": [
+     "KPI:OPEX"
+    ],
+    "element": "1"
+   }
+  },
+  {
+   "set": "opex_budget_factor",
+   "from": "2026-01",
+   "value": 0.88,
+   "note": "Budget partly restored for 2026",
+   "moment": {
+    "title": "2026 budget: part of the cut restored",
+    "type": "company",
+    "tone": "neutral",
+    "importance": 2,
+    "site": "HOF",
+    "links": [
+     "KPI:OPEX"
+    ]
+   }
+  },
+  {
+   "set": "contractor_budget_factor",
+   "from": "2025-04",
+   "value": 0.3,
+   "note": "On-call contractors stopped"
+  },
+  {
+   "set": "maint_contract_h",
+   "from": "2025-05",
+   "value": 7500,
+   "note": "Term maintenance contract reduced 25%",
+   "should_cause": "Maintenance backlog grows; staffing gap appears",
+   "view": "BACKLOG-WK; STAFF-GAP",
+   "expected_by": "2025-09",
+   "moment": {
+    "title": "Term maintenance contract reduced by a quarter",
+    "type": "company",
+    "tone": "bad",
+    "importance": 2,
+    "site": "HOF",
+    "links": [
+     "KPI:HRS-CON",
+     "KPI:BACKLOG-WK"
+    ]
+   }
+  },
+  {
+   "set": "pressure_add",
+   "from": "2025-04",
+   "to": "2025-12",
+   "value": 12,
+   "note": "Every spend questioned"
+  },
+  {
+   "set": "heli_base",
+   "from": "2025-05",
+   "value": 12,
+   "note": "Helicopter schedule cut to twice weekly",
+   "moment": {
+    "title": "Helicopter schedule cut to twice weekly",
+    "type": "operations",
+    "tone": "neutral",
+    "importance": 1,
+    "site": "PAP",
+    "links": [
+     "KPI:HELI",
+     "PRS:ACE-LOG-PRS-001"
+    ]
+   }
+  },
+  {
+   "set": "train0",
+   "from": "2025-05",
+   "value": 90,
+   "note": "Training budget frozen"
+  },
+  {
+   "set": "lane_hours_mult",
+   "from": "2025-05",
+   "site": "ACE-COW-PRS-001:L3",
+   "value": 0.85,
+   "note": "Fewer Area Authority hours (overtime banned)"
+  },
+  {
+   "set": "lane_hours_mult",
+   "from": "2025-05",
+   "site": "ACE-MOC-PRS-001:L3",
+   "value": 0.85,
+   "note": "Technical Authority time cut"
+  },
+  {
+   "set": "fixed_ttd_m",
+   "from": "2025-04",
+   "value": 29,
+   "note": "Overheads cut: offices consolidated, IT and travel frozen"
+  },
+  {
+   "set": "contract_base_h",
+   "from": "2025-04",
+   "value": 47500,
+   "note": "Support contractors released (catering, security, operations support)"
+  },
+  {
+   "set": "materials_usd_per_h",
+   "from": "2025-04",
+   "value": 31,
+   "note": "Cheaper spares; stock run down"
+  },
+  {
+   "set": "fixed_ttd_m",
+   "from": "2026-01",
+   "value": 31,
+   "note": "Some overheads return"
+  },
+  {
+   "set": "contract_base_h",
+   "from": "2026-01",
+   "value": 50500,
+   "note": "Some support contractors return"
+  }
+ ]
+}

@@ -42,13 +42,16 @@ class Streams:
     Changing how one module uses randomness does not change the luck of the others."""
 
     def __init__(self, seed):
-        self.seed = seed; self._s = {}
+        self.seed = seed; self._s = {}; self.month = "init"
 
     def __call__(self, name):
-        if name not in self._s:
-            h = int(hashlib.sha256(f"{self.seed}:{name}".encode()).hexdigest()[:12], 16)
-            self._s[name] = random.Random(h)
-        return self._s[name]
+        """A fresh stream per module and per month (common random numbers): the same seed gives the same luck in the same month
+        in every preset, whatever happened before, so differences between presets come from the scenario, not from chance."""
+        key = (name, self.month)
+        if key not in self._s:
+            h = int(hashlib.sha256(f"{self.seed}:{name}:{self.month}".encode()).hexdigest()[:12], 16)
+            self._s[key] = random.Random(h)
+        return self._s[key]
 
 
 def poisson(r, lam):

@@ -70,7 +70,8 @@ def process_table(pack):
         cs = list(csv.DictReader(open(cf, encoding="utf-8-sig"))); ev = list(csv.DictReader(open(os.path.join(reg, f"BPM-LOG-{pid}_events.csv"), encoding="utf-8-sig")))
         sample = float(m["sim_defaults"].get("ledger_sample") or 1.0)
         pr = [r for r in csv.DictReader(open(os.path.join(ROOT, "sim", "params", "ace-baseline.csv"), encoding="utf-8")) if r["key"] == "ledger_sample" and r["site"] == pid]
-        if pr: sample = float(pr[0]["value"])   # the share written to the ledger
+        if pr:   # the share written to the ledger: every k-th simulated case
+            k = max(1, round(sample / float(pr[0]["value"]))); sample = sample / k
         yr = [c for c in cs if "2024-01" <= c["opened"][:7] <= "2026-10"]
         per_year = len(yr) / sample / (34 / 12)
         design = m["sim_defaults"]["volume_per_year"]

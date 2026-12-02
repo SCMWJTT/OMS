@@ -1,0 +1,242 @@
+control_id,date,health,event_id,note
+C-AIM-001,2026-06-01,Not tested,,Document effective
+C-AIM-001,2026-07-14,Effective,,First test or sample
+C-AIM-002,2026-06-01,Not tested,,Document effective
+C-AIM-002,2026-06-30,Effective,,First test or sample
+C-AIM-003,2026-06-01,Not tested,,Document effective
+C-AIM-004,2026-06-01,Not tested,,Document effective
+C-AIM-005,2026-06-01,Not tested,,Document effective
+C-AIM-005,2026-07-17,Effective,,First test or sample
+C-AIM-006,2026-06-01,Not tested,,Document effective
+C-AIM-006,2026-07-16,Effective,,First test or sample
+C-AIM-007,2026-06-01,Not tested,,Document effective
+C-AIM-007,2026-08-29,Effective,,First test or sample
+C-AIM-008,2026-06-01,Not tested,,Document effective
+C-AIM-008,2026-06-01,Effective,,First test or sample
+C-AIM-009,2026-06-01,Not tested,,Document effective
+C-AIM-009,2026-07-05,Effective,,First test or sample
+C-AIM-010,2026-06-01,Not tested,,Document effective
+C-AIM-010,2026-07-31,Effective,,First test or sample
+C-BPM-001,2026-04-01,Not tested,,Document effective
+C-BPM-001,2026-04-06,Effective,,First test or sample
+C-BPM-002,2026-04-01,Not tested,,Document effective
+C-BPM-002,2026-06-29,Effective,,First test or sample
+C-BPM-003,2026-04-01,Not tested,,Document effective
+C-BPM-003,2026-04-27,Effective,,First test or sample
+C-BPM-004,2026-04-01,Not tested,,Document effective
+C-BPM-004,2026-08-20,Effective,,First test or sample
+C-BPM-005,2026-04-01,Not tested,,Document effective
+C-BPM-005,2026-05-15,Effective,,First test or sample
+C-BPM-006,2026-04-01,Not tested,,Document effective
+C-BPM-006,2026-04-25,Effective,,First test or sample
+C-BPM-007,2026-04-01,Not tested,,Document effective
+C-BPM-008,2026-04-01,Not tested,,Document effective
+C-BPM-008,2026-06-24,Effective,,First test or sample
+C-BPM-009,2026-04-01,Not tested,,Document effective
+C-BPM-020,2026-04-01,Not tested,,Document effective
+C-BPM-020,2026-04-21,Effective,,First test or sample
+C-BPM-021,2026-04-01,Not tested,,Document effective
+C-BPM-022,2026-04-01,Not tested,,Document effective
+C-BPM-022,2026-04-18,Effective,,First test or sample
+C-BPM-023,2026-04-01,Not tested,,Document effective
+C-BPM-023,2026-07-29,Effective,,First test or sample
+C-BPM-024,2026-04-01,Not tested,,Document effective
+C-BPM-024,2026-05-18,Effective,,First test or sample
+C-BPM-025,2026-04-01,Not tested,,Document effective
+C-BPM-025,2026-07-10,Effective,,First test or sample
+C-BPM-026,2026-04-01,Not tested,,Document effective
+C-BPM-027,2026-04-01,Not tested,,Document effective
+C-BPM-040,2026-04-01,Not tested,,Document effective
+C-BPM-040,2026-05-05,Effective,,First test or sample
+C-BPM-041,2026-04-01,Not tested,,Document effective
+C-BPM-041,2026-08-19,Effective,,First test or sample
+C-BPM-042,2026-04-01,Not tested,,Document effective
+C-BPM-042,2026-06-14,Effective,,First test or sample
+C-BPM-043,2026-04-01,Not tested,,Document effective
+C-BPM-043,2026-04-04,Effective,,First test or sample
+C-BPM-044,2026-04-01,Not tested,,Document effective
+C-BPM-044,2026-04-20,Effective,,First test or sample
+C-BPM-045,2026-04-01,Not tested,,Document effective
+C-BPM-046,2026-04-01,Not tested,,Document effective
+C-BPM-046,2026-04-22,Effective,,First test or sample
+C-BPM-047,2026-04-01,Not tested,,Document effective
+C-BPM-047,2026-07-23,Effective,,First test or sample
+C-BPM-048,2026-04-01,Not tested,,Document effective
+C-BPM-048,2026-07-08,Effective,,First test or sample
+C-CON-001,2026-06-01,Not tested,,Document effective
+C-CON-001,2026-07-07,Effective,,First test or sample
+C-CON-002,2026-06-01,Not tested,,Document effective
+C-CON-002,2026-07-30,Effective,,First test or sample
+C-CON-003,2026-06-01,Not tested,,Document effective
+C-CON-004,2026-06-01,Not tested,,Document effective
+C-CON-004,2026-09-22,Effective,,First test or sample
+C-CON-005,2026-06-01,Not tested,,Document effective
+C-CON-005,2026-07-26,Effective,,First test or sample
+C-CON-006,2026-06-01,Not tested,,Document effective
+C-COW-001,2026-06-01,Not tested,,Document effective
+C-COW-001,2026-07-11,Effective,,First test or sample
+C-COW-002,2026-06-01,Not tested,,Document effective
+C-COW-002,2026-06-07,Effective,,First test or sample
+C-COW-003,2026-06-01,Not tested,,Document effective
+C-COW-003,2026-08-23,Effective,,First test or sample
+C-COW-004,2026-06-01,Not tested,,Document effective
+C-COW-004,2026-06-16,Effective,,First test or sample
+C-COW-005,2026-06-01,Not tested,,Document effective
+C-COW-005,2026-06-14,Effective,,First test or sample
+C-COW-006,2026-06-01,Not tested,,Document effective
+C-COW-007,2026-06-01,Not tested,,Document effective
+C-COW-008,2026-06-01,Not tested,,Document effective
+C-COW-008,2026-07-01,Effective,,First test or sample
+C-COW-009,2026-06-01,Not tested,,Document effective
+C-COW-009,2026-07-26,Effective,,First test or sample
+C-COW-010,2026-06-01,Not tested,,Document effective
+C-COW-011,2026-06-01,Not tested,,Document effective
+C-COW-011,2026-08-13,Effective,,First test or sample
+C-COW-012,2026-06-01,Not tested,,Document effective
+C-COW-012,2026-07-09,Effective,,First test or sample
+C-COW-013,2026-06-01,Not tested,,Document effective
+C-COW-014,2026-06-01,Not tested,,Document effective
+C-COW-014,2026-06-20,Effective,,First test or sample
+C-COW-015,2026-06-01,Not tested,,Document effective
+C-COW-015,2026-07-26,Effective,,First test or sample
+C-COW-016,2026-06-01,Not tested,,Document effective
+C-COW-016,2026-06-24,Failed,,First test or sample
+C-COW-016,2026-08-03,Degraded,,Test passed
+C-COW-016,2026-09-19,Failed,,Test failed
+C-COW-016,2026-10-25,Degraded,,Test passed
+C-COW-016,2026-11-23,Failed,,Test failed
+C-COW-017,2026-06-01,Not tested,,Document effective
+C-COW-017,2026-07-25,Effective,,First test or sample
+C-COW-018,2026-06-01,Not tested,,Document effective
+C-COW-018,2026-07-15,Effective,,First test or sample
+C-COW-019,2026-06-01,Not tested,,Document effective
+C-COW-019,2026-08-22,Effective,,First test or sample
+C-DOC-001,2026-04-01,Not tested,,Document effective
+C-DOC-001,2026-07-16,Effective,,First test or sample
+C-DOC-002,2026-04-01,Not tested,,Document effective
+C-DOC-002,2026-05-14,Effective,,First test or sample
+C-DOC-003,2026-04-01,Not tested,,Document effective
+C-DOC-003,2026-07-16,Effective,,First test or sample
+C-DOC-004,2026-04-01,Not tested,,Document effective
+C-DOC-004,2026-05-06,Effective,,First test or sample
+C-DOC-005,2026-04-01,Not tested,,Document effective
+C-DOC-005,2026-07-15,Effective,,First test or sample
+C-DOC-006,2026-04-01,Not tested,,Document effective
+C-DOC-006,2026-06-09,Effective,,First test or sample
+C-EMR-002,2026-06-01,Not tested,,Document effective
+C-EMR-003,2026-06-01,Not tested,,Document effective
+C-EMR-004,2026-06-01,Not tested,,Document effective
+C-EMR-004,2026-08-20,Effective,,First test or sample
+C-EMR-005,2026-06-01,Not tested,,Document effective
+C-EMR-005,2026-09-07,Effective,,First test or sample
+C-EMR-006,2026-06-01,Not tested,,Document effective
+C-ENG-001,2026-06-01,Not tested,,Document effective
+C-ENG-002,2026-06-01,Not tested,,Document effective
+C-ENG-003,2026-06-01,Not tested,,Document effective
+C-ENG-004,2026-06-01,Not tested,,Document effective
+C-ENG-005,2026-06-01,Not tested,,Document effective
+C-ENG-006,2026-06-01,Not tested,,Document effective
+C-ENG-006,2026-07-23,Effective,,First test or sample
+C-ENG-007,2026-06-01,Not tested,,Document effective
+C-ENG-007,2026-06-17,Effective,,First test or sample
+C-INC-001,2026-06-01,Not tested,,Document effective
+C-INC-001,2026-06-17,Effective,,First test or sample
+C-INC-002,2026-06-01,Not tested,,Document effective
+C-INC-002,2026-06-24,Effective,,First test or sample
+C-INC-003,2026-06-01,Not tested,,Document effective
+C-INC-003,2026-07-16,Effective,,First test or sample
+C-INC-004,2026-06-01,Not tested,,Document effective
+C-INC-005,2026-06-01,Not tested,,Document effective
+C-INC-005,2026-07-28,Effective,,First test or sample
+C-INC-006,2026-06-01,Not tested,,Document effective
+C-INC-006,2026-06-13,Effective,,First test or sample
+C-INC-007,2026-06-01,Not tested,,Document effective
+C-INC-007,2026-07-23,Effective,,First test or sample
+C-INC-008,2026-06-01,Not tested,,Document effective
+C-INC-008,2026-07-12,Effective,,First test or sample
+C-MNT-001,2026-06-01,Not tested,,Document effective
+C-MNT-001,2026-06-22,Effective,,First test or sample
+C-MNT-002,2026-06-01,Not tested,,Document effective
+C-MNT-003,2026-06-01,Not tested,,Document effective
+C-MNT-004,2026-06-01,Not tested,,Document effective
+C-MNT-004,2026-07-13,Effective,,First test or sample
+C-MNT-005,2026-06-01,Not tested,,Document effective
+C-MNT-005,2026-07-07,Effective,,First test or sample
+C-MNT-006,2026-06-01,Not tested,,Document effective
+C-MNT-007,2026-06-01,Not tested,,Document effective
+C-MNT-007,2026-07-07,Effective,,First test or sample
+C-MNT-008,2026-06-01,Not tested,,Document effective
+C-MNT-008,2026-06-02,Effective,,First test or sample
+C-MNT-009,2026-06-01,Not tested,,Document effective
+C-MNT-009,2026-07-04,Effective,,First test or sample
+C-MNT-010,2026-06-01,Not tested,,Document effective
+C-OPS-001,2026-06-01,Not tested,,Document effective
+C-OPS-001,2026-07-14,Failed,,First test or sample
+C-OPS-002,2026-06-01,Not tested,,Document effective
+C-OPS-002,2026-06-13,Effective,,First test or sample
+C-OPS-003,2026-06-01,Not tested,,Document effective
+C-OPS-004,2026-06-01,Not tested,,Document effective
+C-OPS-004,2026-07-23,Effective,,First test or sample
+C-OPS-005,2026-06-01,Not tested,,Document effective
+C-OPS-006,2026-06-01,Not tested,,Document effective
+C-OPS-006,2026-06-30,Effective,,First test or sample
+C-OPS-007,2026-06-01,Not tested,,Document effective
+C-OPS-007,2026-07-23,Effective,,First test or sample
+C-OPS-008,2026-06-01,Not tested,,Document effective
+C-OPS-008,2026-07-30,Effective,,First test or sample
+C-OPS-009,2026-06-01,Not tested,,Document effective
+C-OPS-009,2026-07-06,Effective,,First test or sample
+C-OPS-010,2026-06-01,Not tested,,Document effective
+C-OPS-010,2026-07-16,Effective,,First test or sample
+C-OPS-011,2026-06-01,Not tested,,Document effective
+C-OPS-012,2026-06-01,Not tested,,Document effective
+C-OPS-012,2026-08-12,Effective,,First test or sample
+C-PRF-001,2026-06-01,Not tested,,Document effective
+C-PRF-002,2026-06-01,Not tested,,Document effective
+C-PRF-003,2026-06-01,Not tested,,Document effective
+C-PRF-003,2026-07-19,Effective,,First test or sample
+C-PRF-004,2026-06-01,Not tested,,Document effective
+C-PRF-004,2026-06-18,Effective,,First test or sample
+C-PRF-005,2026-06-01,Not tested,,Document effective
+C-PRF-005,2026-07-14,Effective,,First test or sample
+C-RSK-001,2026-04-01,Not tested,,Document effective
+C-RSK-001,2026-04-20,Effective,,First test or sample
+C-RSK-002,2026-04-01,Not tested,,Document effective
+C-RSK-002,2026-07-04,Effective,,First test or sample
+C-RSK-003,2026-04-01,Not tested,,Document effective
+C-RSK-003,2026-05-13,Effective,,First test or sample
+C-RSK-004,2026-04-01,Not tested,,Document effective
+C-RSK-004,2026-07-01,Degraded,,First test or sample
+C-RSK-005,2026-04-01,Not tested,,Document effective
+C-RSK-005,2026-06-14,Effective,,First test or sample
+C-RSK-006,2026-04-01,Not tested,,Document effective
+C-RSK-007,2026-04-01,Not tested,,Document effective
+C-RSK-007,2026-04-26,Effective,,First test or sample
+C-RSK-008,2026-04-01,Not tested,,Document effective
+C-RSK-009,2026-04-01,Not tested,,Document effective
+C-RSK-009,2026-04-30,Effective,,First test or sample
+C-RSK-010,2026-04-01,Not tested,,Document effective
+C-RSK-011,2026-04-01,Not tested,,Document effective
+C-RSK-012,2026-04-01,Not tested,,Document effective
+C-RSK-012,2026-07-22,Effective,,First test or sample
+C-WEL-001,2026-06-01,Not tested,,Document effective
+C-WEL-001,2026-06-11,Effective,,First test or sample
+C-WEL-002,2026-06-01,Not tested,,Document effective
+C-WEL-002,2026-09-22,Effective,,First test or sample
+C-WEL-003,2026-06-01,Not tested,,Document effective
+C-WEL-004,2026-06-01,Not tested,,Document effective
+C-WEL-004,2026-07-14,Effective,,First test or sample
+C-WEL-005,2026-06-01,Not tested,,Document effective
+C-WEL-006,2026-06-01,Not tested,,Document effective
+C-WEL-006,2026-07-22,Effective,,First test or sample
+C-WEL-007,2026-06-01,Not tested,,Document effective
+C-WEL-008,2026-06-01,Not tested,,Document effective
+C-WEL-008,2026-06-27,Effective,,First test or sample
+C-WEL-009,2026-06-01,Not tested,,Document effective
+C-WEL-009,2026-07-15,Effective,,First test or sample
+C-WEL-010,2026-06-01,Not tested,,Document effective
+C-WEL-010,2026-06-19,Effective,,First test or sample
+C-WEL-011,2026-06-01,Not tested,,Document effective
+C-WEL-011,2026-07-20,Degraded,,First test or sample
+C-WEL-012,2026-06-01,Not tested,,Document effective
+C-WEL-012,2026-07-29,Effective,,First test or sample

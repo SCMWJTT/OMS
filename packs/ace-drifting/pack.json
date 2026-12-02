@@ -1,0 +1,18 @@
+{
+  "id": "ace-drifting",
+  "name": "Drifting into failure",
+  "company": "Acme Caribbean Energy (ACE), fictional",
+  "description": "ACE as a mature operator that slowly lets go: an efficiency drive, fewer contractors, training and reporting culture slipping, plant ageing, lighter audits. Nothing dramatic for a year, then the corroded Pommerac A line fails in June 2026 as a Tier 1 release. Shares ACE's history to the end of 2024.",
+  "period": {
+    "from": "2024-01",
+    "to": "2026-10"
+  },
+  "made_by": "simulated",
+  "scenario": "sim/scenarios/drifting.json",
+  "seed": 42,
+  "engine_version": "0.3.0",
+  "parameters": "sim/params/ace-baseline.csv",
+  "created": "2026-12-02",
+  "data_standard": "ONE Data Standard v1.0 (standards/data/ONE_Data_Standard.md)",
+  "answer_key": "truth/ (not shown on the site)"
+}

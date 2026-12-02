@@ -32,7 +32,7 @@ def main():
     business.market_init(w); business.people_init(w); assets.init(w); processes.init(w); flows.init(w); controls.init(w)
     safety.init(w); production.init(w); finance.init(w); assurance.init(w)
     for m in months(w.warm, w.end):
-        w.m = m; w.mstate = {}
+        w.m = m; w.mstate = {}; w.rng.month = ym(m); w.rng._s = {k: v for k, v in w.rng._s.items() if k[1] in (ym(m), "init")}
         business.market_month(w)
         business.people_start(w)
         production.weather(w)

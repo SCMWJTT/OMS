@@ -1,0 +1,16 @@
+{
+  "scenario": "sim/scenarios/drifting.json",
+  "scenario_name": "Drifting into failure",
+  "seed": 42,
+  "engine_version": "0.3.0",
+  "parameters": "sim/params/ace-baseline.csv",
+  "parameters_sha": "b19c50997aa9",
+  "market": "sim/params/market-schedule.csv",
+  "market_sha": "3cee99486550",
+  "period": {
+    "from": "2024-01",
+    "kpis_to": "2026-10",
+    "registers_to": "2026-11-23"
+  },
+  "run_date": "2026-12-02"
+}

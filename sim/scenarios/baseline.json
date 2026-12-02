@@ -1,9 +1,9 @@
 {
- "name": "ACE baseline (simulated)",
+ "name": "Steady operator",
  "pack": "ace-sim-baseline",
- "pack_name": "ACE baseline (simulated)",
- "description": "ACE's own 2024\u20132026, rebuilt by the simulator from cause and effect: the same company, documents and storylines as ace-default, with every number produced by the model. All 20 processes carry measured data. Seed 11 (chosen from seven tested as the one that best matches the reference; all presets share it).",
- "seed": 11,
+ "pack_name": "Steady operator",
+ "description": "ACE as it is: a steady, reasonably well-run operator over 2024\u20132026, with ordinary problems (a compressor seal release, an alarm flood, a meter error) and one serious warning: corrosion on the Pommerac A pipeline that ends in a pinhole leak in July 2026 and a C3 change. All 20 processes carry measured data. Seed 42, shared by all five presets.",
+ "seed": 42,
  "period": {
   "from": "2024-01",
   "kpi_to": "2026-10",
@@ -98,7 +98,20 @@
    },
    "should_cause": "Shorter waits at S08 Implement change; fewer MOCs open",
    "view": "MOC process page; MOC-OPEN",
-   "expected_by": "2025-09"
+   "expected_by": "2025-09",
+   "moment": {
+    "title": "MOC process Rev 02: implementation joined to the weekly maintenance schedule",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "HOF",
+    "links": [
+     "PRS:ACE-MOC-PRS-001",
+     "CI:CI-2024-004",
+     "KPI:MOC-OPEN"
+    ],
+    "element": "7"
+   }
   },
   {
    "set": "wait_mult",
@@ -122,7 +135,21 @@
    },
    "should_cause": "Fewer offshore trips; longer batch waits; more offshore deferrals (side effect)",
    "view": "Inspection process page; DEFERRALS; HELI",
-   "expected_by": "2026-01"
+   "expected_by": "2026-01",
+   "moment": {
+    "title": "Inspection process Rev 02: offshore inspections bundled into platform campaigns",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "PAP",
+    "links": [
+     "PRS:ACE-AIM-PRS-001",
+     "CI:CI-2024-001",
+     "KPI:INSP-DONE",
+     "KPI:HELI"
+    ],
+    "element": "6"
+   }
   },
   {
    "set": "campaigns_on",
@@ -276,7 +303,18 @@
    "set": "alarm_base",
    "from": "2026-01",
    "value": 5.2,
-   "note": "Alarm rationalisation complete"
+   "note": "Alarm rationalisation complete",
+   "moment": {
+    "title": "CPF alarm rationalisation complete",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 2,
+    "site": "CPF",
+    "links": [
+     "KPI:ALARM-RATE",
+     "RSK:R-CPF-03"
+    ]
+   }
   },
   {
    "plant": "event",
@@ -337,7 +375,17 @@
    "site": "LND",
    "from": "2025-06",
    "value": 140,
-   "note": "Gas lift optimisation on the land leases (OPP-08)"
+   "note": "Gas lift optimisation on the land leases (OPP-08)",
+   "moment": {
+    "title": "Gas lift optimisation on the land leases adds about 140 bbl/d",
+    "type": "operations",
+    "tone": "good",
+    "importance": 2,
+    "site": "LND",
+    "links": [
+     "KPI:PROD-OIL"
+    ]
+   }
   },
   {
    "plant": "event",
@@ -355,27 +403,71 @@
    "site": "LND",
    "from": "2026-05",
    "value": 200,
-   "note": "SOU-15 back on line after workover"
+   "note": "SOU-15 back on line after workover",
+   "moment": {
+    "title": "SOU-15 back on line after workover",
+    "type": "operations",
+    "tone": "good",
+    "importance": 1,
+    "site": "LND",
+    "links": [
+     "KPI:PROD-OIL",
+     "PRS:ACE-WEL-PRS-002"
+    ]
+   }
   },
   {
    "set": "flare_factor",
    "from": "2026-01",
    "value": 0.85,
-   "note": "2026 flare reduction programme"
+   "note": "2026 flare reduction programme",
+   "moment": {
+    "title": "2026 flare reduction programme starts",
+    "type": "improvement",
+    "tone": "good",
+    "importance": 1,
+    "site": "CPF",
+    "links": [
+     "KPI:FLARE",
+     "KPI:GHG"
+    ]
+   }
   },
   {
    "event": "campaign",
    "from": "2025-04",
    "months": 2,
    "hours": 12000,
-   "note": "CPF maintenance campaign"
+   "note": "CPF maintenance campaign",
+   "moment": {
+    "title": "CPF maintenance campaign",
+    "type": "operations",
+    "tone": "neutral",
+    "importance": 1,
+    "site": "CPF",
+    "links": [
+     "KPI:HRS-CON",
+     "KPI:PTW-ISSUED"
+    ]
+   }
   },
   {
    "event": "campaign",
    "from": "2026-04",
    "months": 1,
    "hours": 12000,
-   "note": "CPF maintenance campaign"
+   "note": "CPF maintenance campaign",
+   "moment": {
+    "title": "CPF maintenance campaign",
+    "type": "operations",
+    "tone": "neutral",
+    "importance": 1,
+    "site": "CPF",
+    "links": [
+     "KPI:HRS-CON",
+     "KPI:PTW-ISSUED"
+    ]
+   }
   },
   {
    "set": "wear_mult_asset",

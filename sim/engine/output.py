@@ -188,6 +188,9 @@ def write_pack(w, pack, run_info):
     for f in ("highlights", "news"):
         os.makedirs(os.path.join(root, f, "images"))
         open(os.path.join(root, f, "README.md"), "w").write(f"# {f}/\n\nSimulated packs get their {f} from the news writer (simulation stage 5). Empty for now.\n")
+    # ---------------- timeline: moments and briefs (ONE Data Standard Part E)
+    from . import timeline
+    counts["timeline moments"] = timeline.write(w, root)
     # ---------------- answer key
     tdir = os.path.join(root, "truth"); os.makedirs(os.path.join(tdir, "true_kpis"))
     for (k, s), vals in w.kpi_true.items():

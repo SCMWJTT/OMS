@@ -1,16 +1,16 @@
 {
   "id": "ace-sim-baseline",
-  "name": "ACE baseline (simulated)",
+  "name": "Steady operator",
   "company": "Acme Caribbean Energy (ACE), fictional",
-  "description": "ACE's own 2024\u20132026, rebuilt by the simulator from cause and effect: the same company, documents and storylines as ace-default, with every number produced by the model. All 20 processes carry measured data. Seed 11 (chosen from seven tested as the one that best matches the reference; all presets share it).",
+  "description": "ACE as it is: a steady, reasonably well-run operator over 2024\u20132026, with ordinary problems (a compressor seal release, an alarm flood, a meter error) and one serious warning: corrosion on the Pommerac A pipeline that ends in a pinhole leak in July 2026 and a C3 change. All 20 processes carry measured data. Seed 42, shared by all five presets.",
   "period": {
     "from": "2024-01",
     "to": "2026-10"
   },
   "made_by": "simulated",
   "scenario": "sim/scenarios/baseline.json",
-  "seed": 11,
-  "engine_version": "0.2.0",
+  "seed": 42,
+  "engine_version": "0.3.0",
   "parameters": "sim/params/ace-baseline.csv",
   "created": "2026-12-02",
   "data_standard": "ONE Data Standard v1.0 (standards/data/ONE_Data_Standard.md)",

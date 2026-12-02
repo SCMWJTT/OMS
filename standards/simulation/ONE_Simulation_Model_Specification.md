@@ -1,8 +1,8 @@
 # ONE Simulation Model Specification
 
-**Version 0.3 · 2 December 2026 · Owner: Cynmark Systems Limited (ONE)**
+**Version 0.4 · 2 December 2026 · Owner: Cynmark Systems Limited (ONE)**
 
-*v0.2 recorded the review decisions of 1 December 2026 (section 15). v0.3 (2 December 2026) adds all 20 processes: lanes as hours budgets, and the processes described by their model's `drivers` block (section 7.5). The calibration check now also judges each process against its own design (section 12).*
+*v0.2 recorded the review decisions of 1 December 2026 (section 15). v0.3 (2 December 2026) adds all 20 processes: lanes as hours budgets, and the processes described by their model's `drivers` block (section 7.5). The calibration check now also judges each process against its own design (section 12). v0.4 adds the timeline (7.12), common random numbers (each module draws from a fresh stream per month, so presets differ by their scenario, not by luck) and lanes that can stretch 20% before work queues.*
 
 How ONE simulates a company's year (or any period) so that every register, KPI, process ledger, highlight and news story in a data pack comes from one consistent chain of cause and effect. The simulator writes **data packs** (`packs/<pack>/`, see `packs/README.md`) in exactly the shape the ONE Data Standard and the ONE Process Data Requirement already define. The portal does not know or care whether a pack was simulated.
 
@@ -382,7 +382,7 @@ The simulator writes **moments**, not stories. A moment is a dated record with: 
 
 A separate **news writer** (a later stage) turns each moment into a Markdown story from the ONE news template, and highlights into highlight files. The writer may only use facts from the moment, so the stories never contradict the data.
 
-**Writes:** `sim/out/<pack>/moments.csv` (stories and highlights are written by the news writer into `news/` and `highlights/`).
+**Writes:** `timeline/moments.csv` and `timeline/briefs/<moment_id>.md` in the pack, in the format of ONE Data Standard Part G (v0.4). Moments come from four sources: storyline plants, visible scenario changes (a change carries a `moment` block when the company would announce it), serious recorded events (lost time injury, Tier 1 or 2, a spill of a barrel or more) and headline measures crossing their target and staying there three months. Stories and highlights are written later by the news writer into `news/` and `highlights/`, each naming its moment.
 
 ## 8 The reporting layer
 
