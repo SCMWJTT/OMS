@@ -1,0 +1,18 @@
+{
+  "id": "ace-growth",
+  "name": "Growth",
+  "company": "Acme Caribbean Energy (ACE), fictional",
+  "description": "ACE grows: four infill wells at Pommerac A and two new land wells from mid-2025, a rig and drilling crews on site for 15 months, many new contractors, more changes, permits and trips, and more equipment to maintain, all with the same staff. Production rises; the strain shows in workload, competence and queues. Shares ACE's history to the end of 2024.",
+  "period": {
+    "from": "2024-01",
+    "to": "2026-10"
+  },
+  "made_by": "simulated",
+  "scenario": "sim/scenarios/growth.json",
+  "seed": 42,
+  "engine_version": "0.3.0",
+  "parameters": "sim/params/ace-baseline.csv",
+  "created": "2026-12-02",
+  "data_standard": "ONE Data Standard v1.0 (standards/data/ONE_Data_Standard.md)",
+  "answer_key": "truth/ (not shown on the site)"
+}

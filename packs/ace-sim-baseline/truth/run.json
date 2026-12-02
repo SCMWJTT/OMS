@@ -1,10 +1,10 @@
 {
   "scenario": "sim/scenarios/baseline.json",
-  "scenario_name": "ACE baseline (simulated)",
-  "seed": 11,
-  "engine_version": "0.2.0",
+  "scenario_name": "Steady operator",
+  "seed": 42,
+  "engine_version": "0.3.0",
   "parameters": "sim/params/ace-baseline.csv",
-  "parameters_sha": "b749a6d57617",
+  "parameters_sha": "b19c50997aa9",
   "market": "sim/params/market-schedule.csv",
   "market_sha": "3cee99486550",
   "period": {

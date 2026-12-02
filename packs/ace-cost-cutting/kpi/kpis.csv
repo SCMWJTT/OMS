@@ -1,0 +1,62 @@
+kpi_id,name,unit,category,family,oms_tag,element,owner,better,scope,headline,chart,decimals,frequency,source
+PROD-OIL,Crude oil production,bbl/d,Production,lagging,,,Sophia Hosany — VP Operations,up,site,,line,0,monthly,"Production accounting system (daily allocated volumes, monthly close)"
+PROD-GAS,Sales gas to the Gas Buyer,MMscf/d,Production,lagging,4.2,4,Karen Jack — VP Business Development & Markets,up,ACE,yes,line,0,monthly,"Production accounting system (daily allocated volumes, monthly close)"
+GAS-DCQ,Gas Buyer contract quantity delivered,%,Production,lagging,4.2,4,Karen Jack — VP Business Development & Markets,up,ACE,yes,line,1,monthly,"Production accounting system (daily allocated volumes, monthly close)"
+PROD-EFF,Production efficiency,%,Production,lagging,6.3,6,Sophia Hosany — VP Operations,up,ACE,,line,1,monthly,Calculated: actual / (actual + deferred) production
+DEFER-OIL,Deferred crude production,bbl/d,Production,lagging,6.3,6,Sophia Hosany — VP Operations,down,ACE,,line,0,monthly,"Production accounting system (daily allocated volumes, monthly close)"
+ALLOC-IMB,Gas allocation imbalance,%,Measurement,leading,9.1,9,Navin Sookdeo — Metering & Measurement Lead,down,ACE,,line,1,monthly,Metering and allocation system; monthly allocation report
+HRS-EMP,Employee hours worked,hours,Exposure,,,,Adrian Achong — VP Human Resources,,ACE,,line,0,monthly,Time-keeping and payroll; contractor timesheets
+HRS-CON,Contractor hours worked,hours,Exposure,,,,Rhea Sookram — Contracts Manager,,ACE,,line,0,monthly,Time-keeping and payroll; contractor timesheets
+NEAR-MISS,Near misses reported,count,Personal safety,leading,9.2,9,Christina Bain — HSE Manager,up,site,yes,bar,0,monthly,Incident management system (classified events)
+FAC,First aid cases,count,Personal safety,lagging,9.2,9,Christina Bain — HSE Manager,down,site,,bar,0,monthly,Incident management system (classified events)
+MTC,Medical treatment cases,count,Personal safety,lagging,9.2,9,Christina Bain — HSE Manager,down,site,,bar,0,monthly,Incident management system (classified events)
+RWC,Restricted work cases,count,Personal safety,lagging,9.2,9,Christina Bain — HSE Manager,down,site,,bar,0,monthly,Incident management system (classified events)
+LTI,Lost time injuries,count,Personal safety,lagging,9.2,9,George Habib — VP HSE & Compliance,down,site,,bar,0,monthly,Incident management system (classified events)
+TRIR,"Total recordable injury rate (12-month rolling, per 200,000 h)",rate,Personal safety,lagging,9.2,9,George Habib — VP HSE & Compliance,down,ACE,yes,line,1,monthly,"Calculated: recordable cases x 200,000 / hours worked, 12-month rolling"
+PSE-T1,Tier 1 process safety events,count,Process safety,lagging,9.2,9,Damian Daniel — Process Safety Lead,down,site,,bar,0,monthly,Incident management system (API RP 754 tiers)
+PSE-T2,Tier 2 process safety events,count,Process safety,lagging,9.2,9,Damian Daniel — Process Safety Lead,down,site,,bar,0,monthly,Incident management system (API RP 754 tiers)
+PSE-T3,Tier 3 challenges to safety systems,count,Process safety,leading,9.2,9,Damian Daniel — Process Safety Lead,down,site,,bar,0,monthly,Incident management system (API RP 754 tiers)
+SPILL-N,Hydrocarbon spills,count,Environment,lagging,9.2,9,Kevin Lutchman — Environmental Lead,down,site,,bar,0,monthly,Environmental monitoring and emissions inventory
+SPILL-BBL,Volume spilled,bbl,Environment,lagging,9.2,9,Kevin Lutchman — Environmental Lead,down,site,,line,0,monthly,Environmental monitoring and emissions inventory
+IOW-EXC,IOW excursions recorded,count,Process safety,leading,6.3,6,Michelle de Verteuil — Process Engineering Lead,down,ACE,,bar,0,monthly,"Process historian, IOW excursion log"
+ALARM-RATE,CPF alarms per operator-hour,rate,Process safety,leading,6.3,6,Vijay Ramcharan — Instrumentation & Control Lead,down,ACE,,line,1,monthly,Alarm management system (CPF DCS alarm log)
+SCE-PLAN,SCE maintenance and tests planned,count,Asset integrity,leading,6.5,6,Keisha Ramnarine — Maintenance & Integrity Manager,,ACE,,bar,0,monthly,Maintenance system (CMMS) work orders and inspection system
+SCE-DONE,SCE maintenance and tests completed on time,%,Asset integrity,leading,6.5,6,Keisha Ramnarine — Maintenance & Integrity Manager,up,ACE,yes,line,1,monthly,Maintenance system (CMMS) work orders and inspection system
+SCE-OVERDUE,Overdue SCE items at month end,count,Asset integrity,leading,6.5,6,Keisha Ramnarine — Maintenance & Integrity Manager,down,ACE,,bar,0,monthly,Maintenance system (CMMS) work orders and inspection system
+SCE-FAIL,SCE test failures,count,Asset integrity,leading,6.5,6,Keisha Ramnarine — Maintenance & Integrity Manager,down,ACE,,bar,0,monthly,Maintenance system (CMMS) work orders and inspection system
+PM-COMP,Preventive maintenance compliance,%,Maintenance,leading,6.4,6,Sunita Seepersad — Maintenance Superintendent,up,ACE,yes,line,1,monthly,Maintenance system (CMMS) work orders
+BACKLOG-WK,Corrective maintenance backlog,weeks,Maintenance,leading,6.4,6,Sunita Seepersad — Maintenance Superintendent,down,ACE,,line,1,monthly,Maintenance system (CMMS) work orders
+INSP-DONE,Inspections completed against plan,%,Asset integrity,leading,6.5,6,Wayne Rajkumar — Inspection Lead,up,ACE,yes,line,1,monthly,Maintenance system (CMMS) work orders and inspection system
+DEFERRALS,Open inspection deferrals,count,Asset integrity,leading,6.5,6,Wayne Rajkumar — Inspection Lead,down,ACE,,bar,0,monthly,Maintenance system (CMMS) work orders and inspection system
+PTW-ISSUED,Permits to work issued,count,Control of work,,8.2,8,Adrian Boissiere — Permit to Work Coordinator (Offshore),,ACE,,bar,0,monthly,Permit to work system and monthly permit sampling
+PTW-NC,Permit non-conformances found in sampling,count,Control of work,leading,8.2,8,Adrian Boissiere — Permit to Work Coordinator (Offshore),down,ACE,yes,bar,0,monthly,Permit to work system and monthly permit sampling
+MOC-RAISED,MOCs raised,count,Change,,5.3,5,"Elena Farfan — Manager, Technical Excellence",,ACE,,bar,0,monthly,MOC and deviation registers
+MOC-OPEN,MOCs open at month end,count,Change,leading,5.3,5,"Elena Farfan — Manager, Technical Excellence",down,ACE,yes,bar,0,monthly,MOC and deviation registers
+MOC-OVERDUE,MOCs overdue,count,Change,leading,5.3,5,"Elena Farfan — Manager, Technical Excellence",down,ACE,yes,bar,0,monthly,MOC and deviation registers
+DEV-OPEN,Open deviations,count,Change,leading,2.6,2,Marissa Bobb — OMS Manager,down,ACE,yes,bar,0,monthly,MOC and deviation registers
+ACT-OPEN,Open actions (events and audits),count,Assurance,leading,9.4,9,Dillon Haddad — Compliance & Assurance Manager,down,ACE,,bar,0,monthly,Action tracking system and audit register
+ACT-OVERDUE,Overdue actions,count,Assurance,leading,9.4,9,Dillon Haddad — Compliance & Assurance Manager,down,ACE,yes,bar,0,monthly,Action tracking system and audit register
+AUDIT-FIND,Audit findings raised,count,Assurance,,10.1,10,Dillon Haddad — Compliance & Assurance Manager,,ACE,yes,bar,0,monthly,Action tracking system and audit register
+TRAIN-COMP,Mandatory training compliance,%,People,leading,3.3,3,Andrea Farfan — Learning & Competence Manager,up,ACE,yes,line,1,monthly,Training and competence system
+FLARE,Gas flared,MMscf,Environment,lagging,9.1,9,Rohan Ali — Plant Manager - Central Processing Facility,down,ACE,,line,0,monthly,Environmental monitoring and emissions inventory
+GHG,Greenhouse gas emissions,tCO2e,Environment,lagging,9.1,9,Kevin Lutchman — Environmental Lead,down,ACE,,line,0,monthly,"Emissions inventory (fuel, flare and vent factors)"
+OIW,Produced water oil-in-water (monthly average),mg/l,Environment,lagging,9.1,9,Kevin Lutchman — Environmental Lead,down,ACE,,line,1,monthly,Environmental monitoring and emissions inventory
+BOAT-TRIPS,Supply and crew boat trips,count,Logistics,,8.1,8,Lisa Williams — Logistics & Materials Manager,,ACE,,bar,0,monthly,Logistics booking system and vessel/aircraft logs
+HELI,Helicopter flights,count,Logistics,,8.1,8,Lisa Williams — Logistics & Materials Manager,,ACE,,bar,0,monthly,Logistics booking system and vessel/aircraft logs
+OPEX,Operating cost,TT$ million,Finance,lagging,,,Teresa Daniel — Chief Financial Officer,down,ACE,,line,0,monthly,"Finance system (ERP), monthly management accounts"
+LIFT-COST,Lifting cost,US$/boe,Finance,lagging,,,Teresa Daniel — Chief Financial Officer,down,ACE,,line,2,monthly,Finance system: operating cost / production (boe)
+DOCS-ONE,Controlled documents published in ONE (cumulative),count,Documents,leading,1.7,1,Sanjay Jagessar — Information Management Lead,up,ACE,yes,bar,0,monthly,Document control system (ONE)
+DOCS-OVERDUE,Controlled documents past review date,%,Documents,leading,1.7,1,Sanjay Jagessar — Information Management Lead,down,ACE,yes,line,1,monthly,Document control system (ONE)
+LEAD-VISITS,Leadership site visits,count,Leadership,leading,1.6,1,Satesh Sankar — Chief Executive Officer,up,ACE,yes,bar,0,monthly,Leadership visit log (ONE)
+OBJ-TRACK,Annual objectives on track,%,Objectives,leading,2.4,2,"Gary Ho Sing — Manager, Strategy & Planning",up,ACE,yes,line,0,monthly,"Objectives register (OMS-REG-001), quarterly status by objective owner"
+COMP-SCR,Safety-critical roles with verified competence,%,People,leading,3.3,3,Andrea Farfan — Learning & Competence Manager,up,ACE,yes,line,1,monthly,Competence assurance records in the training system
+VAC-CRIT,Critical roles vacant,count,People,leading,3.2,3,Adrian Achong — VP Human Resources,down,ACE,yes,bar,0,monthly,HR system position list (critical role flag)
+GRIEV-CLOSE,Community grievances closed within 30 days,%,Stakeholders,leading,4.3,4,Rodney Garcia — VP Communications & Corporate Services,up,ACE,yes,line,0,monthly,Community grievance log
+RISK-REVIEW,Risk reviews overdue,count,Risk,leading,5.2,5,George Habib — VP HSE & Compliance,down,ACE,yes,bar,0,monthly,Risk register (RSK-REG-001) review dates
+PROC-CURRENT,Procedures within their review date,%,Documents,leading,7.1,7,Sanjay Jagessar — Information Management Lead,up,ACE,yes,line,1,monthly,Document control system (ONE): review dates of Level 4 documents
+PROC-FB,Procedure feedback items open,count,Documents,leading,7.4,7,Sanjay Jagessar — Information Management Lead,down,ACE,yes,bar,0,monthly,ONE comments and suggested edits on procedures
+DRILLS,Emergency drills completed to plan,%,Emergency,leading,7.5,7,George Habib — VP HSE & Compliance,up,ACE,yes,line,0,monthly,Emergency response drill schedule and drill reports
+STOP-WORK,Stop-work interventions recorded,count,Control of work,leading,8.4,8,Christina Bain — HSE Manager,up,ACE,yes,bar,0,monthly,Observation and intervention cards
+AUDIT-PLAN,Assurance programme completed to plan,%,Assurance,leading,10.1,10,Nicole Lange — Head of Internal Audit & Risk Assurance,up,ACE,yes,line,0,monthly,Audit programme schedule (cumulative for the year)
+AUDIT-ACT,Audit actions closed on time,%,Assurance,lagging,10.3,10,Dillon Haddad — Compliance & Assurance Manager,up,ACE,yes,line,0,monthly,Action tracking system (audit-sourced actions)
+STAFF-GAP,Workload above staffed capacity,FTE,People,leading,3.2,3,Adrian Achong — VP Human Resources,down,ACE,,bar,1,monthly,"Calculated: maintenance workload hours not covered by staff in normal hours or overtime, ÷ 150 hours per FTE (planning and CMMS data)"

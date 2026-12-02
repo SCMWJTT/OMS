@@ -37,6 +37,9 @@ packs/
     highlights/
       <date>-<short-name>.md  one file per highlight
       images/                 pictures used by highlights
+    timeline/
+      moments.csv             one row per moment: what charts and dashboards annotate (Part G)
+      briefs/<moment_id>.md   a short factual brief per moment
     news/
       <date>-<short-name>.md  a story written in Markdown (AI tools work well here)
       <date>-<short-name>.docx  or a story written in Word from the news template
@@ -264,7 +267,41 @@ The ONE Document Standard (section 9A) and the draft ACE-DOC-STD-002 Rev 02 (sec
 
 Process data follows the **ONE Process Data Requirement** (`standards/process-data/`): cases, step events, capacity, scenarios and value assumptions, with a mapping file per process. It follows the rules in section 3 of this standard: CSV UTF-8, ISO dates, append-only logs with corrections noted, one owner per file, and a build check. Process KPIs (cycle time, waiting share, rework) are worked out from the event logs. A process KPI that management wants on the wheel is added to Part A as a normal KPI with `source: worked out from BPM-LOG-<process>`.
 
-## 10 Data confidence
+## 10 Part G: Timeline (moments and briefs)
+
+The timeline is how ONE explains what the numbers are doing. Every chart, dashboard and process page can mark the moments that bear on it, and a marker opens the brief or the story. The format is the same for a real company (its own events, decisions and announcements) as for a simulated pack.
+
+**Where:** `timeline/moments.csv` and `timeline/briefs/<moment_id>.md` inside the pack.
+
+### moments.csv
+
+| Column | What it holds | Example |
+|---|---|---|
+| `moment_id` | `MOM-<year>-<nnn>`, never reused | `MOM-2026-014` |
+| `date` | The day it happened | `2026-07-14` |
+| `type` | `incident`, `operations`, `improvement`, `milestone`, `warning`, `people`, `company`, `market` | `incident` |
+| `importance` | 1 (minor) to 3 (major) | `3` |
+| `tone` | `good`, `bad` or `neutral` | `bad` |
+| `site` | Site code, or `ACE` for the company | `PAP` |
+| `element` | OMS element number (1–10), where it applies | `4` |
+| `title` | One line | `Pinhole leak on PL-101` |
+| `summary` | One or two sentences, facts only | |
+| `links` | Records it bears on, `TYPE:ID` separated by `; ` (`KPI:`, `PRS:` process, `EV:` event, `RSK:` risk, `MOC:`, `CI:`, `DOC:`) | `EV:EV-2026-161; RSK:R-PAP-01; KPI:PROD-OIL` |
+| `brief` | Path of the brief | `timeline/briefs/MOM-2026-014.md` |
+| `source` | Where the moment came from: `plant` (scenario storyline), `scenario` (a visible scenario change), `event` (a serious recorded event), `kpi` (a headline measure crossing its target and staying there three months), `news` (written by people) | `plant` |
+| `story` | The news story written from it, if any (`news/<file>`) | |
+
+### Briefs
+
+A brief is Markdown with the same front matter keys as the row. The body states what happened, the figures around it (the linked measure three months before, the month itself and three months after), and the records involved. In a simulated pack a closing section, **Behind the scenario**, gives the cause the scenario planted and where ONE should show it. That section is the answer key: it is for the guides and checks, and is never shown as company news.
+
+### How the site uses it
+
+- **Annotations:** a chart for a KPI, process, risk or site shows a marker for every moment whose `links` include it (or whose `site` matches), on its date.
+- **News:** a story in `news/` names its moment (`moment: MOM-2026-014` in its front matter). The timeline row then carries the story's file in `story`.
+- **Guides:** the scenario guides walk through the moments in date order.
+
+## 11 Data confidence
 
 Every KPI shows a confidence mark, so a hand-kept figure is never mistaken for a system figure:
 
@@ -276,7 +313,7 @@ Every KPI shows a confidence mark, so a hand-kept figure is never mistaken for a
 
 Audit: the OMS auditor (element 10) samples KPI values back to their source each year, and checks that targets have a recorded basis.
 
-## 11 The build check
+## 12 The build check
 
 The build prints one line per area, for example:
 
@@ -290,7 +327,7 @@ Photograph slots: 30 in documents, 4 filled from finals/images, 26 still showing
 
 A problem names the file and the fix ("packs/ace-default/news/2026-11-20-pig-run.md: importance must be 1, 2 or 3"). That file is left out of the site; the rest of the site builds.
 
-## 12 Setting ONE up for a new company
+## 13 Setting ONE up for a new company
 
 1. Agree the KPI list with management: 2 to 4 headline KPIs per element, each with an owner and a `source`.
 2. Record this year's targets with their basis (usually the management review).

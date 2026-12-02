@@ -113,7 +113,7 @@ exposure_ref,7.6,,116000,hours a month,Employee plus contractor hours the rates 
 m_comp,7.6,,2.0,,Personal-safety events rise when competence is low,Assumption
 m_fat,7.6,,0.5,,,Assumption
 m_ctrl,7.6,,3.0,,Controls at two-thirds health double the rate (spec 7.6),Assumption
-health_ref,7.6,,84,0–100,Control health at which event rates equal their base rates,Calibrated to ace-default (2024–2026)
+health_ref,7.6,,91,0–100,Control health at which event rates equal their base rates,Calibrated to ace-default (2024–2026)
 m_cond,7.6,,3.0,,Process events rise as asset condition falls,Assumption
 cond_ref,7.6,,79,0–100,,Calibrated to ace-default (2024–2026)
 report_share,8,,0.9,share,Near misses recorded at the reference culture,Assumption
@@ -174,8 +174,8 @@ drills_base,7.9,,92,%,,Calibrated to ace-default (2024–2026)
 lead_visits_base,7.9,,8,a month,,Calibrated to ace-default (2024–2026)
 griev_base,7.9,,84,%,,Calibrated to ace-default (2024–2026)
 risk_review_base,7.9,,2,a month,,Calibrated to ace-default (2024–2026)
-lane_headroom,7.5,,1.0,factor,BPM-CAP-001 holds the hours each lane has for the process; 1.0 uses them as they are,Assumption
-defer_base,7.5,,0.08,share,Inspections needing a deferral in a normal month,Calibrated to ace-default (2024–2026)
+lane_headroom,7.5,,1.2,factor,"Lanes can stretch 20% above their BPM-CAP-001 hours (overtime, reprioritising) before work queues","Calibrated (Session 8: steady company on design, stress shows)"
+defer_base,7.5,,0.06,share,Inspections needing a deferral in a normal month,Calibrated to ace-default (2024–2026)
 defer_work_before_d,7.5,,30,days,Deferred inspections are worked this long before the new date,Assumption
 step_wait_h,7.5,ACE-MOC-PRS-001:S02,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-MOC-PRS-001:S03,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
@@ -187,12 +187,12 @@ step_wait_h,7.5,ACE-MOC-PRS-001:S10,110,hours,Mean waiting time at the step besi
 step_wait_h,7.5,ACE-AIM-PRS-001:S02,24,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S03,12,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S05,20,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
-step_wait_h,7.5,ACE-AIM-PRS-001:S06,40,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
+step_wait_h,7.5,ACE-AIM-PRS-001:S06,60,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S10,30,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S11,30,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 step_wait_h,7.5,ACE-AIM-PRS-001:S13,40,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 wear_deferral_k,7.4,,4,,Missed maintenance makes wear faster (wear × (1 + k × share of work missed)),Assumption
-h_culture_k,7.7,,1.0,,Procedural controls decay faster when culture is below the reference,Assumption
+h_culture_k,7.7,,3.0,,Procedural controls decay faster when culture is below the reference (a culture 15 points down roughly doubles decay),Assumption
 driver_k,7.5,,0.15,per index point,"How strongly each state driver moves a branch, wait or arrival rate (index 1 = noticeably worse than the baseline company)",Assumption
 maint_ref_h,7.5,,14000,hours a month,Maintenance hours done in a normal month (work orders scale with it),Calibrated to ace-sim-baseline
 ptw_nc_share,7.5,,0.25,share,Share of permits sent back at S08 that are recorded as non-conformances (with S17 sampling),Assumption
@@ -227,7 +227,7 @@ wait_scale,7.5,ACE-COW-PRS-001,0.32,factor,"Temporary: the model's step waits ad
 wait_scale,7.5,ACE-LOG-PRS-001,0.4,factor,"Temporary: the model's step waits add up to about its due date or more; scaled so a typical case can close in about half its due time. Fix the waits in the model, then remove this row",Calibrated to the model's due_days
 wait_scale,7.5,ACE-WEL-PRS-001,0.37,factor,"Temporary: the model's step waits add up to about its due date or more; scaled so a typical case can close in about half its due time. Fix the waits in the model, then remove this row",Calibrated to the model's due_days
 lane_window_max_days,7.5,,120,days,Longest budget window for a lane with very few hours a week,Assumption
-lane_window_tasks,7.5,,10,tasks,"A lane's budget window holds this many of its largest tasks: at normal load most tasks start at once, at 85% delays are occasional, at 100% queues of weeks build up","Calibrated (lane test, Session 8)"
+lane_window_tasks,7.5,,20,tasks,"A lane's budget window holds this many of its largest tasks: at normal load most tasks start at once, at 85% delays are occasional, at 100% queues of weeks build up","Calibrated (lane test, Session 8)"
 step_wait_h,7.5,ACE-MOC-PRS-001:S04,400,hours,Mean waiting time at the step besides queueing (calibrated to the reference ledger),Calibrated to ace-default (2024–2026)
 ledger_sample,7.5,ACE-COW-PRS-001,0.03,share,Share of cases written to the ledger for a busy process (about 15 a month keeps the site small); the KPIs keep the full count,Site size (Session 8)
 ledger_sample,7.5,ACE-MNT-PRS-001,0.06,share,Share of cases written to the ledger for a busy process (about 15 a month keeps the site small); the KPIs keep the full count,Site size (Session 8)

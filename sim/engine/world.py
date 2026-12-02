@@ -63,7 +63,7 @@ class World:
         return v
 
     def p(self, key, site="", m=None, default=None):
-        m = m or self.m
+        m = m or self.m or self.warm   # before the first month: the warm-up start
         best = None
         for c in self.sets:
             if c["set"] != key: continue
@@ -98,15 +98,15 @@ class World:
         return out
 
     def plants_in(self, m=None):
-        m = m or self.m
+        m = m or self.m or self.warm   # before the first month: the warm-up start
         return [p for p in self.plants if p["date"][:7] == ym(m)]
 
     # ------------------------------------------------------------------ market
     def mk(self, field, m=None):
-        m = m or self.m
+        m = m or self.m or self.warm   # before the first month: the warm-up start
         over = {"oil": "oil_price", "gas": "gas_price", "fx": "fx_ttd"}[field]
-        for c in self.sets:
-            if c["set"] == over: return self.p(over, m=m)
+        for c in self.sets:   # a scenario change overrides the schedule only while it is in force
+            if c["set"] == over and D(c["from"] + "-01") <= m and (not c.get("to") or m <= D(c["to"] + "-01")): return self.p(over, m=m)
         row = self.market.get(ym(m))
         col = {"oil": "oil_usd_bbl", "gas": "gas_usd_mmbtu", "fx": "fx_ttd_usd"}[field]
         if row and row.get(col): return float(row[col])

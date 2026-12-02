@@ -1,0 +1,53 @@
+date,kind,what,should_cause,one_view,expected_by,ref
+2024-01-01,log,Rev 01 modelled from ACE-MOC-PRC-001,,,,
+2024-01-01,log,Rev 01 modelled from ACE-AIM-PRA-001 and ACE-AIM-STD-002,,,,
+2024-03-12,event,Near miss at CHB: Technician slipped on Chenet B boat landing ladder during transfer; held by fall arrest,Boat-transfer risk reviewed,Events; R-CHB-01,2024-04,EV-2024-051
+2024-07,weather_shutin,Tropical storm: precautionary shut-in of the Gulf of Paria platforms for 2 days,Lower offshore production in July 2024,PROD-OIL by site; PROD-EFF,2024-07,
+2024-07-01,event,Weather shut-in at PAP: Tropical storm warning: precautionary shut-in of Gulf of Paria platforms for 2 days,,Events and actions,,EV-2024-139
+2024-09-02,log,Idea raised after three wasted trips: confirm readiness before travel,,,,
+2024-09-17,event,PSE Tier 2 at CPF: Gas release from K-2301 compressor dry gas seal; unit tripped and blown down,Gas and flare spike; R-CPF-01 re-rated; MOC raised,PSE-T2; FLARE; PROD-GAS; risk history,2024-10,EV-2024-201
+2024-10-07,log,Offshore on-time inspections below target two quarters running,,,,
+2024-11-04,log,MOCs open at month end above target,,,,
+2025-01,set,"CPF alarm flood after a DCS upgrade, then alarm rationalisation","ALARM-RATE high in early 2025, Tier 3 alarm floods, then falling",ALARM-RATE; PSE-T3,2025-06,
+2025-01,set,Efficiency drive: management presses every function to spend less (pressure builds over 18 months),Deferrals and backlog creep up from mid-2025,BACKLOG-WK; PM-COMP; DEFERRALS,2025-09,
+2025-01,set,Operating budget 8% below need,,,,
+2025-01,set,Ageing plant wears faster (hidden),Asset condition falls; SCE test failures and anomalies rise,SCE-FAIL; Anomaly Management volume,2026-03,
+2025-01,set,Overheads trimmed,,,,
+2025-02-11,event,PSE Tier 3 at CPF: Alarm flood: 340 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100,,Events and actions,,EV-2025-037
+2025-03,set,On-call contractor pool run down,Maintenance shortfalls no longer covered; staffing gap grows,STAFF-GAP; HRS-CON; PM-COMP,2025-10,
+2025-03,set,Reporting and procedure culture erodes quietly (hidden),Recorded near misses flat or falling while true events rise; permit non-conformances rise; actions close slower,NEAR-MISS (true vs recorded in truth/); PTW-NC; ACT-OVERDUE,2026-03,
+2025-03-01,log,Rotating equipment lead post vacant; MOC technical reviews shared by three leads,,,,
+2025-03-27,event,PSE Tier 3 at CPF: Alarm flood: 410 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100,,Events and actions,,EV-2025-081
+2025-04,process_revision,MOC Rev 02: implementation joined to the weekly maintenance schedule (CI-2024-004),Shorter waits at S08 Implement change; fewer MOCs open,MOC process page; MOC-OPEN,2025-09,
+2025-04,set,Rev 02 cuts the wait for a maintenance window,,,,
+2025-04,campaign,CPF maintenance campaign,,,,
+2025-04,set,Refresher training slips (hidden),Training compliance and competence fall; rework rises,TRAIN-COMP; COMP-SCR; rework on process pages,2026-01,
+2025-05-06,event,PSE Tier 3 at CPF: Alarm flood: 290 alarms in 10 minutes during compressor trip; operator missed low-level alarm on V-2100,,Events and actions,,EV-2025-105
+2025-06,process_revision,"Inspection Rev 02: offshore inspections bundled into platform campaigns; readiness checked 48 hours before travel (CI-2024-001, CI-2024-002)",Fewer offshore trips; longer batch waits; more offshore deferrals (side effect),Inspection process page; DEFERRALS; HELI,2026-01,
+2025-06,set,Campaign bundling on,,,,
+2025-06,set,Readiness check before travel,,,,
+2025-06,set,Sales gas meter reading low after a flow computer update,Allocation imbalance above 0.5% for three months before the error is found,ALLOC-IMB,2025-07,
+2025-06,set,Gas lift optimisation on the land leases (OPP-08),,,,
+2025-06,set,Assurance streamlined: lighter audits find less,Audit findings fall even as gaps grow,AUDIT-FIND against control health,2026-01,
+2025-06,set,Term maintenance contract trimmed at renewal,Corrective backlog grows,BACKLOG-WK; STAFF-GAP,2026-03,
+2025-08-20,event,Measurement error at CPF: Gas Buyer sales gas meter found reading 1.3% low after flow computer update in May,,Events and actions,,EV-2025-187
+2025-10,set,Corrosion inhibitor under-delivered on X-1500 (hidden cause),PL-101 condition falls; inspection anomalies; IOW excursions; rising chance of loss of containment,IOW-EXC; inspection anomalies on A-PAP-026; R-PAP-01,2026-04,
+2025-11-05,event,Well integrity at LND: SOU-15 A-annulus pressure above MAASP; well shut in and placed in Orange category,,Events and actions,,EV-2025-260
+2025-11-18,log,Conformance check rates C-AIM-004 (deferral safeguards) Degraded,,,,
+2026-01,set,Alarm rationalisation complete,,,,
+2026-01,set,2026 flare reduction programme,,,,
+2026-02-09,log,PL-101 inspection deferral extended to August 2026,,,,
+2026-03-09,event,IOW excursion at PAP: Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours,,Events and actions,,EV-2026-058
+2026-04,campaign,CPF maintenance campaign,,,,
+2026-04-06,event,IOW excursion at PAP: Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours,,Events and actions,,EV-2026-075
+2026-04-15,event,Deviation at PAP: Intelligent pigging of PL-101 deferred (vessel unavailable); deferral approved without expiry or interim safeguards,A deferral on a critical line with no safeguards,DEFERRALS; DEV-OPEN; C-AIM-004 health,2026-05,EV-2026-086
+2026-05,set,SOU-15 back on line after workover,,,,
+2026-05-11,event,IOW excursion at PAP: Corrosion inhibitor injection on X-1500 below operating window for more than 72 hours,,Events and actions,,EV-2026-107
+2026-05-11,log,DMAIC study opened on the Technical Authority review queue,,,,
+2026-06,set,Spill response and repair support,,,,
+2026-06-22,event,PSE Tier 1 at PAP: Loss of containment from corroded PL-101: about 45 bbl of crude to sea; line shut in,Tier 1 release; Pommerac A shut in a month; regulator interest; R-PAP-01 at its highest,PSE-T1; SPILL-BBL; PROD-OIL PAP; risk history,2026-07,EV-2026-141
+2026-06-22,log,Loss of containment from PL-101 (Tier 1 release),,,,
+2026-07,set,Inhibitor restored,,,,
+2026-07,set,Boat patrols and repair support for PL-101,,,,
+2026-07,set,PL-101 restricted after the release until repaired,,,,
+2026-07-10,log,DMAIC study: stop campaign bundling driving deferrals of critical lines,,,,

@@ -1,62 +1,50 @@
 case_id,process_id,revision,site,cls,title,ref,opened,closed,outcome,due
-SIF-2023-006,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2023-05-22 17:10,2024-01-04 14:51,SIF in operation,2023-12-08
-SIF-2023-011,ACE-ENG-PRS-410,01,PAP,,Change following PAP-W04 Well PAP-04: performance test failed,,2023-07-17 13:40,2024-01-12 13:52,SIF in operation,2024-02-02
-SIF-2023-012,ACE-ENG-PRS-410,01,CPF,,Re-rate crude tank T-2602 after inspection,,2023-07-22 10:16,2024-08-14 14:58,SIF in operation,2024-02-07
-SIF-2023-013,ACE-ENG-PRS-410,01,CPF,,Upgrade DCS operator graphics,,2023-08-02 00:24,2024-02-02 15:51,SIF in operation,2024-02-18
-SIF-2023-014,ACE-ENG-PRS-410,01,PAP,,SIF change at PAP,,2023-08-22 10:57,2024-02-29 00:49,SIF in operation,2024-03-09
-SIF-2023-015,ACE-ENG-PRS-410,01,PAP,,Change following Insect sting during lease inspection,,2023-09-23 09:29,2024-02-13 15:18,SIF in operation,2024-04-10
-SIF-2023-016,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2023-11-06 07:48,2024-04-17 05:54,SIF in operation,2024-05-24
-SIF-2023-017,ACE-ENG-PRS-410,01,CHB,,Change visit frequency for Chenet B,,2023-12-17 23:15,2024-04-12 06:04,SIF in operation,2024-07-04
-SIF-2023-018,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2023-12-20 03:19,2024-05-22 17:04,SIF in operation,2024-07-07
-SIF-2023-019,ACE-ENG-PRS-410,01,LND,,Install remote level monitoring on tank batteries,,2023-12-30 09:28,2024-07-18 01:45,SIF in operation,2024-07-17
-SIF-2024-001,ACE-ENG-PRS-410,01,CPF,,Change following Limit case at CPF,,2024-03-01 08:34,2024-04-24 14:49,SIF in operation,2024-09-17
-SIF-2024-002,ACE-ENG-PRS-410,01,PAP,,Change separator V-1100 level alarm setpoint,,2024-03-14 13:48,2024-06-25 01:26,SIF in operation,2024-09-30
-SIF-2024-003,ACE-ENG-PRS-410,01,CHB,,Replace wellhead control panel solenoids with new model,,2024-03-15 17:48,2024-10-20 01:00,SIF in operation,2024-10-01
-SIF-2024-004,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2024-04-04 03:04,2024-12-19 13:25,SIF in operation,2024-10-21
-SIF-2024-005,ACE-ENG-PRS-410,01,CPF,,Re-rate crude tank T-2602 after inspection,,2024-05-08 11:03,2024-09-21 20:23,SIF in operation,2024-11-24
-SIF-2024-007,ACE-ENG-PRS-410,01,LND,,SIF change at LND,,2024-06-01 12:29,2024-11-08 22:37,SIF in operation,2024-12-18
-SIF-2024-006,ACE-ENG-PRS-410,01,CPF,,Upgrade DCS operator graphics,,2024-06-01 18:52,2024-09-12 08:37,SIF in operation,2024-12-18
-SIF-2024-008,ACE-ENG-PRS-410,01,PAP,,Change following Crane lift close to process piping,,2024-06-18 17:38,2025-01-18 03:34,SIF in operation,2025-01-04
-SIF-2024-009,ACE-ENG-PRS-410,01,PAP,,Temporary bypass of test separator during repair,,2024-07-29 09:32,2025-01-14 05:23,SIF in operation,2025-02-14
-SIF-2024-010,ACE-ENG-PRS-410,01,HOF,,Reorganise Maintenance & Integrity reporting lines,,2024-08-13 04:40,2025-02-15 01:48,SIF in operation,2025-03-01
-SIF-2024-011,ACE-ENG-PRS-410,01,LND,,Change tank battery inspection interval,,2024-08-24 01:47,2025-04-07 01:43,SIF in operation,2025-03-12
-SIF-2024-012,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2024-08-29 11:26,2025-04-21 17:55,SIF in operation,2025-03-17
-SIF-2024-013,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2024-10-02 17:57,2025-07-08 04:41,SIF in operation,2025-04-20
-SIF-2024-014,ACE-ENG-PRS-410,01,PAP,,Add vent line on chemical injection skid X-1500,,2024-10-13 23:50,2025-05-17 18:06,SIF in operation,2025-05-01
-SIF-2024-015,ACE-ENG-PRS-410,01,PAP,,Change following Limit case at PAP,,2024-11-05 03:39,2025-06-16 14:36,SIF in operation,2025-05-24
-SIF-2024-016,ACE-ENG-PRS-410,01,PLB,,New laydown area for pipe storage,,2024-12-06 02:18,2025-12-06 12:58,SIF in operation,2025-06-24
-SIF-2024-017,ACE-ENG-PRS-410,01,PAP,,Change separator V-1100 level alarm setpoint,,2024-12-24 20:06,2026-01-07 04:23,SIF in operation,2025-07-12
-SIF-2025-001,ACE-ENG-PRS-410,01,SAP,,Change Sapodilla C flowline pigging frequency,,2025-01-22 21:32,2025-11-27 12:25,SIF in operation,2025-08-10
-SIF-2025-002,ACE-ENG-PRS-410,01,CPF,,Change jetty loading rate limit,,2025-01-25 23:59,2025-08-22 07:31,SIF in operation,2025-08-13
-SIF-2025-003,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2025-03-07 02:20,2025-12-19 22:57,SIF in operation,2025-09-23
-SIF-2025-004,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2025-03-19 22:23,2026-04-11 19:33,SIF in operation,2025-10-05
-SIF-2025-005,ACE-ENG-PRS-410,01,LND,,Convert TAM-27 to gas lift,,2025-04-06 12:34,2025-10-17 03:46,SIF in operation,2025-10-23
-SIF-2025-006,ACE-ENG-PRS-410,01,CPF,,Tie-in new compressor recycle valve,,2025-04-18 09:07,2026-04-15 06:23,SIF in operation,2025-11-04
-SIF-2025-007,ACE-ENG-PRS-410,01,CPF,,Upgrade DCS operator graphics,,2025-04-28 02:20,2026-05-05 11:28,SIF in operation,2025-11-14
-SIF-2025-008,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2025-05-16 05:23,2026-06-15 16:20,SIF in operation,2025-12-02
-SIF-2025-009,ACE-ENG-PRS-410,01,CPF,,Tie-in new compressor recycle valve,,2025-06-03 13:54,2026-04-01 17:04,SIF in operation,2025-12-20
-SIF-2025-010,ACE-ENG-PRS-410,01,CPF,,SIF change at CPF,,2025-06-22 16:00,2026-02-19 10:12,SIF in operation,2026-01-08
-SIF-2025-011,ACE-ENG-PRS-410,01,LND,,Change tank battery inspection interval,,2025-10-09 05:45,2026-07-10 15:23,SIF in operation,2026-04-27
-SIF-2025-012,ACE-ENG-PRS-410,01,LND,,Change tank battery inspection interval,,2025-10-10 12:22,2026-04-23 19:23,SIF in operation,2026-04-28
-SIF-2025-013,ACE-ENG-PRS-410,01,PAP,,Temporary bypass of test separator during repair,,2025-10-19 22:25,2026-08-03 06:01,SIF in operation,2026-05-07
-SIF-2025-014,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2025-10-31 09:51,2026-09-06 06:35,SIF in operation,2026-05-19
-SIF-2025-015,ACE-ENG-PRS-410,01,PAP,,Change separator V-1100 level alarm setpoint,,2025-11-18 11:25,2026-11-07 16:21,SIF in operation,2026-06-06
-SIF-2025-016,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2025-12-22 18:38,2026-09-02 10:12,SIF in operation,2026-07-10
-SIF-2026-001,ACE-ENG-PRS-410,01,PAP,,Temporary bypass of test separator during repair,,2026-02-02 03:30,2026-10-17 21:00,SIF in operation,2026-08-21
-SIF-2026-002,ACE-ENG-PRS-410,01,PLB,,Change supply vessel contract and vessel type,,2026-02-06 09:03,2026-09-29 07:31,SIF in operation,2026-08-25
-SIF-2026-003,ACE-ENG-PRS-410,01,LND,,Change following Hot-tap found on land trunkline,,2026-03-22 16:36,,Open,2026-10-08
-SIF-2026-004,ACE-ENG-PRS-410,01,CPF,,Change following Limit case at CPF,,2026-03-23 02:11,,Open,2026-10-09
-SIF-2026-005,ACE-ENG-PRS-410,01,HOF,,Reorganise Maintenance & Integrity reporting lines,,2026-04-10 18:53,,Open,2026-10-27
-SIF-2026-006,ACE-ENG-PRS-410,01,LND,,Change following Isolation lock found missing during shift handover,,2026-04-18 18:46,,Open,2026-11-04
-SIF-2026-007,ACE-ENG-PRS-410,01,PAP,,Add vent line on chemical injection skid X-1500,,2026-04-22 07:25,,Open,2026-11-08
-SIF-2026-008,ACE-ENG-PRS-410,01,CHB,,Replace wellhead control panel solenoids with new model,,2026-04-29 16:42,,Open,2026-11-15
-SIF-2026-009,ACE-ENG-PRS-410,01,CPF,,Re-rate crude tank T-2602 after inspection,,2026-05-11 10:40,,Open,2026-11-27
-SIF-2026-010,ACE-ENG-PRS-410,01,LND,,Change tank battery inspection interval,,2026-05-28 01:14,,Open,2026-12-14
-SIF-2026-011,ACE-ENG-PRS-410,01,SAP,,Change Sapodilla C flowline pigging frequency,,2026-07-08 07:37,,Open,2027-01-24
-SIF-2026-012,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2026-07-27 20:16,,Open,2027-02-12
-SIF-2026-013,ACE-ENG-PRS-410,01,CPF,,Re-rate crude tank T-2602 after inspection,,2026-09-08 00:38,,Open,2027-03-27
-SIF-2026-014,ACE-ENG-PRS-410,01,PAP,,SIF change at PAP,,2026-09-19 09:35,,Open,2027-04-07
-SIF-2026-015,ACE-ENG-PRS-410,01,PAP,,Change following Gas test missed before hot work; stopped by supervisor,,2026-09-22 01:12,,Open,2027-04-10
-SIF-2026-016,ACE-ENG-PRS-410,01,CPF,,Change following Vehicle reversed without banksman,,2026-09-30 01:52,,Open,2027-04-18
-SIF-2026-017,ACE-ENG-PRS-410,01,PAP,,Change corrosion inhibitor supplier and chemistry,,2026-10-14 11:41,,Open,2027-05-02
-SIF-2026-018,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2026-10-17 18:29,,Open,2027-05-05
+SIF-2023-009,ACE-ENG-PRS-410,01,HOF,,New CMMS work order priorities,,2023-10-04 04:30,2024-02-08 09:49,SIF in operation,2024-04-21
+SIF-2023-010,ACE-ENG-PRS-410,01,PAP,,Change corrosion inhibitor supplier and chemistry,,2023-10-06 19:12,2024-01-14 04:58,SIF in operation,2024-04-23
+SIF-2023-011,ACE-ENG-PRS-410,01,PAP,,Temporary bypass of test separator during repair,,2023-10-11 14:32,2023-11-15 16:50,SIF in operation,2024-04-28
+SIF-2023-012,ACE-ENG-PRS-410,01,LND,,Combine supervisor coverage across Tamarind and Pawpaw,,2023-10-21 10:27,2024-02-07 04:38,SIF in operation,2024-05-08
+SIF-2023-013,ACE-ENG-PRS-410,01,LND,,Install remote level monitoring on tank batteries,,2023-11-30 08:32,2024-02-16 08:11,SIF in operation,2024-06-17
+SIF-2023-014,ACE-ENG-PRS-410,01,SAP,,Install solar panels for Sapodilla C telemetry,,2023-12-10 08:04,2024-05-21 14:20,SIF in operation,2024-06-27
+SIF-2023-015,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2023-12-11 23:37,2024-03-26 05:39,SIF in operation,2024-06-28
+SIF-2024-001,ACE-ENG-PRS-410,01,HOF,,New CMMS work order priorities,,2024-02-08 15:19,2024-06-15 09:09,SIF in operation,2024-08-26
+SIF-2024-002,ACE-ENG-PRS-410,01,HOF,,Move document control to ONE repository,,2024-02-13 01:13,2024-05-15 20:54,SIF in operation,2024-08-31
+SIF-2024-003,ACE-ENG-PRS-410,01,SAP,,Change following Wrong valve opened during line-up; corrected before flow,,2024-02-21 01:45,2024-05-22 00:43,SIF in operation,2024-09-08
+SIF-2024-004,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2024-03-15 01:25,2024-06-26 13:57,SIF in operation,2024-10-01
+SIF-2024-005,ACE-ENG-PRS-410,01,PLB,,Change supply vessel contract and vessel type,,2024-04-01 01:18,2024-08-23 05:56,SIF in operation,2024-10-18
+SIF-2024-006,ACE-ENG-PRS-410,01,LND,,Change following Vehicle reversed without banksman,,2024-04-24 13:59,2024-08-20 09:09,SIF in operation,2024-11-10
+SIF-2024-007,ACE-ENG-PRS-410,01,PAP,,Add vent line on chemical injection skid X-1500,,2024-06-23 18:17,2024-09-17 01:16,SIF in operation,2025-01-09
+SIF-2024-008,ACE-ENG-PRS-410,01,PAP,,Change corrosion inhibitor supplier and chemistry,,2024-07-12 15:29,2024-10-06 10:47,SIF in operation,2025-01-28
+SIF-2024-009,ACE-ENG-PRS-410,01,CPF,,Re-rate crude tank T-2602 after inspection,,2024-07-16 14:29,2024-10-13 05:39,SIF in operation,2025-02-01
+SIF-2024-010,ACE-ENG-PRS-410,01,PAP,,"Change following Dropped object from scaffold, exclusion zone held",,2024-08-01 10:19,2025-01-06 05:26,SIF in operation,2025-02-17
+SIF-2024-011,ACE-ENG-PRS-410,01,HOF,,Reorganise Maintenance & Integrity reporting lines,,2024-08-14 00:01,2024-11-11 17:22,SIF in operation,2025-03-02
+SIF-2024-012,ACE-ENG-PRS-410,01,LND,,Change following Worker entered barricaded area without permit,,2024-08-24 05:22,2025-02-06 03:53,SIF in operation,2025-03-12
+SIF-2024-013,ACE-ENG-PRS-410,01,LND,,Convert TAM-27 to gas lift,,2024-09-28 20:55,2024-12-31 08:11,SIF in operation,2025-04-16
+SIF-2024-014,ACE-ENG-PRS-410,01,CPF,,Upgrade DCS operator graphics,,2024-09-30 16:07,2025-02-10 02:21,SIF in operation,2025-04-18
+SIF-2024-015,ACE-ENG-PRS-410,01,CPF,,Change glycol circulation rate limits,,2024-10-04 03:04,2025-01-14 17:05,SIF in operation,2025-04-22
+SIF-2024-016,ACE-ENG-PRS-410,01,CPF,,Upgrade DCS operator graphics,,2024-12-11 09:02,2025-03-17 21:15,SIF in operation,2025-06-29
+SIF-2025-001,ACE-ENG-PRS-410,01,LND,,Replace flowline section with HDPE,,2025-01-22 08:40,2025-03-06 13:15,SIF in operation,2025-08-10
+SIF-2025-002,ACE-ENG-PRS-410,01,CHB,,Change following Limit case at CHB,,2025-02-24 23:21,2025-05-10 20:54,SIF in operation,2025-09-12
+SIF-2025-003,ACE-ENG-PRS-410,01,PAP,,Temporary bypass of test separator during repair,,2025-03-06 05:48,2025-05-08 20:05,SIF in operation,2025-09-22
+SIF-2025-004,ACE-ENG-PRS-410,01,PAP,,Add vent line on chemical injection skid X-1500,,2025-04-17 09:22,2025-08-10 00:13,SIF in operation,2025-11-03
+SIF-2025-005,ACE-ENG-PRS-410,01,CPF,,Change following event: Gas release from K-2301 compressor dry gas seal; unit tripped and blow,,2025-07-22 15:49,2025-09-20 07:26,SIF in operation,2026-02-07
+SIF-2025-006,ACE-ENG-PRS-410,01,CPF,,Change glycol circulation rate limits,,2025-10-07 11:48,2025-12-06 19:27,SIF in operation,2026-04-25
+SIF-2025-007,ACE-ENG-PRS-410,01,PAP,,Replace export pump P-1300A mechanical seal with different design,,2025-10-15 05:01,2025-12-18 19:49,SIF in operation,2026-05-03
+SIF-2025-008,ACE-ENG-PRS-410,01,CHB,,Change visit frequency for Chenet B,,2025-10-16 23:43,2026-01-31 15:26,SIF in operation,2026-05-04
+SIF-2025-009,ACE-ENG-PRS-410,01,PAP,,Change following Small gas release from instrument fitting,,2025-11-03 06:51,2026-03-24 08:28,SIF in operation,2026-05-22
+SIF-2025-010,ACE-ENG-PRS-410,01,CPF,,Change jetty loading rate limit,,2025-11-08 08:56,2025-12-23 13:04,SIF in operation,2026-05-27
+SIF-2025-011,ACE-ENG-PRS-410,01,PAP,,Change corrosion inhibitor supplier and chemistry,,2025-11-09 21:39,2026-05-31 14:07,SIF in operation,2026-05-28
+SIF-2025-012,ACE-ENG-PRS-410,01,SAP,,Change Sapodilla C flowline pigging frequency,,2025-11-20 23:06,2026-03-09 00:30,SIF in operation,2026-06-08
+SIF-2026-001,ACE-ENG-PRS-410,01,PAP,,Change following Worker entered barricaded area without permit,,2026-01-14 18:46,2026-03-30 08:30,SIF in operation,2026-08-02
+SIF-2026-002,ACE-ENG-PRS-410,01,CPF,,Change glycol circulation rate limits,,2026-01-20 05:00,2026-04-02 06:02,SIF in operation,2026-08-08
+SIF-2026-003,ACE-ENG-PRS-410,01,SAP,,Change Sapodilla C flowline pigging frequency,,2026-02-16 23:52,2026-07-27 23:52,SIF in operation,2026-09-04
+SIF-2026-004,ACE-ENG-PRS-410,01,SAP,,SIF change at SAP,,2026-03-02 15:28,2026-05-31 15:10,SIF in operation,2026-09-18
+SIF-2026-005,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2026-03-16 08:29,2026-07-14 08:52,SIF in operation,2026-10-02
+SIF-2026-006,ACE-ENG-PRS-410,01,LND,,Replace flowline section with HDPE,,2026-04-26 20:31,2026-09-04 06:01,SIF in operation,2026-11-12
+SIF-2026-007,ACE-ENG-PRS-410,01,CHB,,Change following Crane lift close to process piping,,2026-06-02 03:57,2026-08-17 19:53,SIF in operation,2026-12-19
+SIF-2026-008,ACE-ENG-PRS-410,01,LND,,Install remote level monitoring on tank batteries,,2026-06-04 17:00,2026-08-28 08:24,SIF in operation,2026-12-21
+SIF-2026-009,ACE-ENG-PRS-410,01,PLB,,Change supply vessel contract and vessel type,,2026-06-13 03:13,2026-08-31 17:44,SIF in operation,2026-12-30
+SIF-2026-010,ACE-ENG-PRS-410,01,LND,,Install remote level monitoring on tank batteries,,2026-07-02 06:31,2026-11-21 07:22,SIF in operation,2027-01-18
+SIF-2026-011,ACE-ENG-PRS-410,01,HOF,,New CMMS work order priorities,,2026-08-19 01:21,,Open,2027-03-07
+SIF-2026-012,ACE-ENG-PRS-410,01,PLB,,Change supply vessel contract and vessel type,,2026-08-27 14:07,,Open,2027-03-15
+SIF-2026-013,ACE-ENG-PRS-410,01,PAP,,Change corrosion inhibitor supplier and chemistry,,2026-08-29 02:45,,Open,2027-03-17
+SIF-2026-014,ACE-ENG-PRS-410,01,CPF,,Flow computer software update at the Gas Buyer meter,,2026-11-10 22:29,,Open,2027-05-29
