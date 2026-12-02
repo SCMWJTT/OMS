@@ -111,6 +111,9 @@
    "doc_refs": [
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H016"
    ],
+   "controls": [
+    "C-EMR-002"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -176,6 +179,9 @@
    "doc_refs": [
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H018",
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H019"
+   ],
+   "controls": [
+    "C-EMR-003"
    ],
    "sim": {
     "dur_h": [
@@ -307,6 +313,9 @@
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H017",
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H033"
    ],
+   "controls": [
+    "C-EMR-004"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -374,6 +383,9 @@
    "doc_refs": [
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H017"
    ],
+   "controls": [
+    "C-EMR-005"
+   ],
    "sim": {
     "dur_h": [
      2,
@@ -405,6 +417,9 @@
    "doc_refs": [
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H017",
     "ACE-EMR-STD-001#ACE_EMR_STD_001_H027"
+   ],
+   "controls": [
+    "C-EMR-006"
    ],
    "sim": {
     "dur_h": [

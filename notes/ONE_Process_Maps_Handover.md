@@ -31,11 +31,19 @@ All 20 processes in BPM-REG-001 are now mapped to ONE-PRS/2 following `ONE_Proce
 | ACE-BPM-PRS-001 Process Register Maintenance | 10 | 6 | 30 | owner requests and organisational MOC |
 | ACE-BPM-PRS-002 Process Review and Improvement | 10 | 6 | 30 | annual review per process, plus triggers |
 
-There are twelve more delay-cost keys in BPM-VAL-001 and 73 more BPM-CAP-001 rows, in both packs. Processes with no controls (INC, EMR apart from C-EMR-001, ENG-410, DOC, PRF, CON) carry no control-health KPI. Controls for these are still to be written.
+There are twelve more delay-cost keys in BPM-VAL-001 and 73 more BPM-CAP-001 rows, in both packs.
 
-Gaps found while mapping:
-- ACE-HMA-PRA-001 has not been written yet. Its three controls are planned and untested.
-- The SIS Specification, Incident Standard, Document Control Procedure, Audit Standard and Contractor Standard have no controls in RSK-REG-002.
+Controls: 37 controls were added to RSK-REG-002 (and their first entries to RSK-REG-002_health) in both packs, so that every process has a control score:
+- C-INC-001 to 008
+- C-EMR-002 to 006
+- C-ENG-001 to 007 (SIS)
+- C-DOC-001 to 006
+- C-PRF-001 to 005
+- C-CON-001 to 006
+
+Each control is tied to a section of its document and to a model step. Their health is a mix of Effective, Not tested and Degraded. The C-EMR-001 and C-HMA controls already in the register are now linked to their processes. The BPM-REG-001 controls column is filled for every mapped process. A test run of the baseline scenario picked up all the new controls.
+
+Gap still open: ACE-HMA-PRA-001 has not been written yet, so its three controls stay planned and untested.
 
 ## What is new in the model files (schema updated)
 

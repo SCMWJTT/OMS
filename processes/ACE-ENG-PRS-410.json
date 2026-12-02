@@ -128,6 +128,9 @@
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H007",
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H008"
    ],
+   "controls": [
+    "C-ENG-001"
+   ],
    "sim": {
     "dur_h": [
      8,
@@ -192,6 +195,9 @@
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H025"
    ],
    "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "controls": [
+    "C-ENG-002"
+   ],
    "sim": {
     "dur_h": [
      2,
@@ -264,6 +270,9 @@
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H013",
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H029"
    ],
+   "controls": [
+    "C-ENG-003"
+   ],
    "sim": {
     "dur_h": [
      16,
@@ -327,6 +336,9 @@
    "doc_refs": [
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H016",
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H017"
+   ],
+   "controls": [
+    "C-ENG-004"
    ],
    "sim": {
     "dur_h": [
@@ -397,6 +409,9 @@
    "doc_refs": [
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H022"
    ],
+   "controls": [
+    "C-ENG-005"
+   ],
    "sim": {
     "dur_h": [
      4,
@@ -460,6 +475,10 @@
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H018",
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H019",
     "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H020"
+   ],
+   "controls": [
+    "C-ENG-006",
+    "C-ENG-007"
    ],
    "sim": {
     "dur_h": [
@@ -540,6 +559,15 @@
    "better": "down",
    "step": "S09",
    "branch": "Exceptions"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
   },
   {
    "name": "Cases that followed the modelled path",

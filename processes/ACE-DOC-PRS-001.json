@@ -118,6 +118,10 @@
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H006",
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H007"
    ],
+   "controls": [
+    "C-DOC-001",
+    "C-DOC-006"
+   ],
    "sim": {
     "dur_h": [
      0.25,
@@ -214,6 +218,9 @@
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H009",
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H037"
    ],
+   "controls": [
+    "C-DOC-002"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -278,6 +285,9 @@
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H010"
    ],
    "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "controls": [
+    "C-DOC-003"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -377,6 +387,9 @@
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H011",
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H012"
    ],
+   "controls": [
+    "C-DOC-004"
+   ],
    "sim": {
     "dur_h": [
      0.5,
@@ -411,6 +424,9 @@
    "value": "VA",
    "doc_refs": [
     "ACE-DOC-PRC-001#ACE_DOC_PRC_001_H013"
+   ],
+   "controls": [
+    "C-DOC-005"
    ],
    "sim": {
     "dur_h": [
@@ -491,6 +507,15 @@
    "better": "down",
    "step": "S05",
    "branch": "Back to author"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
   },
   {
    "name": "Cases that followed the modelled path",

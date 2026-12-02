@@ -125,6 +125,9 @@
     "ACE-INC-STD-001#ACE_INC_STD_001_H208",
     "ACE-INC-STD-001#ACE_INC_STD_001_H209"
    ],
+   "controls": [
+    "C-INC-001"
+   ],
    "sim": {
     "dur_h": [
      0.25,
@@ -157,6 +160,9 @@
     "ACE-INC-STD-001#ACE_INC_STD_001_H210",
     "ACE-INC-STD-001#ACE_INC_STD_001_H211",
     "ACE-INC-STD-001#ACE_INC_STD_001_H212"
+   ],
+   "controls": [
+    "C-INC-002"
    ],
    "sim": {
     "dur_h": [
@@ -234,6 +240,9 @@
     "ACE-INC-STD-001#ACE_INC_STD_001_H216"
    ],
    "commitment": "ACE-LDR-POL-001#COM_OBLIGATIONS",
+   "controls": [
+    "C-INC-003"
+   ],
    "sim": {
     "dur_h": [
      0.5,
@@ -339,6 +348,9 @@
    "doc_refs": [
     "ACE-INC-STD-001#ACE_INC_STD_001_H220"
    ],
+   "controls": [
+    "C-INC-004"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -402,6 +414,9 @@
    "doc_refs": [
     "ACE-INC-STD-001#ACE_INC_STD_001_H224",
     "ACE-INC-STD-001#ACE_INC_STD_001_H225"
+   ],
+   "controls": [
+    "C-INC-005"
    ],
    "sim": {
     "dur_h": [
@@ -511,6 +526,9 @@
     "ACE-INC-STD-001#ACE_INC_STD_001_H228",
     "ACE-INC-STD-001#ACE_INC_STD_001_H229"
    ],
+   "controls": [
+    "C-INC-006"
+   ],
    "sim": {
     "dur_h": [
      4,
@@ -541,6 +559,9 @@
    "value": "BVA",
    "doc_refs": [
     "ACE-INC-STD-001#ACE_INC_STD_001_H230"
+   ],
+   "controls": [
+    "C-INC-007"
    ],
    "sim": {
     "dur_h": [
@@ -576,6 +597,9 @@
     "ACE-INC-STD-001#ACE_INC_STD_001_H234"
    ],
    "commitment": "ACE-RSK-POL-001#COM_LEARN",
+   "controls": [
+    "C-INC-008"
+   ],
    "sim": {
     "dur_h": [
      1,
@@ -667,6 +691,15 @@
    "better": "down",
    "step": "S12",
    "branch": "More analysis"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
   },
   {
    "name": "Cases that followed the modelled path",

@@ -119,6 +119,9 @@
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H214",
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H215"
    ],
+   "controls": [
+    "C-PRF-001"
+   ],
    "sim": {
     "dur_h": [
      2,
@@ -154,6 +157,9 @@
    "doc_refs": [
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H217",
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H222"
+   ],
+   "controls": [
+    "C-PRF-002"
    ],
    "sim": {
     "dur_h": [
@@ -285,6 +291,9 @@
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H232",
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H233"
    ],
+   "controls": [
+    "C-PRF-003"
+   ],
    "sim": {
     "dur_h": [
      4,
@@ -415,6 +424,9 @@
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H237",
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H239"
    ],
+   "controls": [
+    "C-PRF-004"
+   ],
    "sim": {
     "dur_h": [
      0.5,
@@ -445,6 +457,9 @@
    "value": "BVA",
    "doc_refs": [
     "ACE-PRF-STD-002#ACE_PRF_STD_002_H238"
+   ],
+   "controls": [
+    "C-PRF-005"
    ],
    "sim": {
     "dur_h": [
@@ -525,6 +540,15 @@
    "better": "down",
    "step": "S10",
    "branch": "Extension"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
   },
   {
    "name": "Cases that followed the modelled path",
