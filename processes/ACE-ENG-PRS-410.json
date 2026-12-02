@@ -1,0 +1,754 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-ENG-PRS-410",
+ "revision": "01",
+ "status": "Approved",
+ "title": "SIS Safety Lifecycle Process",
+ "summary": "Takes a new or changed safety instrumented function from hazard study to operation: allocate the SIL, write and review the safety requirements, design and verify, configure and test at the factory and on site, assess functional safety independently, hand over, and set up proof testing and bypass control.",
+ "character": "information",
+ "apqc": {
+  "l1": "4 Maintain Assets",
+  "l2": "4.3 Manage safety instrumented systems",
+  "l3": "SIS Safety Lifecycle Process"
+ },
+ "owner": "Vijay Ramcharan — Instrumentation & Control Lead",
+ "function": "Engineering & Projects",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+  "ACE-LDR-POL-001#COM_ASSET_INTEGRITY"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-ENG-SPC-410",
+ "oms_tags": [
+  "6.4",
+  "6.2"
+ ],
+ "objectives": [
+  "OBJ-26-02",
+  "OBJ-26-06"
+ ],
+ "ledger": "BPM-LOG-ACE-ENG-PRS-410",
+ "case_label": "SIF change",
+ "sipoc": {
+  "suppliers": [
+   "MOC",
+   "HAZOP and LOPA",
+   "SIS vendor"
+  ],
+  "inputs": [
+   "Hazard study",
+   "Design data",
+   "Logic solver"
+  ],
+  "process": [
+   "Allocate SIL",
+   "Specify",
+   "Design",
+   "Test",
+   "Assess",
+   "Hand over"
+  ],
+  "outputs": [
+   "Validated SIF",
+   "Proof-test routine",
+   "FSA report"
+  ],
+  "customers": [
+   "Operations",
+   "Maintenance",
+   "Regulator"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Process Safety Engineer",
+   "role_id": "HSE-16",
+   "function": "HSE"
+  },
+  {
+   "id": "L2",
+   "role": "I&C Engineer",
+   "role_id": "ENP-18",
+   "function": "ENP"
+  },
+  {
+   "id": "L3",
+   "role": "I&C Technical Authority",
+   "role_id": "ENP-07",
+   "function": "ENP"
+  },
+  {
+   "id": "L4",
+   "role": "SIS vendor",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  },
+  {
+   "id": "L5",
+   "role": "E&I Technician",
+   "role_id": "OPS-33",
+   "function": "OPS"
+  },
+  {
+   "id": "L6",
+   "role": "Offshore Installation Manager",
+   "role_id": "OPS-08",
+   "function": "OPS"
+  },
+  {
+   "id": "L7",
+   "role": "Process Safety Lead (FSA)",
+   "role_id": "HSE-09",
+   "function": "HSE"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Hazard study or MOC needs a SIF change",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Assess hazards and allocate the SIL",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H007",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H008"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     32
+    ],
+    "wait_h": 120,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "mo.hazard",
+   "element": 5,
+   "target_days": 21,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Write the safety requirements specification",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H009"
+   ],
+   "sim": {
+    "dur_h": [
+     16,
+     24,
+     48
+    ],
+    "wait_h": 72,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "doc.SPC",
+   "element": 6,
+   "target_days": 21,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Review the SRS",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H010",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H025"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 120,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "rec.review",
+   "element": 6,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "xor",
+   "name": "SRS approved?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "Approved",
+     "p": 0.8
+    },
+    {
+     "to": "S03",
+     "label": "Revise",
+     "p": 0.2,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "task",
+   "name": "Design and verify the SIL",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H011",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H012",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H013",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H029"
+   ],
+   "sim": {
+    "dur_h": [
+     16,
+     40,
+     80
+    ],
+    "wait_h": 168,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "mo.requirement",
+   "element": 6,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L4",
+   "type": "task",
+   "name": "Configure the logic and run FAT",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H015",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H016"
+   ],
+   "sim": {
+    "dur_h": [
+     16,
+     40,
+     80
+    ],
+    "wait_h": 336,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "org.contractor",
+   "element": 6,
+   "target_days": 45,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L5",
+   "type": "task",
+   "name": "Install and validate on site",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H016",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H017"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     32
+    ],
+    "wait_h": 168,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "res.tools",
+   "element": 6,
+   "target_days": 21,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L5",
+   "type": "xor",
+   "name": "Tests passed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L5"
+   },
+   "branches": [
+    {
+     "to": "S10",
+     "label": "Passed",
+     "p": 0.85
+    },
+    {
+     "to": "S07",
+     "label": "Exceptions",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "incomplete"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L7",
+   "type": "task",
+   "name": "Assess functional safety independently",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H022"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 168,
+    "cost_role": "L7"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "mo.compliance",
+   "element": 10,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L6",
+   "type": "task",
+   "name": "Accept and hand over to Operations",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H023"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "flow.handoff",
+   "element": 6,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L5",
+   "type": "task",
+   "name": "Set up proof testing and bypass control",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H018",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H019",
+    "ACE-ENG-SPC-410#ACE_ENG_SPC_410_H020"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 120,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "flow.timer",
+   "element": 6,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L5",
+   "type": "end",
+   "name": "SIF in operation",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S03",
+   "to": "S06",
+   "type": "information",
+   "carries": "Approved SRS"
+  },
+  {
+   "from": "S07",
+   "to": "S08",
+   "type": "material",
+   "carries": "Logic solver and panels shipped offshore"
+  },
+  {
+   "from": "S12",
+   "to": "ACE-MNT-PRS-001",
+   "type": "information",
+   "carries": "Proof-test routines into the CMMS"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from SIF change raised to in operation (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 180 days",
+   "threshold": 180,
+   "better": "down"
+  },
+  {
+   "name": "SIF changes with no rework",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 75%",
+   "threshold": 75,
+   "better": "up"
+  },
+  {
+   "name": "Site tests with exceptions",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 15%",
+   "threshold": 15,
+   "better": "down",
+   "step": "S09",
+   "branch": "Exceptions"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "Until a new or changed SIF is in service the hazard relies on fewer layers of protection. Each day is costed at that added risk.",
+  "delay_key": "SIS_CHANGE_DAY",
+  "keys": [
+   "SIS_CHANGE_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-ENG-SPC-410 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 14,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 21,
+   "L3": 42,
+   "L4": 85,
+   "L5": 12,
+   "L6": 42,
+   "L7": 42
+  }
+ },
+ "due_days": 200,
+ "stages": [
+  {
+   "id": "specify",
+   "name": "Specify",
+   "icon": "doc.SPC",
+   "element": 6,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "summary": "Hazards are assessed, the SIL allocated and the safety requirements written and approved."
+  },
+  {
+   "id": "build",
+   "name": "Design and test",
+   "icon": "res.tools",
+   "element": 6,
+   "steps": [
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ],
+   "summary": "The function is designed, configured, factory and site tested."
+  },
+  {
+   "id": "accept",
+   "name": "Assess and operate",
+   "icon": "flow.handoff",
+   "element": 6,
+   "steps": [
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "summary": "An independent assessment, handover to Operations and proof testing set up."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "LOPA and SIL allocation",
+   "icon": "rec.risk_assessment",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Safety requirements specification",
+   "icon": "doc.SPC",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "SIL verification",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "FAT and SAT records",
+   "icon": "rec.inspection",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Functional safety assessment",
+   "icon": "mo.compliance",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Handover certificate",
+   "icon": "rec.certificate",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A07",
+   "name": "Proof-test routine",
+   "icon": "rec.work_order",
+   "system": "sys.cmms"
+  },
+  {
+   "id": "A08",
+   "name": "SIS Specification",
+   "icon": "doc.SPC",
+   "doc": "ACE-ENG-SPC-410"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-ENG-PRS-410.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "process_outcome",
+   "per_month": 1.2,
+   "from": "ACE-MOC-PRS-001 changes touching instrumented protection",
+   "plus": [
+    "HAZOP revalidation every five years"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "Revise",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   },
+   "S09": {
+    "label": "Exceptions",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   }
+  },
+  "waits": {
+   "S02": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S04": {
+    "reason": "approval",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   },
+   "S07": {
+    "reason": "parts",
+    "rises_with": [
+     "budget_pressure"
+    ]
+   },
+   "S08": {
+    "reason": "window",
+    "rises_with": [
+     "campaigns",
+     "weather"
+    ]
+   },
+   "S10": {
+    "reason": "resource",
+    "rises_with": [
+     "absence"
+    ]
+   }
+  },
+  "outcomes": {
+   "S12": [
+    "new proof tests in ACE-MNT-PRS-001",
+    "SCE plan grows"
+   ]
+  },
+  "feeds": [
+   "KPI:SCE-PLAN",
+   "KPI:SCE-FAIL"
+  ]
+ },
+ "learning": {
+  "steady": "A dozen or so changes a year, most done in six months.",
+  "drifting": "I&C TA queue grows; SRS revisions rise; changes run over a year.",
+  "recovery": "Changes from investigation findings jump; vendor windows become the bottleneck.",
+  "cost_cutting": "Vendor and parts waits at S07; FSA delayed.",
+  "growth": "New facilities add many SIFs; I&C lanes overloaded."
+ }
+}

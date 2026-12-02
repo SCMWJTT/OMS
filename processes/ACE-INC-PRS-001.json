@@ -1,0 +1,905 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-INC-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Incident Reporting and Investigation Process",
+ "summary": "From the moment something goes wrong to the lesson being shared: make safe and report within the shift, classify the actual and potential severity, notify the regulator when required, then either a local review or a formal investigation with terms of reference, evidence, causal and barrier analysis. Actions are tracked to completion and checked for effect before the incident closes.",
+ "character": "information",
+ "apqc": {
+  "l1": "7 Manage HSE",
+  "l2": "7.4 Report and investigate incidents",
+  "l3": "Incident Reporting and Investigation Process"
+ },
+ "owner": "Christina Bain — HSE Manager",
+ "function": "HSE & Compliance",
+ "policy": "ACE-RSK-POL-001",
+ "commitments": [
+  "ACE-RSK-POL-001#COM_LEARN",
+  "ACE-LDR-POL-001#COM_REPORT_LEARN"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-INC-STD-001",
+ "oms_tags": [
+  "9.2",
+  "9.1"
+ ],
+ "objectives": [
+  "OBJ-26-01",
+  "OBJ-26-02"
+ ],
+ "ledger": "BPM-LOG-ACE-INC-PRS-001",
+ "case_label": "incident",
+ "sipoc": {
+  "suppliers": [
+   "Everyone on site",
+   "Operating limits",
+   "Anomaly management"
+  ],
+  "inputs": [
+   "Event",
+   "Classification matrix",
+   "Evidence"
+  ],
+  "process": [
+   "Report",
+   "Classify",
+   "Investigate",
+   "Act",
+   "Share"
+  ],
+  "outputs": [
+   "Classified incident",
+   "Investigation report",
+   "Corrective actions",
+   "Lessons"
+  ],
+  "customers": [
+   "Regulator",
+   "Leadership",
+   "Process owners",
+   "Risk and Control Review"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Site supervisor",
+   "role_id": "OPS-13",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "HSE Adviser",
+   "role_id": "HSE-12",
+   "function": "HSE"
+  },
+  {
+   "id": "L3",
+   "role": "Regulatory Compliance Specialist",
+   "role_id": "HSE-17",
+   "function": "HSE"
+  },
+  {
+   "id": "L4",
+   "role": "Investigation lead",
+   "role_id": "HSE-09",
+   "function": "HSE"
+  },
+  {
+   "id": "L5",
+   "role": "HSE Manager",
+   "role_id": "HSE-04",
+   "function": "HSE"
+  },
+  {
+   "id": "L6",
+   "role": "Action owner",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Event happens",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Make safe and report within the shift",
+   "value": "BVA",
+   "outputs": [
+    "Incident report"
+   ],
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H208",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H209"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 1,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "mo.incident",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Classify actual and potential severity",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H210",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H211",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H212"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 12,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "mo.risk",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Notifiable?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H216"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S05",
+     "label": "Notifiable",
+     "p": 0.08
+    },
+    {
+     "to": "S06",
+     "label": "Not notifiable",
+     "p": 0.92
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "task",
+   "name": "Notify the regulator and partners",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H215",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H216"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_OBLIGATIONS",
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 4,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "ext.regulator",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Investigation level?",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H219"
+   ],
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "Local review",
+     "p": 0.82
+    },
+    {
+     "to": "S08",
+     "label": "Formal investigation",
+     "p": 0.18
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L1",
+   "type": "task",
+   "name": "Run a local review and set actions",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H219"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S13"
+   ],
+   "icon": "rec.review",
+   "element": 9,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "C"
+    },
+    {
+     "a": "A07",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L5",
+   "type": "task",
+   "name": "Set terms of reference and the team",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H220"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     3
+    ],
+    "wait_h": 24,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "org.team",
+   "element": 9,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L4",
+   "type": "task",
+   "name": "Preserve evidence and interview",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H221",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H223"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 24,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "rec.generic",
+   "element": 9,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L4",
+   "type": "task",
+   "name": "Analyse causes and barriers",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H224",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H225"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     32
+    ],
+    "wait_h": 96,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "mo.finding",
+   "element": 9,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "R"
+    },
+    {
+     "a": "A06",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L5",
+   "type": "task",
+   "name": "Review the investigation report",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H226"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 96,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "flow.approval",
+   "element": 9,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L5",
+   "type": "xor",
+   "name": "Report accepted?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L5"
+   },
+   "branches": [
+    {
+     "to": "S13",
+     "label": "Accepted",
+     "p": 0.85
+    },
+    {
+     "to": "S10",
+     "label": "More analysis",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 9,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "lane": "L6",
+   "type": "task",
+   "name": "Complete the corrective actions",
+   "value": "VA",
+   "outputs": [
+    "Closed actions"
+   ],
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H228",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H229"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     16,
+     40
+    ],
+    "wait_h": 240,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S14"
+   ],
+   "icon": "mo.action",
+   "element": 9,
+   "target_days": 60,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "lane": "L2",
+   "type": "task",
+   "name": "Check the actions worked",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H230"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 120,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S15"
+   ],
+   "icon": "st.effective",
+   "element": 9,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "lane": "L2",
+   "type": "task",
+   "name": "Share the lesson",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-INC-STD-001#ACE_INC_STD_001_H232",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H233",
+    "ACE-INC-STD-001#ACE_INC_STD_001_H234"
+   ],
+   "commitment": "ACE-RSK-POL-001#COM_LEARN",
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S16"
+   ],
+   "icon": "flow.information",
+   "element": 9,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A08",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "lane": "L2",
+   "type": "end",
+   "name": "Incident closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Incident report"
+  },
+  {
+   "from": "S05",
+   "to": "S05",
+   "type": "information",
+   "carries": "Notification to the Ministry and partners"
+  },
+  {
+   "from": "S09",
+   "to": "S10",
+   "type": "people",
+   "carries": "Investigation team to site"
+  },
+  {
+   "from": "S13",
+   "to": "ACE-MOC-PRS-001",
+   "type": "information",
+   "carries": "Changes that need MOC"
+  },
+  {
+   "from": "S15",
+   "to": "ACE-DOC-PRS-001",
+   "type": "information",
+   "carries": "Document updates from the lesson"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from event to closed incident (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 90 days",
+   "threshold": 90,
+   "better": "down"
+  },
+  {
+   "name": "Incidents closed within 90 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 85%",
+   "threshold": 85,
+   "better": "up"
+  },
+  {
+   "name": "Investigation reports sent back for more analysis",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 15%",
+   "threshold": 15,
+   "better": "down",
+   "step": "S12",
+   "branch": "More analysis"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "While an incident's actions are open the same failure can happen again. Each open incident-day is costed at the daily chance of a repeat times its typical cost.",
+  "delay_key": "INC_OPEN_DAY",
+  "keys": [
+   "INC_OPEN_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-INC-STD-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 270,
+  "rates_per_h": {
+   "L1": 32,
+   "L2": 21,
+   "L3": 21,
+   "L4": 42,
+   "L5": 60,
+   "L6": 42
+  }
+ },
+ "due_days": 90,
+ "stages": [
+  {
+   "id": "report",
+   "name": "Report and classify",
+   "icon": "mo.incident",
+   "element": 9,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "summary": "The site is made safe, the event reported and classified, and the regulator told when required."
+  },
+  {
+   "id": "investigate",
+   "name": "Investigate",
+   "icon": "mo.finding",
+   "element": 9,
+   "steps": [
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "summary": "A local review or a formal investigation finds the causes and the barriers that failed."
+  },
+  {
+   "id": "act",
+   "name": "Act",
+   "icon": "mo.action",
+   "element": 9,
+   "steps": [
+    "S13",
+    "S14"
+   ],
+   "summary": "Corrective actions are completed and checked for effect."
+  },
+  {
+   "id": "learn",
+   "name": "Share the lesson",
+   "icon": "flow.information",
+   "element": 9,
+   "steps": [
+    "S15",
+    "S16"
+   ],
+   "summary": "The lesson is written so others can use it and sent to those who need it."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Incident report",
+   "icon": "mo.incident",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "Classification matrix",
+   "icon": "data.register",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Regulator notification",
+   "icon": "ext.regulator",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A04",
+   "name": "Terms of reference",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Evidence and timeline",
+   "icon": "rec.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Investigation report",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A07",
+   "name": "Action register",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A08",
+   "name": "Lesson learned",
+   "icon": "flow.information",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A09",
+   "name": "Incident Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-INC-STD-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-INC-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "events",
+   "per_month": 22,
+   "from": "events written to INC-REG-001_events",
+   "plus": [
+    "ACE-OPS-PRS-001:S06 Report",
+    "ACE-AIM-PRS-002:S04 Immediate threat",
+    "rises as control_health and asset_condition fall"
+   ]
+  },
+  "branches": {
+   "S06": {
+    "label": "Formal investigation",
+    "rises_with": [
+     "asset_condition",
+     "control_health"
+    ]
+   },
+   "S04": {
+    "label": "Notifiable",
+    "rises_with": [
+     "asset_condition"
+    ]
+   },
+   "S12": {
+    "label": "More analysis",
+    "rises_with": [
+     "low_competence",
+     "workload"
+    ]
+   }
+  },
+  "waits": {
+   "S10": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S11": {
+    "reason": "approval",
+    "rises_with": [
+     "absence",
+     "workload"
+    ]
+   },
+   "S13": {
+    "reason": "resource",
+    "rises_with": [
+     "budget_pressure",
+     "workload"
+    ]
+   },
+   "S14": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S13": [
+    "may raise MOC in ACE-MOC-PRS-001",
+    "may raise work in ACE-MNT-PRS-001"
+   ],
+   "S15": [
+    "document changes in ACE-DOC-PRS-001"
+   ],
+   "S10": [
+    "failed controls feed ACE-RSK-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:NEAR-MISS",
+   "KPI:ACT-OPEN",
+   "KPI:ACT-OVERDUE",
+   "register:INC-REG-001_actions"
+  ]
+ },
+ "learning": {
+  "steady": "Mostly local reviews; actions close inside 90 days; lessons shared.",
+  "drifting": "Fewer near misses reported (culture) while potential severity rises; actions at S13 age; checks at S14 skipped.",
+  "recovery": "Formal investigations jump; investigation lead lane saturated; action volume spikes then closes.",
+  "cost_cutting": "Actions wait for budget at S13; reports reviewed late; repeat events appear.",
+  "growth": "More contractor hours bring more events; local review share rises."
+ }
+}

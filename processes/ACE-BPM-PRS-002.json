@@ -1,0 +1,684 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-BPM-PRS-002",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Process Review and Improvement Process",
+ "summary": "How each process owner reviews their process every year or when a trigger fires: pull the ledger, KPIs and feedback, review with the lanes, and decide whether to improve. Improvements need a benefit case and approval, then the model, documents and controls change and the lanes are briefed. Every review ends with a maturity self-assessment.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "12 Manage Business Performance",
+  "l2": "12.4 Manage processes",
+  "l3": "Process Review and Improvement Process"
+ },
+ "owner": "Gary Ho Sing — Manager, Strategy & Planning",
+ "function": "CEO Office",
+ "policy": "ACE-OMS-POL-001",
+ "commitments": [
+  "ACE-OMS-POL-001#COM_CI_DUTY",
+  "ACE-OMS-POL-001#COM_CI_BENEFIT",
+  "ACE-OMS-POL-001#COM_CI_STANDARDISE",
+  "ACE-OMS-POL-001#COM_MATURITY"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-BPM-PRA-003",
+ "oms_tags": [
+  "10.4",
+  "10.3"
+ ],
+ "objectives": [
+  "OBJ-26-09"
+ ],
+ "ledger": "BPM-LOG-ACE-BPM-PRS-002",
+ "case_label": "process review",
+ "cycle": {
+  "name": "Review cycle",
+  "from": "S10",
+  "to": "S01",
+  "label": "Next annual review",
+  "period": "Yearly, or on a trigger"
+ },
+ "sipoc": {
+  "suppliers": [
+   "Process ledgers",
+   "Users",
+   "Audit and incidents"
+  ],
+  "inputs": [
+   "KPIs",
+   "Feedback",
+   "Triggers"
+  ],
+  "process": [
+   "Pull data",
+   "Review",
+   "Decide",
+   "Improve",
+   "Brief",
+   "Record"
+  ],
+  "outputs": [
+   "Review record",
+   "Improvements",
+   "Maturity score"
+  ],
+  "customers": [
+   "Leadership",
+   "Process users",
+   "Improvement board"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Process owner",
+   "role_id": "OPS-03",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Process analyst",
+   "role_id": "EXEC-05",
+   "function": "EXEC"
+  },
+  {
+   "id": "L3",
+   "role": "Lane representatives",
+   "role_id": "OPS-19",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Manager, Strategy & Planning",
+   "role_id": "EXEC-03",
+   "function": "EXEC"
+  },
+  {
+   "id": "L5",
+   "role": "Technical Writer",
+   "role_id": "IDK-11",
+   "function": "IDK"
+  },
+  {
+   "id": "L6",
+   "role": "OMS Manager",
+   "role_id": "HSE-07",
+   "function": "HSE"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Annual review due or a trigger",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L2",
+   "type": "task",
+   "name": "Pull the ledger, KPIs and feedback",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H004",
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H008"
+   ],
+   "controls": [
+    "C-BPM-041"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "data.dashboard",
+   "element": 10,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L1",
+   "type": "task",
+   "name": "Review with the lanes",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H003",
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H005"
+   ],
+   "controls": [
+    "C-BPM-042",
+    "C-BPM-043"
+   ],
+   "sim": {
+    "dur_h": [
+     3,
+     4,
+     8
+    ],
+    "wait_h": 120,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "org.team",
+   "element": 10,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L1",
+   "type": "xor",
+   "name": "Improvement needed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L1"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "No change",
+     "p": 0.45
+    },
+    {
+     "to": "S05",
+     "label": "Improve",
+     "p": 0.55
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 10,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L1",
+   "type": "task",
+   "name": "Write the improvement case and benefit",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H006",
+    "ACE-OMS-POL-001#COM_CI_BENEFIT"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 72,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "mo.improvement",
+   "element": 10,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Improvement approved?",
+   "value": "BVA",
+   "threshold": "ACE-OMS-POL-001#DR_CI_APPROVAL",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "Approved",
+     "p": 0.75
+    },
+    {
+     "to": "S05",
+     "label": "More evidence",
+     "p": 0.15,
+     "loop": "rework",
+     "reason": "information"
+    },
+    {
+     "to": "S09",
+     "label": "Rejected",
+     "p": 0.1
+    }
+   ],
+   "icon": "flow.approval",
+   "element": 10,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L5",
+   "type": "task",
+   "name": "Change the model, documents and controls",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H006",
+    "ACE-OMS-POL-001#COM_CI_STANDARDISE"
+   ],
+   "controls": [
+    "C-BPM-044"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     40
+    ],
+    "wait_h": 168,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "mo.change",
+   "element": 10,
+   "target_days": 30,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    },
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L3",
+   "type": "task",
+   "name": "Brief the lanes before it takes effect",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H006"
+   ],
+   "controls": [
+    "C-BPM-045"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "flow.information",
+   "element": 3,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L6",
+   "type": "task",
+   "name": "Assess maturity and record the review",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H007",
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H008",
+    "ACE-BPM-PRA-003#ACE_BPM_PRA_003_H010"
+   ],
+   "controls": [
+    "C-BPM-046",
+    "C-BPM-047",
+    "C-BPM-048"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "data.kpi",
+   "element": 10,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "end",
+   "name": "Review recorded",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S05",
+   "to": "S06",
+   "type": "information",
+   "carries": "Improvement case to CI-REG-001"
+  },
+  {
+   "from": "S07",
+   "to": "ACE-MOC-PRS-001",
+   "type": "information",
+   "carries": "Role, control or system changes"
+  },
+  {
+   "from": "S07",
+   "to": "ACE-DOC-PRS-001",
+   "type": "information",
+   "carries": "Revised documents"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from review due to review recorded (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 60 days",
+   "threshold": 60,
+   "better": "down"
+  },
+  {
+   "name": "Reviews recorded within 60 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  },
+  {
+   "name": "Reviews that lead to an improvement",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≥ 40%",
+   "threshold": 40,
+   "better": "up",
+   "step": "S04",
+   "branch": "Improve"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "An approved improvement that waits delays its benefit. Each open review-day is costed at a typical improvement's benefit per day.",
+  "delay_key": "BPM_REVIEW_DAY",
+  "keys": [
+   "BPM_REVIEW_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-BPM-PRA-003 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 30,
+  "rates_per_h": {
+   "L1": 60,
+   "L2": 21,
+   "L3": 21,
+   "L4": 60,
+   "L5": 21,
+   "L6": 42
+  }
+ },
+ "due_days": 60,
+ "stages": [
+  {
+   "id": "review",
+   "name": "Review",
+   "icon": "data.dashboard",
+   "element": 10,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "The owner reviews the evidence with the people who run the process."
+  },
+  {
+   "id": "improve",
+   "name": "Improve",
+   "icon": "mo.improvement",
+   "element": 10,
+   "steps": [
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ],
+   "summary": "An improvement with a benefit case is approved, built and briefed."
+  },
+  {
+   "id": "record",
+   "name": "Record",
+   "icon": "data.kpi",
+   "element": 10,
+   "steps": [
+    "S09",
+    "S10"
+   ],
+   "summary": "Maturity is assessed and the review recorded."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Process ledger and KPIs",
+   "icon": "data.dashboard",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "User feedback",
+   "icon": "flow.information",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Review record",
+   "icon": "rec.review",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Improvement case",
+   "icon": "mo.improvement",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A05",
+   "name": "Process model and documents",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Maturity assessment",
+   "icon": "data.kpi",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A07",
+   "name": "Process Review Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-BPM-PRA-003"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-BPM-PRS-002.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "asset_plan",
+   "per_month": 2.5,
+   "from": "one review a year per process",
+   "plus": [
+    "triggers: KPI out of target two periods, Tier 1 or 2 event, audit finding"
+   ]
+  },
+  "branches": {
+   "S04": {
+    "label": "Improve",
+    "rises_with": [
+     "culture",
+     "control_health"
+    ]
+   },
+   "S06": {
+    "label": "Rejected",
+    "rises_with": [
+     "budget_pressure"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S05": {
+    "reason": "information"
+   },
+   "S07": {
+    "reason": "resource",
+    "rises_with": [
+     "budget_pressure",
+     "workload"
+    ]
+   },
+   "S08": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S05": [
+    "CI item in CI-REG-001"
+   ],
+   "S07": [
+    "MOC and document revisions"
+   ]
+  },
+  "feeds": [
+   "KPI:PROC-FB",
+   "KPI:PROC-CURRENT",
+   "register:CI-REG-001"
+  ]
+ },
+ "learning": {
+  "steady": "Reviews on time; about half lead to an improvement.",
+  "drifting": "Reviews become paperwork: 'No change' at S04 rises while KPIs worsen.",
+  "recovery": "Triggered reviews spike; improvements approved quickly.",
+  "cost_cutting": "Improvements rejected or wait at S07 for budget.",
+  "growth": "More processes to review; owners stretched."
+ }
+}

@@ -1,0 +1,675 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-WEL-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Well Handover Process",
+ "summary": "Moves a well between Wells and Operations after drilling, completion or intervention: test the barriers, compile the handover pack, verify it and set the integrity category, secure any orange or red well, and have the receiving Area Authority walk it down and accept it before records are updated.",
+ "character": "mixed",
+ "apqc": {
+  "l1": "2 Develop and Manage Wells",
+  "l2": "2.4 Hand over wells",
+  "l3": "Well Handover Process"
+ },
+ "owner": "Shalini Jaggernauth — Well Integrity Lead",
+ "function": "Wells",
+ "policy": "ACE-LDR-POL-001",
+ "commitments": [
+  "ACE-LDR-POL-001#COM_ASSET_INTEGRITY",
+  "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY"
+ ],
+ "policies_also": [
+  "ACE-RSK-POL-001"
+ ],
+ "parent": "ACE-WEL-PRA-001",
+ "oms_tags": [
+  "6.4",
+  "8.1"
+ ],
+ "objectives": [
+  "OBJ-26-03",
+  "OBJ-26-04"
+ ],
+ "ledger": "BPM-LOG-ACE-WEL-PRS-001",
+ "case_label": "handover",
+ "sipoc": {
+  "suppliers": [
+   "Drilling and completions",
+   "Well intervention"
+  ],
+  "inputs": [
+   "Barrier tests",
+   "Completion records",
+   "Schematic"
+  ],
+  "process": [
+   "Test",
+   "Compile",
+   "Verify",
+   "Categorise",
+   "Accept",
+   "Record"
+  ],
+  "outputs": [
+   "Accepted well",
+   "Integrity category",
+   "Updated well file"
+  ],
+  "customers": [
+   "Operations",
+   "Well Integrity",
+   "Production"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Completions Engineer",
+   "role_id": "WEL-08",
+   "function": "WEL"
+  },
+  {
+   "id": "L2",
+   "role": "Drilling Supervisor (wellsite)",
+   "role_id": "WEL-07",
+   "function": "WEL"
+  },
+  {
+   "id": "L3",
+   "role": "Well Integrity Engineer",
+   "role_id": "WEL-11",
+   "function": "WEL"
+  },
+  {
+   "id": "L4",
+   "role": "Well Integrity Lead",
+   "role_id": "WEL-06",
+   "function": "WEL"
+  },
+  {
+   "id": "L5",
+   "role": "Receiving Area Authority",
+   "role_id": "OPS-13",
+   "function": "OPS"
+  },
+  {
+   "id": "L6",
+   "role": "Wells Administrator",
+   "role_id": "WEL-14",
+   "function": "WEL"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Well work finished",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L2",
+   "type": "task",
+   "name": "Test the barriers",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-WEL-STD-001#ACE_WEL_STD_001_H213",
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H004"
+   ],
+   "controls": [
+    "C-WEL-003"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "eq.wellhead",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L1",
+   "type": "task",
+   "name": "Compile the handover pack",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H007",
+    "ACE-WEL-STD-001#ACE_WEL_STD_001_H222"
+   ],
+   "controls": [
+    "C-WEL-001"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "doc.generic",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A02",
+     "op": "C"
+    },
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Verify the pack and set the integrity category",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H005",
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H007"
+   ],
+   "controls": [
+    "C-WEL-002",
+    "C-WEL-004"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 48,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "rec.review",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "U"
+    },
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Pack complete?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S06",
+     "label": "Complete",
+     "p": 0.8
+    },
+    {
+     "to": "S03",
+     "label": "Gaps",
+     "p": 0.2,
+     "loop": "rework",
+     "reason": "incomplete"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L3",
+   "type": "xor",
+   "name": "Integrity category?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L3"
+   },
+   "branches": [
+    {
+     "to": "S07",
+     "label": "Green or yellow",
+     "p": 0.92
+    },
+    {
+     "to": "S08",
+     "label": "Orange or red",
+     "p": 0.08
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 6,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L4",
+   "type": "task",
+   "name": "Secure the well and agree restrictions",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H005"
+   ],
+   "controls": [
+    "C-WEL-005"
+   ],
+   "commitment": "ACE-LDR-POL-001#COM_TECHNICAL_AUTHORITY",
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 24,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "st.degraded",
+   "element": 6,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L5",
+   "type": "task",
+   "name": "Walk down and accept the well",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H007",
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H008"
+   ],
+   "controls": [
+    "C-WEL-009",
+    "C-WEL-011"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     3
+    ],
+    "wait_h": 72,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "flow.handoff",
+   "element": 8,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L6",
+   "type": "task",
+   "name": "Update well records and the schematic",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H007",
+    "ACE-WEL-PRA-001#ACE_WEL_PRA_001_H009"
+   ],
+   "controls": [
+    "C-WEL-010",
+    "C-WEL-001"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "data.register",
+   "element": 6,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    },
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L6",
+   "type": "end",
+   "name": "Well in Operations",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S03",
+   "to": "S04",
+   "type": "information",
+   "carries": "Handover pack"
+  },
+  {
+   "from": "S07",
+   "to": "S07",
+   "type": "people",
+   "carries": "Area Authority to the wellhead"
+  },
+  {
+   "from": "S08",
+   "to": "ACE-WEL-PRS-002",
+   "type": "information",
+   "carries": "Annulus restrictions to monitor"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from well work finished to accepted (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 10 days",
+   "threshold": 10,
+   "better": "down"
+  },
+  {
+   "name": "Handover packs right first time",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 85%",
+   "threshold": 85,
+   "better": "up"
+  },
+  {
+   "name": "Wells handed over orange or red",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 10%",
+   "threshold": 10,
+   "better": "down",
+   "step": "S06",
+   "branch": "Orange or red"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "A producing well waiting for handover is shut in. Each day is costed at the average ACE well's oil rate.",
+  "delay_key": "WELL_SHUTIN_DAY",
+  "keys": [
+   "WELL_SHUTIN_DAY",
+   "OIL_PRICE"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-WEL-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 30,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 32,
+   "L3": 21,
+   "L4": 42,
+   "L5": 32,
+   "L6": 12
+  }
+ },
+ "due_days": 10,
+ "stages": [
+  {
+   "id": "prepare",
+   "name": "Test and prepare",
+   "icon": "eq.wellhead",
+   "element": 6,
+   "steps": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "summary": "Barriers are tested and the handover pack compiled."
+  },
+  {
+   "id": "verify",
+   "name": "Verify and categorise",
+   "icon": "rec.review",
+   "element": 6,
+   "steps": [
+    "S04",
+    "S05",
+    "S06",
+    "S08"
+   ],
+   "summary": "Well Integrity checks the pack and sets the category; orange and red wells are secured first."
+  },
+  {
+   "id": "accept",
+   "name": "Accept",
+   "icon": "flow.handoff",
+   "element": 8,
+   "steps": [
+    "S07",
+    "S09",
+    "S10"
+   ],
+   "summary": "The receiving Area Authority accepts the well and records are updated."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Barrier test records",
+   "icon": "rec.inspection",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A02",
+   "name": "Handover pack",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A03",
+   "name": "Well barrier schematic",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A04",
+   "name": "Integrity category",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A05",
+   "name": "Handover certificate",
+   "icon": "rec.certificate",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Well file",
+   "icon": "data.register",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A07",
+   "name": "Well Integrity Practice",
+   "icon": "doc.PRA",
+   "doc": "ACE-WEL-PRA-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-WEL-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "events",
+   "per_month": 2.5,
+   "from": "completions and interventions",
+   "plus": [
+    "drilling and workover campaigns"
+   ]
+  },
+  "branches": {
+   "S05": {
+    "label": "Gaps",
+    "rises_with": [
+     "workload",
+     "low_competence"
+    ]
+   },
+   "S06": {
+    "label": "Orange or red",
+    "rises_with": [
+     "asset_condition"
+    ]
+   }
+  },
+  "waits": {
+   "S02": {
+    "reason": "window",
+    "rises_with": [
+     "campaigns"
+    ]
+   },
+   "S03": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S07": {
+    "reason": "transport",
+    "rises_with": [
+     "weather"
+    ]
+   }
+  },
+  "outcomes": {
+   "S08": [
+    "annulus monitoring in ACE-WEL-PRS-002"
+   ],
+   "S09": [
+    "production restarts"
+   ]
+  },
+  "feeds": [
+   "KPI:DEFER-OIL",
+   "KPI:PROD-OIL"
+  ]
+ },
+ "learning": {
+  "steady": "Wells back in Operations in about a week.",
+  "drifting": "Pack gaps at S05 rise; walkdowns wait for transport; deferred oil grows.",
+  "recovery": "More orange wells; Well Integrity Lead lane busy.",
+  "cost_cutting": "Fewer interventions so fewer handovers, but longer waits for boats.",
+  "growth": "Drilling campaign floods the lanes; pack quality drops."
+ }
+}

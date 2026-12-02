@@ -1,6 +1,8 @@
-# Process maps, batch 1 (for the simulator session)
+# Process maps, all 20 (for the simulator session)
 
-Six processes mapped to ONE-PRS/2 following `ONE_Process_Mapping_Brief_for_Simulation.md`.
+All 20 processes in BPM-REG-001 are now mapped to ONE-PRS/2 following `ONE_Process_Mapping_Brief_for_Simulation.md`. MOC and Inspection have ledgers; the other 18 show as Designed until the simulator writes theirs.
+
+## Batch 1
 
 | Process | Steps | Lanes | Volume / yr | Ledger sample | Arrivals |
 |---|---|---|---|---|---|
@@ -10,6 +12,30 @@ Six processes mapped to ONE-PRS/2 following `ONE_Process_Mapping_Brief_for_Simul
 | ACE-AIM-PRS-002 Anomaly Management | 16 | 7 (1 contractor) | 45 | 1 | outcome of AIM-PRS-001:S11 "Anomaly found" |
 | ACE-OPS-PRS-001 Operating Limit Management | 14 | 6 | 80 | 1 | events (excursions) plus limit proposals |
 | ACE-LOG-PRS-001 Offshore Trip Planning and Manifesting | 14 | 7 (1 contractor) | 2,400 | 0.25 | rate plus trips from AIM, MNT, COW |
+
+
+## Batches 2 and 3
+
+| Process | Steps | Lanes | Volume / yr | Arrivals |
+|---|---|---|---|---|
+| ACE-INC-PRS-001 Incident Reporting and Investigation | 16 | 6 | 270 | events (INC-REG-001_events), plus OPS-PRS-001:S06 and AIM-PRS-002:S04 |
+| ACE-RSK-PRS-001 Risk and Control Review | 13 | 6 | 60 | review dates in RSK-REG-001, plus failed controls from INC-PRS-001:S10 |
+| ACE-EMR-PRS-001 Emergency Drill and Exercise | 12 | 5 | 100 | exercise programme |
+| ACE-ENG-PRS-410 SIS Safety Lifecycle | 13 | 7 (1 vendor) | 14 | outcome of MOC-PRS-001 instrumented changes |
+| ACE-WEL-PRS-001 Well Handover | 10 | 6 | 30 | completions and interventions |
+| ACE-WEL-PRS-002 Annulus Pressure Management | 11 | 5 (1 contractor) | 40 | abnormal readings, plus WEL-PRS-001:S08 |
+| ACE-DOC-PRS-001 Controlled Document Publication | 12 | 6 | 120 | review dates, plus MOC, INC lessons, audit findings |
+| ACE-PRF-PRS-001 Audit Planning and Follow-up | 13 | 6 | 24 | annual audit plan |
+| ACE-CON-PRS-001 Contractor Pre-qualification | 11 | 7 (contractor) | 80 | new scopes and renewals |
+| ACE-HMA-PRS-001 Allocation and Custody Transfer | 12 | 7 (buyer and partners) | 36 | one close a month for oil, sales gas and crude export |
+| ACE-BPM-PRS-001 Process Register Maintenance | 10 | 6 | 30 | owner requests and organisational MOC |
+| ACE-BPM-PRS-002 Process Review and Improvement | 10 | 6 | 30 | annual review per process, plus triggers |
+
+There are twelve more delay-cost keys in BPM-VAL-001 and 73 more BPM-CAP-001 rows, in both packs. Processes with no controls (INC, EMR apart from C-EMR-001, ENG-410, DOC, PRF, CON) carry no control-health KPI. Controls for these are still to be written.
+
+Gaps found while mapping:
+- ACE-HMA-PRA-001 has not been written yet. Its three controls are planned and untested.
+- The SIS Specification, Incident Standard, Document Control Procedure, Audit Standard and Contractor Standard have no controls in RSK-REG-002.
 
 ## What is new in the model files (schema updated)
 

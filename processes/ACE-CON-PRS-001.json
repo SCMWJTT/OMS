@@ -1,0 +1,663 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-CON-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Contractor Pre-qualification Process",
+ "summary": "Decides whether a contractor can work for ACE before any tender: screen the contract risk, collect the contractor's questionnaire and evidence, evaluate HSE, technical, quality and local content, and approve, approve with conditions and a bridging plan, or reject.",
+ "character": "information",
+ "apqc": {
+  "l1": "9 Manage Supply Chain",
+  "l2": "9.2 Qualify contractors",
+  "l3": "Contractor Pre-qualification Process"
+ },
+ "owner": "Rhea Sookram — Contracts Manager",
+ "function": "Supply Chain Management",
+ "policy": "ACE-CON-POL-001",
+ "commitments": [
+  "ACE-CON-POL-001#COM_CONTRACTORS",
+  "ACE-CON-POL-001#COM_SUPPLIER_QUALITY",
+  "ACE-CON-POL-001#COM_LOCAL_CONTENT"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-CON-STD-001",
+ "oms_tags": [
+  "3.6"
+ ],
+ "objectives": [
+  "OBJ-26-01",
+  "OBJ-26-09"
+ ],
+ "ledger": "BPM-LOG-ACE-CON-PRS-001",
+ "case_label": "pre-qualification",
+ "sipoc": {
+  "suppliers": [
+   "Contract holders",
+   "Contractors"
+  ],
+  "inputs": [
+   "Scope of work",
+   "Questionnaire and evidence"
+  ],
+  "process": [
+   "Screen",
+   "Request",
+   "Evaluate",
+   "Decide",
+   "List"
+  ],
+  "outputs": [
+   "Decision",
+   "Approved contractor list",
+   "Bridging plans"
+  ],
+  "customers": [
+   "Tendering",
+   "Contract holders",
+   "Site supervisors"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Contract holder",
+   "role_id": "OPS-07",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Contracts Engineer",
+   "role_id": "SCM-09",
+   "function": "SCM"
+  },
+  {
+   "id": "L3",
+   "role": "Contractor",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  },
+  {
+   "id": "L4",
+   "role": "HSE Adviser",
+   "role_id": "HSE-12",
+   "function": "HSE"
+  },
+  {
+   "id": "L5",
+   "role": "Quality Lead",
+   "role_id": "SCM-06",
+   "function": "SCM"
+  },
+  {
+   "id": "L6",
+   "role": "Local Content Specialist",
+   "role_id": "SCM-10",
+   "function": "SCM"
+  },
+  {
+   "id": "L7",
+   "role": "Contracts Manager",
+   "role_id": "SCM-02",
+   "function": "SCM"
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "New contractor needed",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L2",
+   "type": "task",
+   "name": "Screen the contract risk",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H004",
+    "ACE-CON-POL-001#DR_CONTRACT_RISK"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "mo.risk",
+   "element": 3,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L3",
+   "type": "task",
+   "name": "Return the questionnaire and evidence",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H007"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 240,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "ext.contractor",
+   "element": 3,
+   "target_days": 14,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L2",
+   "type": "xor",
+   "name": "Submission complete?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L2"
+   },
+   "branches": [
+    {
+     "to": "S05",
+     "label": "Complete",
+     "p": 0.75
+    },
+    {
+     "to": "S03",
+     "label": "Incomplete",
+     "p": 0.25,
+     "loop": "rework",
+     "reason": "incomplete"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 3,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "task",
+   "name": "Evaluate HSE capability",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H007"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 72,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "mo.compliance",
+   "element": 3,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L5",
+   "type": "task",
+   "name": "Evaluate technical and quality capability",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H007",
+    "ACE-CON-STD-001#ACE_CON_STD_001_H021"
+   ],
+   "commitment": "ACE-CON-POL-001#COM_SUPPLIER_QUALITY",
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 72,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S07"
+   ],
+   "icon": "rec.review",
+   "element": 3,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L6",
+   "type": "task",
+   "name": "Check local content",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-POL-001#COM_LOCAL_CONTENT",
+    "ACE-CON-POL-001#DR_LOCAL_CONTENT"
+   ],
+   "sim": {
+    "dur_h": [
+     0.5,
+     1,
+     2
+    ],
+    "wait_h": 48,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "ext.community",
+   "element": 3,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L7",
+   "type": "xor",
+   "name": "Pre-qualification decision",
+   "value": "BVA",
+   "threshold": "ACE-CON-POL-001#DR_CONTRACT_RISK",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L7"
+   },
+   "branches": [
+    {
+     "to": "S09",
+     "label": "Approved",
+     "p": 0.65
+    },
+    {
+     "to": "S10",
+     "label": "Approved with conditions",
+     "p": 0.25
+    },
+    {
+     "to": "S11",
+     "label": "Rejected",
+     "p": 0.1
+    }
+   ],
+   "icon": "flow.approval",
+   "element": 3,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L2",
+   "type": "task",
+   "name": "Agree conditions and a bridging plan",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H008",
+    "ACE-CON-STD-001#ACE_CON_STD_001_H013"
+   ],
+   "sim": {
+    "dur_h": [
+     1,
+     2,
+     4
+    ],
+    "wait_h": 72,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "mo.requirement",
+   "element": 3,
+   "target_days": 7,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L2",
+   "type": "task",
+   "name": "Add to the approved contractor list",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-CON-STD-001#ACE_CON_STD_001_H028"
+   ],
+   "sim": {
+    "dur_h": [
+     0.25,
+     0.5,
+     1
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S11"
+   ],
+   "icon": "data.register",
+   "element": 3,
+   "target_days": 2,
+   "touch": [
+    {
+     "a": "A05",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L7",
+   "type": "end",
+   "name": "Pre-qualification decided",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S02",
+   "to": "S03",
+   "type": "information",
+   "carries": "Questionnaire sent to the contractor"
+  },
+  {
+   "from": "S09",
+   "to": "S09",
+   "type": "information",
+   "carries": "Approved list to tendering"
+  },
+  {
+   "from": "S10",
+   "to": "ACE-COW-PRS-001",
+   "type": "information",
+   "carries": "Conditions that apply on site"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from request to decision (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 30 days",
+   "threshold": 30,
+   "better": "down"
+  },
+  {
+   "name": "Submissions complete first time",
+   "family": "quality",
+   "type": "leading",
+   "measure": "right_first_time",
+   "target": "≥ 75%",
+   "threshold": 75,
+   "better": "up"
+  },
+  {
+   "name": "Approvals with conditions",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 30%",
+   "threshold": 30,
+   "better": "down",
+   "step": "S08",
+   "branch": "Approved with conditions"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "While a contractor waits for pre-qualification the work it was needed for waits too. Each day is costed at a share of the delayed work.",
+  "delay_key": "CON_DELAY_DAY",
+  "keys": [
+   "CON_DELAY_DAY"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-CON-STD-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 80,
+  "rates_per_h": {
+   "L1": 42,
+   "L2": 21,
+   "L3": 85,
+   "L4": 21,
+   "L5": 42,
+   "L6": 21,
+   "L7": 60
+  }
+ },
+ "due_days": 45,
+ "stages": [
+  {
+   "id": "screen",
+   "name": "Screen and request",
+   "icon": "mo.risk",
+   "element": 3,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "The contract risk is rated and the contractor sends its evidence."
+  },
+  {
+   "id": "evaluate",
+   "name": "Evaluate",
+   "icon": "mo.compliance",
+   "element": 3,
+   "steps": [
+    "S05",
+    "S06",
+    "S07"
+   ],
+   "summary": "HSE, technical, quality and local content are evaluated."
+  },
+  {
+   "id": "decide",
+   "name": "Decide",
+   "icon": "flow.approval",
+   "element": 3,
+   "steps": [
+    "S08",
+    "S10",
+    "S09",
+    "S11"
+   ],
+   "summary": "The contractor is approved, approved with conditions, or rejected."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Contract risk screen",
+   "icon": "mo.risk",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A02",
+   "name": "Pre-qualification questionnaire",
+   "icon": "doc.FRM",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A03",
+   "name": "Evaluation scorecard",
+   "icon": "rec.review",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A04",
+   "name": "Bridging plan",
+   "icon": "doc.generic",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A05",
+   "name": "Approved contractor list",
+   "icon": "data.register",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A06",
+   "name": "Contractor Standard",
+   "icon": "doc.STD",
+   "doc": "ACE-CON-STD-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-CON-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "rate",
+   "per_month": 6.5,
+   "from": "new scopes and contract renewals",
+   "plus": [
+    "campaigns and growth raise demand"
+   ]
+  },
+  "branches": {
+   "S04": {
+    "label": "Incomplete",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S08": {
+    "label": "Approved with conditions",
+    "rises_with": [
+     "budget_pressure",
+     "campaigns"
+    ]
+   }
+  },
+  "waits": {
+   "S03": {
+    "reason": "information"
+   },
+   "S05": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S06": {
+    "reason": "resource",
+    "rises_with": [
+     "workload",
+     "absence"
+    ]
+   }
+  },
+  "outcomes": {
+   "S08:Approved with conditions": [
+    "contractor works under a bridging plan in ACE-COW-PRS-001"
+   ]
+  },
+  "feeds": [
+   "KPI:HRS-CON"
+  ]
+ },
+ "learning": {
+  "steady": "Decisions in about a month; few conditional approvals.",
+  "drifting": "Evaluations get thinner; conditional approvals rise; permit non-conformances follow.",
+  "recovery": "Contractor base re-screened; more rejections.",
+  "cost_cutting": "Cheaper contractors approved with conditions; bridging plans pile up.",
+  "growth": "Volume doubles; HSE and quality lanes short; waits at S05 and S06."
+ }
+}

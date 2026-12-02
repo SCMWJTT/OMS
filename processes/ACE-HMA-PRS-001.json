@@ -1,0 +1,734 @@
+{
+ "schema": "ONE-PRS/2",
+ "id": "ACE-HMA-PRS-001",
+ "revision": "01",
+ "status": "Approved",
+ "title": "Allocation and Custody Transfer Process",
+ "summary": "Turns a month of measurement into agreed volumes and revenue for each system (oil, sales gas, crude export): collect daily meter and well-test data, test product quality, prove the custody meter at each lifting, verify meters and check the imbalance, correct any mismeasurement, run the allocation, agree statements with the buyer and partners and close the month.",
+ "character": "cyclical",
+ "apqc": {
+  "l1": "5 Manage Hydrocarbons",
+  "l2": "5.2 Allocate and transfer custody",
+  "l3": "Allocation and Custody Transfer Process"
+ },
+ "owner": "Navin Sookdeo — Metering & Measurement Lead",
+ "function": "Engineering & Projects",
+ "policy": "ACE-HMA-POL-001",
+ "commitments": [
+  "ACE-HMA-POL-001#COM_METERS",
+  "ACE-HMA-POL-001#COM_ALLOCATION",
+  "ACE-HMA-POL-001#COM_MISMEASUREMENT",
+  "ACE-HMA-POL-001#COM_QUALITY",
+  "ACE-HMA-POL-001#COM_NOMINATIONS"
+ ],
+ "policies_also": [
+  "ACE-LDR-POL-001"
+ ],
+ "parent": "ACE-HMA-PRA-001",
+ "oms_tags": [
+  "4.2",
+  "9.1"
+ ],
+ "objectives": [
+  "OBJ-26-05",
+  "OBJ-26-04"
+ ],
+ "ledger": "BPM-LOG-ACE-HMA-PRS-001",
+ "case_label": "month close",
+ "cycle": {
+  "name": "Monthly close",
+  "from": "S12",
+  "to": "S01",
+  "label": "Next month opens",
+  "period": "Monthly per measurement system"
+ },
+ "sipoc": {
+  "suppliers": [
+   "Operations",
+   "Laboratory",
+   "Custody transfer"
+  ],
+  "inputs": [
+   "Meter data",
+   "Well tests",
+   "Quality results"
+  ],
+  "process": [
+   "Measure",
+   "Verify",
+   "Allocate",
+   "Agree",
+   "Close"
+  ],
+  "outputs": [
+   "Allocation report",
+   "Statements",
+   "Booked revenue"
+  ],
+  "customers": [
+   "Gas buyer",
+   "JV partners",
+   "Finance",
+   "Regulator"
+  ]
+ },
+ "lanes": [
+  {
+   "id": "L1",
+   "role": "Production Data Analyst",
+   "role_id": "OPS-26",
+   "function": "OPS"
+  },
+  {
+   "id": "L2",
+   "role": "Laboratory Chemist",
+   "role_id": "OPS-18",
+   "function": "OPS"
+  },
+  {
+   "id": "L3",
+   "role": "Custody Transfer Coordinator",
+   "role_id": "OPS-15",
+   "function": "OPS"
+  },
+  {
+   "id": "L4",
+   "role": "Metering & Measurement Lead",
+   "role_id": "ENP-09",
+   "function": "ENP"
+  },
+  {
+   "id": "L5",
+   "role": "Hydrocarbon Accountant",
+   "role_id": "FIN-08",
+   "function": "FIN"
+  },
+  {
+   "id": "L6",
+   "role": "Marketing Manager (Gas & Crude)",
+   "role_id": "BDM-02",
+   "function": "BDM"
+  },
+  {
+   "id": "L7",
+   "role": "Buyer and partners",
+   "role_id": "",
+   "function": "CTR",
+   "external": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "S01",
+   "lane": "L1",
+   "type": "start",
+   "name": "Month opens",
+   "next": [
+    "S02"
+   ],
+   "icon": "flow.start"
+  },
+  {
+   "id": "S02",
+   "lane": "L1",
+   "type": "task",
+   "name": "Collect daily meter and well-test data",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_METERS"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 24,
+    "cost_role": "L1"
+   },
+   "next": [
+    "S03"
+   ],
+   "icon": "data.meter",
+   "element": 4,
+   "target_days": 31,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lane": "L2",
+   "type": "task",
+   "name": "Sample and test product quality",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_QUALITY"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 24,
+    "cost_role": "L2"
+   },
+   "next": [
+    "S04"
+   ],
+   "icon": "data.measure",
+   "element": 4,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A02",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lane": "L3",
+   "type": "task",
+   "name": "Prove the custody meter at each lifting",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_METERS"
+   ],
+   "controls": [
+    "C-HMA-003"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     6
+    ],
+    "wait_h": 72,
+    "cost_role": "L3"
+   },
+   "next": [
+    "S05"
+   ],
+   "icon": "eq.meter_skid",
+   "element": 4,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A03",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lane": "L4",
+   "type": "task",
+   "name": "Verify meters and check the imbalance",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_METERS",
+    "ACE-HMA-POL-001#DR_METER_INTERVALS"
+   ],
+   "controls": [
+    "C-HMA-001",
+    "C-HMA-002"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S06"
+   ],
+   "icon": "data.kpi",
+   "element": 4,
+   "target_days": 3,
+   "touch": [
+    {
+     "a": "A01",
+     "op": "R"
+    },
+    {
+     "a": "A03",
+     "op": "R"
+    },
+    {
+     "a": "A04",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lane": "L4",
+   "type": "xor",
+   "name": "Imbalance within 0.5%?",
+   "value": "BVA",
+   "threshold": "ACE-HMA-POL-001#DR_MISMEASUREMENT",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L4"
+   },
+   "branches": [
+    {
+     "to": "S08",
+     "label": "Within limit",
+     "p": 0.85
+    },
+    {
+     "to": "S07",
+     "label": "Outside limit",
+     "p": 0.15
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 4,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "lane": "L4",
+   "type": "task",
+   "name": "Investigate and correct mismeasurement",
+   "value": "VA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_MISMEASUREMENT",
+    "ACE-HMA-POL-001#DR_MISMEASUREMENT"
+   ],
+   "sim": {
+    "dur_h": [
+     8,
+     16,
+     40
+    ],
+    "wait_h": 120,
+    "cost_role": "L4"
+   },
+   "next": [
+    "S08"
+   ],
+   "icon": "mo.finding",
+   "element": 4,
+   "target_days": 10,
+   "touch": [
+    {
+     "a": "A04",
+     "op": "U"
+    },
+    {
+     "a": "A05",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "lane": "L5",
+   "type": "task",
+   "name": "Run the allocation",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_ALLOCATION"
+   ],
+   "sim": {
+    "dur_h": [
+     4,
+     8,
+     16
+    ],
+    "wait_h": 48,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S09"
+   ],
+   "icon": "data.dataset",
+   "element": 4,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "lane": "L6",
+   "type": "task",
+   "name": "Issue statements to the buyer and partners",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_NOMINATIONS",
+    "ACE-HMA-POL-001#DR_SHORTFALL"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 48,
+    "cost_role": "L6"
+   },
+   "next": [
+    "S10"
+   ],
+   "icon": "ext.partner",
+   "element": 4,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "C"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "lane": "L7",
+   "type": "xor",
+   "name": "Statements agreed?",
+   "value": "BVA",
+   "sim": {
+    "dur_h": [
+     0.1,
+     0.25,
+     0.5
+    ],
+    "cost_role": "L7"
+   },
+   "branches": [
+    {
+     "to": "S11",
+     "label": "Agreed",
+     "p": 0.9
+    },
+    {
+     "to": "S08",
+     "label": "Disputed",
+     "p": 0.1,
+     "loop": "rework",
+     "reason": "information"
+    }
+   ],
+   "icon": "flow.decision",
+   "element": 4,
+   "target_days": 1,
+   "touch": [
+    {
+     "a": "A07",
+     "op": "R"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "lane": "L5",
+   "type": "task",
+   "name": "Close the month and book revenue",
+   "value": "BVA",
+   "doc_refs": [
+    "ACE-HMA-POL-001#COM_ALLOCATION"
+   ],
+   "sim": {
+    "dur_h": [
+     2,
+     4,
+     8
+    ],
+    "wait_h": 72,
+    "cost_role": "L5"
+   },
+   "next": [
+    "S12"
+   ],
+   "icon": "mo.revenue",
+   "element": 4,
+   "target_days": 5,
+   "touch": [
+    {
+     "a": "A06",
+     "op": "U"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "lane": "L5",
+   "type": "end",
+   "name": "Month closed",
+   "icon": "flow.end"
+  }
+ ],
+ "flows": [
+  {
+   "from": "S03",
+   "to": "S03",
+   "type": "material",
+   "carries": "Samples to the CPF laboratory"
+  },
+  {
+   "from": "S07",
+   "to": "S09",
+   "type": "information",
+   "carries": "Mismeasurement notice to the buyer"
+  },
+  {
+   "from": "S11",
+   "to": "S11",
+   "type": "information",
+   "carries": "Revenue to finance"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Days from month open to close (median)",
+   "family": "cycle time",
+   "type": "lagging",
+   "measure": "cycle_median_days",
+   "target": "≤ 40 days",
+   "threshold": 40,
+   "better": "down"
+  },
+  {
+   "name": "Months closed within 45 days",
+   "family": "quality",
+   "type": "leading",
+   "measure": "closed_by_due",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  },
+  {
+   "name": "Months outside the imbalance limit",
+   "family": "other",
+   "type": "leading",
+   "measure": "branch_rate",
+   "target": "≤ 10%",
+   "threshold": 10,
+   "better": "down",
+   "step": "S06",
+   "branch": "Outside limit"
+  },
+  {
+   "name": "Controls in the process that are effective",
+   "family": "control effectiveness",
+   "type": "leading",
+   "measure": "control_health",
+   "target": "100%",
+   "threshold": 100,
+   "better": "up"
+  },
+  {
+   "name": "Cases that followed the modelled path",
+   "family": "conformance",
+   "type": "lagging",
+   "measure": "conformance",
+   "target": "≥ 90%",
+   "threshold": 90,
+   "better": "up"
+  }
+ ],
+ "value": {
+  "model": "delay-cost",
+  "explain": "A late close delays invoicing about US$15M of monthly sales. Each day late is costed at the financing cost of that cash.",
+  "delay_key": "HMA_CLOSE_DAY",
+  "keys": [
+   "HMA_CLOSE_DAY",
+   "OIL_PRICE"
+  ]
+ },
+ "history": [
+  {
+   "revision": "01",
+   "date": "2026-12-01",
+   "summary": "First modelled issue, drawn from ACE-HMA-PRA-001 and the documents it references. Built for the simulated data layer: drivers say how the process connects to the rest of ACE."
+  }
+ ],
+ "sim_defaults": {
+  "volume_per_year": 36,
+  "rates_per_h": {
+   "L1": 21,
+   "L2": 21,
+   "L3": 21,
+   "L4": 42,
+   "L5": 21,
+   "L6": 60,
+   "L7": 85
+  }
+ },
+ "due_days": 45,
+ "stages": [
+  {
+   "id": "measure",
+   "name": "Measure",
+   "icon": "data.meter",
+   "element": 4,
+   "steps": [
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+   ],
+   "summary": "Daily data, product quality and custody meter proving across the month."
+  },
+  {
+   "id": "verify",
+   "name": "Verify",
+   "icon": "data.kpi",
+   "element": 4,
+   "steps": [
+    "S05",
+    "S06",
+    "S07"
+   ],
+   "summary": "Meters are verified and the imbalance checked; mismeasurement is corrected and notified."
+  },
+  {
+   "id": "allocate",
+   "name": "Allocate and close",
+   "icon": "mo.revenue",
+   "element": 4,
+   "steps": [
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "summary": "Volumes are allocated, agreed with the buyer and partners, and the month closed."
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "A01",
+   "name": "Daily production data",
+   "icon": "data.meter",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A02",
+   "name": "Lab quality certificates",
+   "icon": "rec.certificate",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A03",
+   "name": "Meter proving reports",
+   "icon": "rec.inspection",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A04",
+   "name": "Imbalance report",
+   "icon": "data.kpi",
+   "system": "sys.generic"
+  },
+  {
+   "id": "A05",
+   "name": "Mismeasurement notice",
+   "icon": "mo.finding",
+   "system": "sys.docs"
+  },
+  {
+   "id": "A06",
+   "name": "Allocation report",
+   "icon": "data.dataset",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A07",
+   "name": "Buyer and partner statements",
+   "icon": "doc.generic",
+   "system": "sys.erp"
+  },
+  {
+   "id": "A08",
+   "name": "Hydrocarbon Measurement Policy",
+   "icon": "doc.POL",
+   "doc": "ACE-HMA-POL-001"
+  }
+ ],
+ "capacity": "BPM-CAP-001",
+ "scenarios": "BPM-SCN-001",
+ "data_map": "processes/maps/ACE-HMA-PRS-001.map.json",
+ "drivers": {
+  "arrivals": {
+   "source": "rate",
+   "per_month": 3,
+   "from": "one close a month for oil, sales gas and crude export"
+  },
+  "branches": {
+   "S06": {
+    "label": "Outside limit",
+    "rises_with": [
+     "control_health",
+     "asset_condition"
+    ]
+   },
+   "S10": {
+    "label": "Disputed",
+    "rises_with": [
+     "control_health"
+    ]
+   }
+  },
+  "waits": {
+   "S04": {
+    "reason": "window",
+    "rises_with": [
+     "weather"
+    ]
+   },
+   "S07": {
+    "reason": "resource",
+    "rises_with": [
+     "workload"
+    ]
+   },
+   "S09": {
+    "reason": "batch"
+   }
+  },
+  "outcomes": {
+   "S07": [
+    "buyer notified within the policy window",
+    "may raise an MOC on the allocation method"
+   ]
+  },
+  "feeds": [
+   "KPI:ALLOC-IMB",
+   "KPI:GAS-DCQ",
+   "KPI:PROD-OIL",
+   "KPI:PROD-GAS"
+  ]
+ },
+ "learning": {
+  "steady": "Imbalance well inside 0.5%; months close in about five weeks.",
+  "drifting": "Meter verifications slip (C-HMA controls untested); imbalance creeps up; more disputes.",
+  "recovery": "Mismeasurement investigations spike, then the imbalance falls.",
+  "cost_cutting": "Lab and proving visits reduced; disputes rise.",
+  "growth": "New fields add allocation complexity; accountant lane short."
+ }
+}
