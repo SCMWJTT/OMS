@@ -24,6 +24,8 @@ This folder is the historical record and working development brief for V2. It is
 | [04 — V2 change log](04_V2_Change_Log.md) | Decisions, implemented work, verification and deferred work |
 | [05 — Operating Model pilot baseline](05_Operating_Model_Pilot_Baseline.md) | Archived snapshot of the initial technical standard at PR #27; historical, not authoritative |
 
+| [06 — ODNA language and DNA analogy](06_ODNA_Language_and_DNA_Analogy.md) | Product proposition, customer-facing vocabulary and proposed sourced operational statement grammar |
+
 The active technical rules remain in [standards/operating-model/](../../standards/operating-model/), [protocol/](../../protocol/), [standards/icons/](../../standards/icons/), [standards/illustrations/](../../standards/illustrations/), [standards/data/](../../standards/data/) and [standards/process-data/](../../standards/process-data/).
 
 ## Archive convention
