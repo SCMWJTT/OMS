@@ -28,3 +28,7 @@ No approved Word revisions were modified. No new mandatory document gateway was 
 - Archive all further V2 improvement notes in `archive/V2/`. Current standards remain authoritative in their original paths.
 
 **Status:** The archive records these decisions and proposals. It does not itself implement a rename of the live page, new visualization framework, modified schema, or changes to the controlled documents.
+
+## 16 December 2026 — ODNA product language proposal
+
+ODNA is the proposed missing connection between prescribed operational knowledge and real operational execution. Record the generic DNA analogy and a proposed controlled vocabulary of operational elements, connections, instructions, pathways, evidence, outcomes and reusable patterns in [06](06_ODNA_Language_and_DNA_Analogy.md). Define sourced operational statements with typed verbs and context; do not force customers to learn graph notation. This is a proposal, with no change to active standards or the published site.
