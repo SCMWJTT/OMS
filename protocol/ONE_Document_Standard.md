@@ -233,6 +233,12 @@ Full rules: **ONE Illustration Standard** (`standards/illustrations/ONE_Illustra
 
 ---
 
+## 9B. Business modelling and generated visualizations (optional pilot)
+
+See the [ONE Operating Model Standard](../standards/operating-model/ONE_Operating_Model_Standard.md). The portal can derive local procedure flows, activity/role tables, binding statements and control relationships directly from the existing publication data. Use the existing ODS styles, exact role names, numbered procedure steps, clear table headers and canonical IDs. A generated view is not a new controlled requirement, and it must never invent missing decisions, actors, risk pathways or sequence. The approved source remains authoritative. The pilot does not change the gateway or require revisions to existing documents.
+
+---
+
 ## 10. Things that must not happen
 
 - A requirement, limit, value, interval or safety precaution is changed or dropped.

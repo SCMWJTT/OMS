@@ -184,11 +184,11 @@ async function readDoc(file, folder) {
   const src = path.join(ROOT, "portal/src");
   if (fs.existsSync(path.join(src, "index.html"))) {
     let html = fs.readFileSync(path.join(src, "index.html"), "utf8");
-    const css = ["style.css", "process.css", "engage.css"].filter((f) => fs.existsSync(path.join(src, f))).map((f) => fs.readFileSync(path.join(src, f), "utf8")).join("\n");
+    const css = ["style.css", "process.css", "engage.css", "operating-model.css"].filter((f) => fs.existsSync(path.join(src, f))).map((f) => fs.readFileSync(path.join(src, f), "utf8")).join("\n");
     // process.js (Process and Improvement dimensions) runs inside the same script as app.js, before the first route is drawn
     let js = fs.readFileSync(path.join(src, "app.js"), "utf8"); const pjs = path.join(src, "process.js");
     // engage.js (wheel panel, KPIs, news) follows process.js
-    if (fs.existsSync(pjs) || fs.existsSync(path.join(src, "engage.js"))) { const extra = ["process.js", "engage.js"].filter((f) => fs.existsSync(path.join(src, f))).map((f) => fs.readFileSync(path.join(src, f), "utf8")).join("\n"); const at = js.lastIndexOf("\ngo();"); js = at >= 0 ? js.slice(0, at) + "\n" + extra + js.slice(at) : js + "\n" + extra; }
+    if (fs.existsSync(pjs) || fs.existsSync(path.join(src, "engage.js"))) { const extra = ["process.js", "engage.js", "operating-model.js", "operating-model-ui.js"].filter((f) => fs.existsSync(path.join(src, f))).map((f) => fs.readFileSync(path.join(src, f), "utf8")).join("\n"); const at = js.lastIndexOf("\ngo();"); js = at >= 0 ? js.slice(0, at) + "\n" + extra + js.slice(at) : js + "\n" + extra; }
     // the shared data goes in the page; the app script runs once the chosen pack's data has arrived (portal/src/loader.js)
     fs.writeFileSync(path.join(out, "one.js"), js);
     const loader = fs.readFileSync(path.join(src, "loader.js"), "utf8");

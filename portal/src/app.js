@@ -125,7 +125,7 @@ const spark = (pts, col = "#0B5563", W = 240, H = 46) => {
 const NAV = [
   ["#/", "OMS wheel"], ["#/library", "Library", DOCS.length], ["#/review", "Comments and edits", ""], ["sep"],
   ["#/barriers", "Barriers"], ["#/risk", "Risks", RISKS.length], ["#/controls", "Controls", CTLS.length], ["sep"],
-  ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
+  ["#/operating-model", "Operating model"], ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
   ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/scenarios", "Company realities", PACKS.length || ""], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
 ];
 $("#nav").innerHTML = NAV.map(([h, l, c]) => h === "sep" ? `<li class="sep" aria-hidden="true"></li>` : h === "head" ? `<li class="navhead">${l}</li>` : `<li><a href="${h}">${l}<span class="count" ${h === "#/review" ? 'id="navNotes"' : ""}>${c ?? ""}</span></a></li>`).join("");
@@ -469,6 +469,7 @@ route(/^\/risk\/(R-[A-Z]{3}-\d+)$/, (id) => {
   const hist = REG["RSK-REG-001_history"].filter((h) => h.risk_id === id);
   page([...riskEls(r)], head(`${id} ${esc(r.title)}`, `${esc(r.level)} risk at <a href="#/site/${r.site}">${esc(D.protocol.sites[r.site] || r.site)}</a>. Owner ${whoHTML(r.owner)}. ${procOfRisk(r)}${r.restrictions ? "Restriction: " + esc(r.restrictions) + "." : ""}`, `<a href="#/risk">Risks</a>`,
     `<div style="text-align:right"><div>Now ${rateChip(r.current_rating)} <span class="small muted">${r.current_l}${r.current_c}</span></div><div style="margin-top:4px">After actions ${rateChip(r.residual_rating)} <span class="small muted">${r.residual_l}${r.residual_c}</span></div></div>`) + `
+  <div class="om-risk-jump"><a class="btn" href="#/operating-model/risk%3A${esc(id)}">Explore risk relationships and source evidence →</a></div>
   <div class="panel" style="margin-bottom:18px"><div class="bowtie">
     <div class="side"><h3>Threats</h3>${r.threats.split(";").map((t) => `<div class="small" style="margin-bottom:4px">${esc(t.trim())}</div>`).join("")}<h3 style="margin-top:12px">Preventive controls</h3>${pre.map(bar).join("") || `<p class="muted small">None with Control IDs.</p>`}</div>
     <div class="knot">${esc(r.top_event)}<div class="small muted" style="font-weight:400;margin-top:6px">${esc(r.hazard)}</div></div>
@@ -679,8 +680,10 @@ route(/^\/doc\/([A-Z0-9-]+)(?:\/(.+))?$/, (id, bm) => {
     ${docProcLine(id)}
     ${reg.pending_revision ? `<p class="small" style="margin:8px 0 0;color:var(--flare)">Revision ${esc(reg.pending_revision)} in preparation under ${esc(reg.pending_moc)}, target ${fmt(toDate(reg.target_issue))}.</p>` : ""}</div>
     <div style="text-align:center">${fpWheel(d)}<div class="small muted">Which elements this document serves</div></div></div>
+  ${ONEModelUI.documentHeader(d)}
   <div class="reader"><nav class="toc panel" aria-label="Sections">${d.sections.map((s) => `<a class="l${s.level}" href="#/doc/${id}/${s.bm}" style="--c:${secCol(s)}"><i></i>${esc(s.title)}</a>`).join("")}</nav>
     <article class="doc-body" id="body">${d.sections.some((s) => s.blocks.some((b) => (b.k === "table" && (b.rows.length >= 3 || b.cap)) || b.k === "img")) ? `<div class="figbar"><button class="btn small" id="figall" type="button">Open all figures and tables</button></div>` : ""}${d.sections.map((s) => `<section id="${esc(s.bm)}" style="--c:${secCol(s)}">${s.level === 1 ? `<h2>${esc(s.title)}</h2>` : `<h3>${esc(s.title)}</h3>`}<div class="tags">${tagChips(s.tags)}${secProcChips(id, s.bm)}</div>
+      ${ONEModelUI.sectionFigures(d,s)}
       ${s.blocks.map((b, i) => b.k === "table" || b.k === "img" ? figHTML(b) : b.hid ? "" : `<div class="para" data-bm="${esc(s.bm)}" data-i="${i}"><div class="blk k-${b.k}">${blockInner(b)}</div><div class="acts"><button class="btn small" data-a="comment">Comment</button><button class="btn small" data-a="suggest">Suggest edit</button></div></div>`).join("")}</section>`).join("")}
     ${d.revisions.length ? `<section><h2>Revision history</h2><table>${d.revisions.map((r) => `<tr><td>${esc(r.rev)}</td><td>${esc(r.date)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></section>` : ""}
     ${g && g.findings.length ? `<section><h2>Gateway findings</h2>${g.findings.map((f) => `<div class="blk small"><b>${f.rule}</b> ${esc(f.sev)}${f.fix === "auto" ? " (automatic fix)" : ""}: ${esc(f.msg)}</div>`).join("")}</section>` : ""}</article>

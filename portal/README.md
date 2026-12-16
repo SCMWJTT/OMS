@@ -38,3 +38,13 @@ Anyone viewing a document can point at a paragraph and add a comment or a sugges
 All notes across all documents are listed under "Comments and edits" (`#/review`).
 
 Notes are stored by the ONE API, a Cloudflare Worker with a D1 database at `https://oms-api.cynmark.app` (code in `worker/`, deployed by `.github/workflows/worker.yml`). If the API cannot be reached, the portal keeps notes in the browser and says so.
+
+
+## Operating model (pilot)
+
+Open `#/operating-model` to explore typed business objects across the active pack. Document readers include source-derived numbered flows and role/activity tables when detected; risk and process pages link into the same model. All views are derived from ONE's existing parsed content. No separate graph database or duplicate authoring is needed.
+
+- `src/operating-model.js`: pure, deterministic semantic projection (also usable in Node).
+- `src/operating-model-ui.js` and `src/operating-model.css`: explorer and reusable source-derived views.
+- `../standards/operating-model/ONE_Operating_Model_Standard.md`: vocabulary, provenance, limitations and optional document-authoring pilot.
+- After building: `node portal/build/tests/operating-model.test.js` verifies source anchoring, explicit sequencing and graph consistency. Add `--ace-baseline` to verify the current ACE MOC, asset integrity and pipeline worked examples; these snapshot assertions are not a publication gate.
