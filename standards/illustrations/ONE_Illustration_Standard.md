@@ -1,14 +1,14 @@
 # ONE Illustration Standard
 
-**Version 1.0 · 30 November 2026 · Owner: Information Management Lead (ACE-DOC system)**
+**Version 1.1 · 16 December 2026 · Owner: Information Management Lead (ACE-DOC system)**
 
-How ONE documents carry diagrams, charts, tables and photographs: what goes inside the Word file, what lives beside it, how every figure and table is numbered and captioned, and the visual theme all diagrams share. It applies to every controlled document in `finals/` and `manuals/`, and to every new document written to the ONE Document Standard.
+How ONE documents carry diagrams, charts, tables and photographs: what goes inside the Word file, what lives beside it, how every figure and table is numbered and captioned, and the visual theme all diagrams share. It applies to every controlled document in `finals/` and `manuals/`, and to every new document written to the ONE Document Standard. Version 1.1 also defines source-driven interactive ODNA operational illustrations in the portal; existing Word rules remain unchanged.
 
 Sister standards: **ONE Icon Standard** (`standards/icons/`, the colour of each OMS element and function), **ONE Data Standard** (`standards/data/`, data behind charts), **ONE Document Standard** (`protocol/`, the publishing rules).
 
 ---
 
-## 1 Three kinds of illustration
+## 1 Three kinds of controlled-document illustration
 
 | Kind | What it is | Where it lives | Format |
 |---|---|---|---|
@@ -23,7 +23,7 @@ The rule behind it: **only vector graphics go inside Word files.** They stay sha
 | Path | What it holds |
 |---|---|
 | `standards/illustrations/ONE_Illustration_Standard.md` | This standard |
-| `standards/illustrations/one-diagram-theme.json` | **The theme.** Canvas, fonts, sizes and every colour a diagram may use |
+| `standards/illustrations/one-diagram-theme.json` | **The theme.** Canvas, fonts, sizes, colours and ODNA visual grammar |
 | `standards/illustrations/kit/one_svg.py` | Drawing kit: boxes, cards, chevrons, arrows, diamonds, pills, the photo placeholder |
 | `standards/illustrations/kit/one_word.py` | Puts a figure or placeholder into a Word file and numbers all captions |
 | `standards/illustrations/kit/apply.py` | Runs everything: draws each document's diagrams, places them and the photo slots, numbers every figure and table |
@@ -77,6 +77,61 @@ White text on dark fills, ink on light fills (the kit chooses automatically).
 
 **Inside the figure, never:** a title (the caption is the title), logos, real company names, people's names, page furniture, or text smaller than 22 units.
 
+## 5A ODNA — the source-driven illustration framework
+
+**ODNA (Operations DNA)** connects the published description of an operation to the company's process models, assets, resources, controls, roles, registers and performance data. A diagram is a view of those operational elements and explicit connections, not a new master copy of them. The OMS wheel explains the management system; the ODNA Operations Map explains how the work and assets relate to that system.
+
+The underlying model is defined by the [ONE Operating Model Standard](../operating-model/ONE_Operating_Model_Standard.md). The existing [ONE Icon Standard](../icons/ONE_Icon_Standard.md) governs the glyphs and shapes; `one-diagram-theme.json` is the shared design and connector grammar. The process definition and the controlled document remain authoritative.
+
+### Rendering pipeline
+
+1. Read approved documents, process definitions (`ONE-PRS/2`), organisation, asset/risk/control registers and the selected company data pack.
+2. Project operational elements and **only explicit, traceable connections** into ODNA. A declared process transfer is not a workflow sequence. Inputs and outputs with similar names are not automatically the same artefact.
+3. Choose the operational question and render a focused view. The view can be filtered by process, activity or transfer type; do not render the complete company graph at once.
+4. Show the source and revision/time where available. On a process/step click, open the exact ODNA element and offer the existing ONE process/document view.
+5. For performance overlays, use actual dated data, units, denominators, records and confidence as specified by the ONE Data and Process Data standards. An estimate is not observed performance. Missing information is not zero.
+
+### Operational views
+
+| View | Primary question | Required source and rule | Status in V2 pilot |
+|---|---|---|---|
+| Facility / operations overview | How do products, materials and utilities move between assets or facilities? | Explicitly maintained plant/asset connectivity; no guessed PFD, P&ID or operating conditions | Planned |
+| Work / process | What takes place, who performs it, in what sequence? | Controlled process stages, lanes, next/branches; preserve cycles and decisions | Existing process map and ODNA stage projection |
+| Activity context | What goes into this step, what comes out, who does it, what rules and controls apply? | Modelled step, inputs/outputs, lane, exact requirement/control references, records and systems | Implemented |
+| Transfer map | What crosses a handover, from where to where? | Explicit process `flows` with from, to, type, carries; preserve multiple distinct transfers | Implemented |
+| Risk and integrity | What can go wrong, and what controls are recorded? | Risk/control/asset register IDs and stated relationships; exact allocation only, otherwise risk-level | Existing ODNA bow-tie projection, registry icon added |
+| Responsibility | Which roles, activities and requirements are linked? | Named role references, role tables and model lanes; no inferred RACI | Existing ODNA extracted tables and relationship explorer |
+| Efficiency | Where are time, costs, resources, product or capacity lost? | Case/step event data, time period, actual quantities/cost basis and target; separate estimate | Existing process performance views; integrated ODNA overlays planned |
+| Improvement | Which issue, activity and outcome does a change address? | CI register and evidence of impact; distinguish estimated from verified benefit | Existing CI pages; integrated ODNA view planned |
+
+### Activity context and transfer grammar
+
+An activity uses the established rounded card and registered process/step icon, with an explicit title and stable ID. Inputs sit on the incoming side, outputs on the outgoing side. The named role is shown on the activity; linked controls, source requirements and stated limits are displayed as context, not as inputs. Records and applications use their existing registered icons. Omit optional groups not stated; never invent mandatory fields. An absent input or output is shown as not stated, not as proof none is needed.
+
+A transfer has an explicit from, to, carried item, category and source. On a transfer map, display paired endpoints connected by the identified transfer(s). Group identical endpoint pairs to show different movements without collapsing them into one relationship. Cross-process endpoints link to that process. No arrow asserts an actual logged movement unless backed by execution records.
+
+| Connection | Meaning | Visual convention |
+|---|---|---|
+| Sequence or branch | Next step or explicit alternate path | Solid orange arrow; branch condition labelled; only in a work map |
+| Information | Documents, data, work instructions, knowledge artefacts transferred | Dashed line and information icon |
+| Material / equipment | Parts, materials, equipment or product transferred | Solid line and material icon |
+| People | Physical movement of personnel | Dotted line and people icon; do not interpret lane assignments as physical moves |
+| Financial | Actual or modelled money transfer | Double line and financial icon; reserved until explicit data exists |
+| Utility / energy | Explicit utility transfer | Dashed line and utility/category label; reserved until explicit data exists |
+| Requirement / dependency | Constraint or linked context, not sequence or transfer | Muted dashed connector or contextual group with labelled relation |
+
+Colour in a transfer view encodes transfer type, with text/icon and line style as redundant channels. In a risk or efficiency view, colour may instead encode risk/status; preserve the meaning of risk and status hues. Do not combine conflicting colour dimensions on one map. Use `odna.connections` and `odna.nodeIcons` in the theme rather than copying colours/glyphs into application code. The shared machine-readable grammar is `ONE-ODNA-ILL/1`, optional within `ONE-ILL/1`.
+
+### Interactive portal illustrations
+
+- Separate from numbered controlled Word figures: a live generated view has a descriptive heading, source citation and context/legend; it need not be inserted into Word.
+- Preserve short primary labels at default zoom; use the registry icon for recognisable categories, and click/keyboard navigation for detail. Do not rely on hover or colour alone.
+- Render the same semantic projection as the text/relationship explorer, with visible source links. A small, readable selection is preferable to a giant graph.
+- Use responsive layout with a readable top-to-bottom equivalent on narrow screens. Check desktop and mobile; the Word illustration kit and original figure dimensions are unaffected.
+- A diagram cannot create a binding requirement, validated role assignment, causal path, physical connection or safety conclusion not in its sources. It is not an engineering PFD/P&ID or a substitute for one.
+
+**Pilot implementation:** `portal/src/odna-illustrations.js` (pure projections and renderer), `portal/src/odna-illustrations.css` (responsive view), `portal/src/operating-model.js` (ODNA transfer relationships), `portal/src/operating-model-ui.js` (integration). The portal build embeds the illustration theme and existing icon registry and the standard remains a common source. Existing controlled Word figure scripts remain untouched.
+
 ## 6 Diagram types and when to use them
 
 | Type | Use it for | Example in ACE |
@@ -101,7 +156,7 @@ A diagram earns its place only when it shows something the text cannot show as q
 2. Every value, period, role and name of a step in a figure is **identical to the text**. When the text changes, the figure changes in the same revision.
 3. Give the **section reference** (§5.2) on a figure when it summarises several sections, so the reader can go to the rule.
 4. Examples are marked as examples ("e.g. Compressor K-101", "Simplified production well for illustration").
-5. Use ACE names only (sites, systems, registers, roles). No real company, product or person.
+5. For the fictitious ACE demonstration use ACE names only (sites, systems, registers, roles). An actual company uses its authoritative operational identifiers in its own authorized environment.
 
 ## 8 Photographs
 

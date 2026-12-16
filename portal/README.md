@@ -42,9 +42,23 @@ Notes are stored by the ONE API, a Cloudflare Worker with a D1 database at `http
 
 ## Operating model (pilot)
 
-Open `#/operating-model` to explore typed business objects across the active pack. Document readers include source-derived numbered flows and role/activity tables when detected; risk and process pages link into the same model. All views are derived from ONE's existing parsed content. No separate graph database or duplicate authoring is needed.
+Open `#/operating-model` to explore typed operational elements across the active pack. Document readers include source-derived numbered flows and role/activity tables when detected; risk and process pages link into the same model. All views are derived from ONE's existing parsed content. No separate graph database or duplicate authoring is needed.
 
 - `src/operating-model.js`: pure, deterministic semantic projection (also usable in Node).
 - `src/operating-model-ui.js` and `src/operating-model.css`: explorer and reusable source-derived views.
 - `../standards/operating-model/ONE_Operating_Model_Standard.md`: vocabulary, provenance, limitations and optional document-authoring pilot.
 - After building: `node portal/build/tests/operating-model.test.js` verifies source anchoring, explicit sequencing and graph consistency. Add `--ace-baseline` to verify the current ACE MOC, asset integrity and pipeline worked examples; these snapshot assertions are not a publication gate.
+
+
+### ODNA operational illustration views (V2)
+
+The existing `#/operating-model` route is now labelled ODNA Operations Map. Its stage view, explicit transfer map and focused activity context are projections of ONE-PRS/2 and the semantic graph, not separately authored diagrams. The transfer view groups declared from/to endpoints and can filter by category (information/material/people); clicking a step opens its input-work-output context, including listed role, control and document links, records and stated targets.
+
+`standards/illustrations/one-diagram-theme.json` provides the shared ODNA grammar; the existing icon registry supplies visual symbols. `src/odna-illustrations.js` and `src/odna-illustrations.css` implement reusable projections/rendering. The Word illustration kit and existing process map/ledgers remain unchanged.
+
+
+### ODNA problem investigation
+
+Use **Start investigation** on `#/operating-model` or open `#/odna-investigate`. Select any mapped process, its activity, site, case opening year or revision. The default is inspection mobilisation, but all mapped processes use the same source-derived investigation: historical issue where a CI record is explicitly connected, measured waiting rank and reasons, focused activity and transfer diagrams, related risk and objectives, longest case visits and linked improvements/MOC. The type selector in the Operations Map is grouped by the six ODNA families; the investigation includes the full feature catalogue.
+
+`src/odna-investigation.js` computes scoped measures and context from existing model and case/event logs; `src/odna-investigation-ui.js` draws the five-stage investigation. `standards/operating-model/odna-types.json` is the machine-readable type vocabulary. All calculations are read-only, with source IDs, denominators, scope, missing-data handling and simulation labels. Reuse the existing CI and MOC records to authorize and verify actual changes.

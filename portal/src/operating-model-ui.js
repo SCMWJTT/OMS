@@ -4,6 +4,8 @@ const ONEModelUI = (() => {
   let model;
   const get = () => model || (model = OM.build(D));
   const e = esc;
+  const illustrations=window.ODNAIllustrations;
+  const ill=illustrations.renderer(D.diagramTheme,{esc:e,href:id=>url(id),icon:ico,source:src=>sourceLink(src)});
   const url = id => "#/operating-model/" + encodeURIComponent(id);
   const node = id => get().nodes.get(id);
   const label = type => OM.TYPES[type] || type;
@@ -17,7 +19,7 @@ const ONEModelUI = (() => {
       const h="#/doc/"+src.document+(src.section?"/"+encodeURIComponent(src.section):"");
       return '<a class="om-source" href="'+e(h)+'">'+e(text)+': '+e(src.document)+(src.revision?' · Rev '+e(src.revision):'')+(src.block!==undefined?' · block '+(src.block+1):'')+(src.row!==undefined?' · row '+src.row:'')+' ↗</a>';
     }
-    if(src.kind==="process") return '<a class="om-source" href="#/process/'+e(src.process)+(src.step?'/'+e(src.step):'')+'">'+e(text)+': '+e(src.process)+(src.step?' / '+e(src.step):'')+' ↗</a>';
+    if(src.kind==="process") return '<a class="om-source" href="#/process/'+e(src.process)+(src.step?'/'+e(src.step):'')+'">'+e(text)+': '+e(src.process)+(src.step?' / '+e(src.step):'')+(src.field==='flows'?' · transfer '+(src.index+1):'')+' ↗</a>';
     if(src.kind==="news") return '<a class="om-source" href="#/news/'+e(src.key)+'">'+e(text)+': news ↗</a>';
     return '<span class="om-source">'+e(text)+': '+e(src.register || "ONE protocol")+(src.key?' · '+e(src.key):'')+'</span>';
   }
@@ -45,7 +47,7 @@ const ONEModelUI = (() => {
       '<p class="om-caption">Generated from the original blocks below. Select an activity or role to inspect its source.</p></div></details>';
   }
   function controlCard(c) {
-    return '<a class="om-control" '+attrs(c.id)+'><div><b>'+e(c.key)+'</b><span class="om-status">'+e(c.data.health||"Not stated")+'</span></div><span>'+e(c.label)+'</span><small>'+e(c.data.position||"Position not stated")+' · '+e(c.data.owner||"Owner not stated")+'</small></a>';
+    return '<a class="om-control" '+attrs(c.id)+'><div><b>'+ill.icon("control",24)+e(c.key)+'</b><span class="om-status">'+e(c.data.health||"Not stated")+'</span></div><span>'+e(c.label)+'</span><small>'+e(c.data.position||"Position not stated")+' · '+e(c.data.owner||"Owner not stated")+'</small></a>';
   }
   function riskDiagram(v) {
     const r=v.risk.data;
@@ -55,8 +57,8 @@ const ONEModelUI = (() => {
   function processProjection(n) {
     const p=n.data;
     return '<section class="om-panel"><div class="om-header"><div><h2>Existing process definition</h2><p>'+e(p.summary||"")+'</p></div><a class="btn small primary" href="#/process/'+e(p.id)+'">Open process map →</a></div>'+
-      (p.stages?.length?'<div class="om-stages">'+p.stages.map(s=>'<div class="om-stage"><h3>'+e(s.name)+'</h3><p>'+e(s.summary||"")+'</p><div>'+s.steps.map(id=>{const st=node("step:"+p.id+"/"+id);return st?'<a '+attrs(st.id)+'><b>'+e(id)+'</b> '+e(st.label)+'</a>':""}).join("")+'</div></div>').join("")+'</div>':'')+
-      '<div class="om-caption">Stages are grouped as defined in the process file. Branches, loops and decisions are represented in the original process map and step relationships.</div></section>';
+      (p.stages?.length?'<div class="om-stages">'+p.stages.map(s=>'<div class="om-stage"><h3>'+ico(s.icon||'mo.process',24,{tip:false})+e(s.name)+'</h3><p>'+e(s.summary||"")+'</p><div>'+s.steps.map(id=>{const st=node("step:"+p.id+"/"+id);return st?'<a '+attrs(st.id)+'><b>'+e(id)+'</b> '+e(st.label)+'</a>':""}).join("")+'</div></div>').join("")+'</div>':'')+
+      '<div class="om-caption">Stages are grouped as defined in the process file. Branches, loops and decisions are represented in the original process map and step relationships.</div></section>'+ill.transferPanel(illustrations.transferView(get(),p.id));
   }
   function statementGroups(v) {
     const m=get(), groups=new Map();
@@ -108,28 +110,29 @@ const ONEModelUI = (() => {
     const json=JSON.stringify({schema:"ONE-OM/1",pack:D.pack?.id||D.defaultPack,built:D.built,focus:n.id,nodes:[...ids].map(id=>m.nodes.get(id)),relationships:rel},null,2);
     const a=document.createElement("a"), u=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.href=u;a.download="ONE-model-"+n.key.replace(/[^a-zA-Z0-9-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
   }
-  const categories=["document","process","step","risk","control","role","duty","system","asset","sce","objective","kpi","artefact","application","requirement","responsibility","approval","record","control_statement","activity","section","event","action","change","improvement","opportunity","news","function","site","person"];
   function explore(id) {
     const m=get(), chosen=m.nodes.get(id);
     const focus=chosen || m.nodes.get("process:ACE-AIM-PRS-001") || m.nodes.values().next().value;
     if(!focus)return go404();
-    const stats=[["Documents",m.count.document||0],["Processes",m.count.process||0],["Business objects",m.nodes.size],["Relationships",m.edges.length]];
-    page(null,head("Operating model","Explore how ONE's documents, business activity, roles, risk and operational records connect.")+
-      '<div class="om-metrics om-main-metrics">'+stats.map(([l,n])=>'<div><strong>'+nfmt(n)+'</strong><span>'+l+'</span></div>').join("")+'</div><section class="om-panel om-picker"><div><h2>Find a business object</h2><div class="om-filters"><label>Object type<select id="om-types">'+categories.filter(t=>m.count[t]).map(t=>'<option value="'+t+'" '+(t===focus.type?'selected':'')+'>'+e(label(t))+' ('+nfmt(m.count[t])+')</option>').join("")+'</select></label><label>Search by name or ID<input id="om-search" type="search" placeholder="e.g. Management of Change" autocomplete="off"></label></div><div class="om-results" id="om-results"></div></div><div class="om-start"><h3>Explore worked examples</h3>'+[
+    const stats=[["Documents",m.count.document||0],["Processes",m.count.process||0],["Declared transfers",[...m.transfers.values()].reduce((n,t)=>n+t.length,0)],["Risks",m.count.risk||0]];
+    page(null,head("ODNA — Operations Map","See how work, information, resources, risk and operational records connect.")+
+      '<section class="om-panel odna-study-entry"><div><h2>Investigate an operational problem</h2><p>Start with a question about waiting, then explore the work, resources, risk, records and improvement through ODNA.</p></div><a class="btn primary" href="#/odna-investigate">Start investigation →</a></section><div class="om-metrics om-main-metrics">'+stats.map(([l,n])=>'<div><strong>'+nfmt(n)+'</strong><span>'+l+'</span></div>').join("")+'</div><section class="om-panel om-picker"><div><h2>Find an operational element</h2><div class="om-filters"><label>Element type<select id="om-types">'+D.odnaTypes.families.map(f=>'<optgroup label="'+e(f.label)+'">'+f.types.map(x=>x.id).filter(t=>m.count[t]).map(t=>'<option value="'+t+'" '+(t===focus.type?'selected':'')+'>'+e(label(t))+' ('+nfmt(m.count[t])+')</option>').join("")+'</optgroup>').join("")+'</select></label><label>Search by name or ID<input id="om-search" type="search" placeholder="e.g. Management of Change" autocomplete="off"></label></div><div class="om-results" id="om-results"></div></div><div class="om-start"><h3>Explore worked examples</h3>'+[
         ["document:ACE-MOC-PRC-001","MOC · numbered procedures"],["document:ACE-AIM-PRA-001","Asset integrity · roles and frequencies"],["process:ACE-AIM-PRS-001","Inspection · process and artefacts"],["risk:R-PAP-01","Pipeline · risk and controls"],["duty:AA","Area Authority · linked responsibilities"]
       ].filter(([id])=>m.nodes.has(id)).map(([id,l])=>'<a '+attrs(id)+'>'+l+' →</a>').join("")+'</div></section>'+
       '<div class="om-selected"><span>FOCUS</span><b>'+e(label(focus.type))+'</b><h2>'+e(focus.label)+'</h2>'+sourceLink(focus.source)+'</div>'+
-      (focus.type==="document"?documentProjection(focus):focus.type==="risk"?riskDiagram(m.riskView(focus.key)):focus.type==="process"?processProjection(focus):"")+
-      relationProjection(focus)+'<p class="om-caption">This is a read-only projection of the selected company reality and published sources. Missing links are not automatically deficiencies. Extracted activities are not a newly approved workflow.</p>');
+      (focus.type==="document"?documentProjection(focus):focus.type==="risk"?riskDiagram(m.riskView(focus.key)):focus.type==="process"?processProjection(focus):focus.type==="step"?ill.activityPanel(illustrations.activityView(m,focus.id)):"")+
+      ((focus.type==='process'||focus.type==='step')?'<div class="om-jumps"><a class="btn primary" href="#/odna-investigate/'+e(focus.key)+'">Investigate waiting and improvement →</a></div>':'')+relationProjection(focus)+'<p class="om-caption">This is a read-only projection of the selected company reality and published sources. Missing links are not automatically deficiencies. Extracted activities are not a newly approved workflow.</p>');
     const select=$("#om-types"),search=$("#om-search"),results=$("#om-results"); let limit=12;
     function draw() {
       const type=select.value, q=OM.normalize(search.value);
       const all=[...m.nodes.values()].filter(n=>n.type===type&&(!q||OM.normalize(n.label+" "+n.key).includes(q))).sort((a,b)=>a.label.localeCompare(b.label));
-      results.innerHTML=all.slice(0,limit).map(n=>'<a class="om-result '+(n.id===focus.id?'selected':'')+'" '+attrs(n.id)+'><span>'+e(n.label)+'</span>'+(idLabel(n)?'<small>'+e(idLabel(n))+'</small>':'')+'</a>').join("")+(all.length>limit?'<button class="btn small" id="om-more-results">Show more ('+all.length+' matches)</button>':"")+(all.length===0?'<p class="om-empty">No objects match.</p>':"");
+      results.innerHTML=all.slice(0,limit).map(n=>'<a class="om-result '+(n.id===focus.id?'selected':'')+'" '+attrs(n.id)+'><span>'+e(n.label)+'</span>'+(idLabel(n)?'<small>'+e(idLabel(n))+'</small>':'')+'</a>').join("")+(all.length>limit?'<button class="btn small" id="om-more-results">Show more ('+all.length+' matches)</button>':"")+(all.length===0?'<p class="om-empty">No elements match.</p>':"");
       const more=$("#om-more-results");if(more)more.onclick=()=>{limit+=24;draw();};
     }
     select.onchange=search.oninput=()=>{limit=12;draw();};draw();$("#om-export").onclick=()=>download(focus);
+    const transferFilter=$("#odna-transfer-filter");
+    if(transferFilter)transferFilter.onchange=()=>{$("#odna-transfer-body").innerHTML=ill.transferRows(illustrations.transferView(m,focus.key,transferFilter.value));};
   }
   route(/^\/operating-model(?:\/(.+))?$/,explore);
-  return {documentHeader,sectionFigures,riskDiagram,get,explore};
+  return {documentHeader,sectionFigures,riskDiagram,get,explore,sourceLink};
 })();
