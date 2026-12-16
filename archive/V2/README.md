@@ -25,6 +25,7 @@ This folder is the historical record and working development brief for V2. It is
 | [05 — Operating Model pilot baseline](05_Operating_Model_Pilot_Baseline.md) | Archived snapshot of the initial technical standard at PR #27; historical, not authoritative |
 | [06 — ODNA language and DNA analogy](06_ODNA_Language_and_DNA_Analogy.md) | Product proposition, customer-facing vocabulary and proposed sourced operational statement grammar |
 | [07 — ODNA illustration framework implementation](07_ODNA_Illustration_Framework_Implementation.md) | v1.1 illustration standard, shared visual grammar, transfer and activity views, verification and next steps |
+| [08 — ODNA investigation pilot and test guide](08_ODNA_Investigation_Pilot.md) | Six type families, evidence-driven investigation, ACE example, reusable test steps and limitations |
 
 The active technical rules remain in [standards/operating-model/](../../standards/operating-model/), [protocol/](../../protocol/), [standards/icons/](../../standards/icons/), [standards/illustrations/](../../standards/illustrations/), [standards/data/](../../standards/data/) and [standards/process-data/](../../standards/process-data/).
 

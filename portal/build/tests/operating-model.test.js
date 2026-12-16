@@ -89,3 +89,51 @@ if(process.argv.includes("--ace-baseline")) {
   assert(R.activityPanel(step).includes("Deferral record with expiry"));
 }
 console.log("ODNA illustration tests passed:",[...m.transfers.values()].flat().length,"declared transfers.");
+
+// ODNA problem-led investigation: complete taxonomy, strict joined timing, scope, typed context.
+const Study=require("../../src/odna-investigation");
+const types=require("../../../standards/operating-model/odna-types.json");
+const allTypes=types.families.flatMap(x=>x.types.map(t=>t.id));
+assert.deepEqual([...allTypes].sort(),Object.keys(require("../../src/operating-model").TYPES).sort());
+for(const f of types.families){assert(registry[f.icon]);assert(f.question);assert(f.types.every(t=>t.features));}
+assert.deepEqual(D.odnaTypes,types);
+assert.equal(Study.stamp("2026-02-30 08:00"),null);assert.equal(Study.stamp(""),null);
+assert.equal(Study.stamp("2026-10-11 08:00")-Study.stamp("2026-10-10 08:00"),86400000);
+const testData={processes:[{id:"P",title:"Test process",ledger:"PLOG",revision:"02",steps:[{id:"A",name:"Work A",type:"task"},{id:"B",name:"Work B",type:"task"},{id:"END",name:"End",type:"end"}],flows:[{from:"A",to:"B",type:"information",carries:"Report"}]}],
+  registers:{"PLOG_cases":[{case_id:"C1",process_id:"P",revision:"02",site:"A",opened:"2026-01-01 00:00"},{case_id:"C2",process_id:"P",revision:"01",site:"B",opened:"2025-01-01 00:00"},{case_id:"DUP",process_id:"P"},{case_id:"DUP",process_id:"P"}],
+  "PLOG_events":[{case_id:"C1",step_id:"A",arrived:"2026-01-01 00:00",started:"2026-01-01 04:00",finished:"2026-01-01 06:00",wait_reason:"transport"},{case_id:"C1",step_id:"A",arrived:"2026-01-02 00:00",started:"2026-01-02 02:00",finished:"2026-01-02 03:00"},{case_id:"C1",step_id:"A",arrived:"2026-01-02 04:00",started:"2026-01-02 02:00"},{case_id:"C1",step_id:"B",arrived:"2026-01-01 06:00",started:"",finished:""},{case_id:"C2",step_id:"A",arrived:"2025-01-01 00:00",started:"2025-01-01 20:00"},{case_id:"UNKNOWN",step_id:"A",arrived:"2026-01-01 00:00",started:"2026-01-01 23:00"},{case_id:"DUP",step_id:"A",arrived:"2026-01-01 00:00",started:"2026-01-01 23:00"}],
+  "CI-REG-001":[{ci_id:"CI-1",title:"Test improvement",process_id:"P",step_id:"A"},{ci_id:"CI-2",title:"Different step",process_id:"P",step_id:"B"}]}};
+const testModel=build(testData);
+const measured=Study.analyse(testModel,testData,"P",{revision:"02",site:"A",year:"2026"}),ma=measured.rows.find(x=>x.step.id==="A");
+assert.equal(measured.caseCount,1);assert.equal(ma.visits,3);assert.equal(ma.validWait,2);assert.equal(ma.validWork,2);assert.equal(ma.medianWait,3);assert.equal(ma.medianWork,1.5);assert.equal(ma.totalWait,6);
+assert.deepEqual(ma.reasons.map(x=>[x.reason,x.hours]),[["transport",4],["Not recorded",2]]);
+assert.equal(measured.ranked.length,1);assert.equal(measured.rows.length,2);assert.equal(Study.analyse(testModel,testData,"P",{site:"unknown"}).ranked.length,0);
+assert.equal(Study.analyse(testModel,testData,"P").caseCount,2);
+const testContext=Study.context(testModel,I,"P","A");
+assert.equal(testContext.transfers.total,1);assert.deepEqual(testContext.improvements.map(x=>x.node.key),["CI-1"]);
+for(const p of D.processes){const result=Study.analyse(m,D,p.id);assert(result);assert.equal(result.rows.length,p.steps.filter(x=>!["start","end"].includes(x.type)).length);for(const s of result.ranked){assert(s.validWait<=s.visits);assert(s.medianWait>=0);assert(s.reasons.reduce((a,r)=>a+r.visits,0)===s.validWait);assert(Math.abs(s.reasons.reduce((a,r)=>a+r.hours,0)-s.totalWait)<0.01);assert(Study.context(m,I,p.id,s.step.id));}}
+if(process.argv.includes("--ace-baseline")){
+ const v=Study.analyse(m,D,"ACE-AIM-PRS-001",{revision:"02"}),s=v.rows.find(r=>r.step.id==="S06"),c=Study.context(m,I,v.process.id,"S06");
+ assert.equal(v.caseCount,204);assert.equal(v.ranked[0].step.id,"S06");assert.equal(s.validWait,199);
+ assert(Math.abs(s.medianWait-261.28333333333336)<0.00001);assert(s.reasons[0].reason==="batch");assert(c.transfers.total===3);assert(c.improvements.some(x=>x.node.key==="CI-2024-001"));
+}
+console.log("ODNA investigation tests passed:",types.families.length,"families,",allTypes.length,"element types,",D.processes.length,"processes.");
+
+// Render the investigation routes in a minimal DOM harness; full visual QA is separate.
+const vm=require("node:vm"),fs=require("node:fs"),path=require("node:path");
+const elements=new Map(),routes=[];
+const $test=selector=>{if(!elements.has(selector))elements.set(selector,{innerHTML:"",value:"",focus(){}});return elements.get(selector);};
+const ctx=vm.createContext({D,esc:x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),$:$test,ico:k=>'<span data-icon="'+k+'"></span>',route:(r,f)=>routes.push([r,f]),head:(h,p)=>h+p,page:(_,html)=>{$test("#page").innerHTML=html;},go404:()=>{throw Error("Unexpected 404");},document:{querySelectorAll:()=>[]},console,URL,Blob,setTimeout});
+ctx.window=ctx;
+for(const f of ["operating-model.js","odna-illustrations.js","odna-investigation.js","operating-model-ui.js","odna-investigation-ui.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname,"../../src",f),"utf8"),ctx,{filename:f});
+const investigate=routes.find(([r])=>r.test("/odna-investigate"))[1];
+if(process.argv.includes("--ace-baseline")){
+ investigate();const h=$test("#odna-study").innerHTML;
+ for(const text of ["10.9 days","94.9%","199 / 199","NDT crew by helicopter","NDT equipment by supply boat","CI-2024-001","ODNA types and features","Preceding activities","Following activities","simulated"])assert(h.includes(text),text);
+ $test("#odna-study-site").onchange({target:{value:"PAP"}});assert($test("#odna-study").innerHTML.includes('value="PAP" selected'));
+ $test("#odna-study-process").onchange({target:{value:"ACE-MOC-PRS-001"}});assert($test("#odna-study").innerHTML.includes('value="ACE-MOC-PRS-001" selected'));
+}
+for(const p of D.processes.filter(p=>p.steps.some(s=>!["start","end"].includes(s.type)))){
+ investigate(p.id);const h=$test("#odna-study").innerHTML;assert(h.includes("Locate the waiting"));assert(h.includes("Learn and decide what to improve"));
+}
+console.log("ODNA investigation render smoke tests passed.");

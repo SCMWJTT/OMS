@@ -37,3 +37,8 @@ ODNA is the proposed missing connection between prescribed operational knowledge
 ## 16 December 2026 — ODNA illustration framework implementation
 
 Implemented the common ODNA visual grammar in the existing Illustration Standard v1.1 and theme, aligned registry use, extended the semantic model to include all declared process transfers (78 in the current ACE definitions), and integrated reusable activity context and transfer maps. The portal route is labelled ODNA Operations Map in this review branch. See [07](07_ODNA_Illustration_Framework_Implementation.md) for changes, build/test results and remaining limitations. No process definitions, controlled Word documents, or publication requirements changed. Full visual browser verification and deployment are pending.
+
+
+## 16 December 2026 — ODNA problem-led investigation pilot
+
+Added machine-readable `ONE-ODNA-TYPES/1` (six families, all current graph types and their relevant features) and a generic investigation in the ODNA Operations Map. It joins the existing process case/event evidence, ranks median waiting, distinguishes reported reason from causal proof, reuses activity/transfer maps, separates step control links from process-level risks, and exposes explicitly targeted CI and MOC. Default example: inspection mobilisation. Any mapped process, step, site, case opening year and revision can be selected. See [08](08_ODNA_Investigation_Pilot.md). No controlled documents, source ledgers, mandatory schema or publication gateway changed.

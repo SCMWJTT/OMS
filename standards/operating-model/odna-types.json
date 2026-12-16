@@ -1,0 +1,205 @@
+{
+  "schema": "ONE-ODNA-TYPES/1",
+  "families": [
+    {
+      "id": "work",
+      "label": "Work and decisions",
+      "icon": "mo.process",
+      "question": "Where does work happen, in what order and under which decision?",
+      "types": [
+        {
+          "id": "process",
+          "features": "Purpose, owner, stages, objectives, workflow, case ledger"
+        },
+        {
+          "id": "step",
+          "features": "Role, inputs, outputs, branches, controls, systems, target"
+        },
+        {
+          "id": "activity",
+          "features": "Document wording, actor if stated, source locator"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "label": "People, assets and resources",
+      "icon": "res.people",
+      "question": "Who performs work, what moves and what capacity or equipment enables it?",
+      "types": [
+        {
+          "id": "role",
+          "features": "Title, function, reporting line, site"
+        },
+        {
+          "id": "duty",
+          "features": "Accountability, job roles, defining documents"
+        },
+        {
+          "id": "person",
+          "features": "Job role, site, status"
+        },
+        {
+          "id": "function",
+          "features": "Function code and name"
+        },
+        {
+          "id": "site",
+          "features": "Site identity, location details when recorded"
+        },
+        {
+          "id": "asset",
+          "features": "Asset ID, tag, site, owner, recorded condition"
+        },
+        {
+          "id": "sce",
+          "features": "Safety critical element, linked asset and performance standard"
+        }
+      ]
+    },
+    {
+      "id": "information",
+      "label": "Information and systems",
+      "icon": "doc.generic",
+      "question": "What information is required, created, approved or handed over?",
+      "types": [
+        {
+          "id": "document",
+          "features": "Document ID, revision, owner, status"
+        },
+        {
+          "id": "section",
+          "features": "Document revision, section locator, tags"
+        },
+        {
+          "id": "artefact",
+          "features": "Record or artefact ID, system, creating/reading/updating steps"
+        },
+        {
+          "id": "application",
+          "features": "System name and explicit usage"
+        },
+        {
+          "id": "system",
+          "features": "Management-system code and name"
+        },
+        {
+          "id": "record",
+          "features": "Source-defined record requirement"
+        },
+        {
+          "id": "news",
+          "features": "Dated story, explicit references"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Risk and governance",
+      "icon": "mo.control",
+      "question": "Which requirements, decisions and safeguards constrain the activity?",
+      "types": [
+        {
+          "id": "risk",
+          "features": "Hazard, threats, consequences, rating, controls, affected site"
+        },
+        {
+          "id": "control",
+          "features": "Statement, owner, position, health, documented reference"
+        },
+        {
+          "id": "requirement",
+          "features": "Prescribed statement and source"
+        },
+        {
+          "id": "responsibility",
+          "features": "Prescribed duty and named actor when resolved"
+        },
+        {
+          "id": "approval",
+          "features": "Prescribed approval text and named authority when resolved"
+        },
+        {
+          "id": "control_statement",
+          "features": "Styled control text and cited control IDs"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "label": "Performance and value",
+      "icon": "res.time",
+      "question": "What is the objective, how long does work wait or take, and how is success measured?",
+      "types": [
+        {
+          "id": "objective",
+          "features": "Objective, owner, measure, target/period when provided"
+        },
+        {
+          "id": "kpi",
+          "features": "Definition, unit, target, reporting period"
+        },
+        {
+          "id": "opportunity",
+          "features": "Description, owner and expected benefit when recorded"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": "Events and improvement",
+      "icon": "mo.improvement",
+      "question": "What was reported, changed or improved, and how can we verify the result?",
+      "types": [
+        {
+          "id": "event",
+          "features": "Event ID, date, site, recorded consequences, linked controls"
+        },
+        {
+          "id": "action",
+          "features": "Action, owner, due/closed date, result"
+        },
+        {
+          "id": "change",
+          "features": "MOC ID, affected documents, status, linked event"
+        },
+        {
+          "id": "improvement",
+          "features": "CI ID, target process/step, method, status, measure, baseline, target, recorded actual, verification and MOC"
+        }
+      ]
+    }
+  ],
+  "projectedFeatures": [
+    {
+      "id": "stage",
+      "family": "work",
+      "features": "Defined step grouping; not a new master element"
+    },
+    {
+      "id": "inputs_outputs",
+      "family": "work",
+      "features": "Source wording and direction; IDs only where declared"
+    },
+    {
+      "id": "transfer",
+      "family": "resources",
+      "features": "Exact source/destination, information/people/material payload; quantity, unit, time or cost only where sourced; financial and utility categories reserved"
+    },
+    {
+      "id": "execution",
+      "family": "value",
+      "features": "Case ID, step ID, revision, site, timestamps, wait/rework reason; distinguish simulated and operational records"
+    },
+    {
+      "id": "measurement",
+      "family": "value",
+      "features": "Measure, unit, scope, period, denominator, coverage and source; not a new register"
+    },
+    {
+      "id": "learning",
+      "family": "feedback",
+      "features": "Linked finding, proposed change and verified result; distinguish recommendation from fact"
+    }
+  ]
+}

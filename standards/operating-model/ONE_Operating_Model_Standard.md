@@ -1,4 +1,4 @@
-# ONE Operating Model (ODNA) — semantic projection standard (pilot, v0.2)
+# ONE Operating Model (ODNA) — semantic projection standard (pilot, v0.3)
 
 ## Design principle
 
@@ -6,15 +6,20 @@
 
 The purpose is to answer: what work is prescribed; who owns, performs or approves it; what risks and controls affect it; what information flows; what outcomes are intended; and what happened in the operation.
 
-## Object vocabulary
+## ODNA operational element types (v0.3)
 
-| Family | Implemented types | Further types to model (not yet extracted) |
+The machine-readable [ODNA type catalogue](odna-types.json) (`ONE-ODNA-TYPES/1`) is the shared vocabulary for the Operations Map and problem investigation. It groups every existing graph type into six customer-facing families. The IDs of existing graph types and their relationship meanings are unchanged.
+
+| Family | Existing types | Why select them for an operational question? |
 |---|---|---|
-| Governance | document, section, requirement, responsibility, approval, record requirement, control statement, objective, management system | individual policy commitments, regulatory/legal obligation, external standard, decision right, exception, applicability rule |
-| Work | process, modelled process step, document activity, process artefact, application | capability, business service, task template, handoff, resource, stakeholder, input/output contract, service-level agreement |
-| Organisation | job role, OMS duty, person, function, site | external party, team, accountable/consulted/informed assignment, competency, qualification |
-| Risk and integrity | risk, control, asset, safety-critical element | hazard, threat, consequence and barrier pathway as separately identified entities; risk acceptance, verification/test |
-| Performance and change | KPI, event, action, change, improvement, opportunity, news | process case and occurrence, observation, measurement, learning record, audit finding, evidence artefact, benefit, lesson |
+| Work and decisions | process, step, document activity | Locate the activity and explicit workflow, trigger, decisions, inputs and outputs. |
+| People, assets and resources | role, duty, person, function, site, asset, safety-critical element | Identify who executes or enables work, where, and the resources/physical movement involved. |
+| Information and systems | document, section, record requirement, artefact, application, management system, news | Locate the instruction, information inputs, records, system and handovers. |
+| Risk and governance | risk, control, requirement, responsibility, approval, control statement | Identify related safeguards and approvals without implying compliance or causation. |
+| Performance and value | objective, KPI, opportunity | Relate work to intended outcomes; use sourced measurements with unit, cohort, date, denominator and basis. |
+| Events and improvement | event, action, change, improvement | Trace findings and relevant changes; distinguish reported results from verified and independently computed outcomes. |
+
+The catalogue additionally describes projected features (stages, inputs/outputs, transfers, execution, measurement, learning). These do not create duplicate graph nodes or registers. Every feature retains an explicit source path; unknown values remain unknown. A material transfer is not a workflow sequence; costs, utility quantities and value allocation remain reserved until declared and supported. Candidate future types include capability, contractor, stakeholder, competency, durable instruction and evidence IDs, explicit barrier pathway, benefit, lesson and audit finding. Introduce them only when source evidence and operational use justify them.
 
 Object types are different from relationship types. Verbs express typed relationships (e.g. *contains step*, *named actor*, *relies on section*, *implements listed control*, *creates*, *reads*, *updates*, *tested control*, *failed control*, *targets step*). Descriptive semantic labels are intentionally conservative: a document reference is not proof of compliance, a role mentioned in prose is not an assignment, a register association is not a validated cause, and an event is not a risk.
 
@@ -68,3 +73,16 @@ The reusable activity view reads the declared inputs, outputs, lane, listed cont
 6. Next schema development: propose durable statement IDs (e.g. a content-control tag) with uniqueness and revision rules; a governed process-transition table; canonical stakeholder/application/artefact IDs; explicit threat/control/consequence links; competency, learning and event-evidence contracts. Pilot on real source documents before making any mandatory or changing the gateway/template.
 
 The model is intentionally partial and can expand without rewriting existing documents or losing provenance.
+
+
+## Problem-led investigation (V2 pilot)
+
+Open the Operations Map and choose **Start investigation** (`#/odna-investigate`). A single reusable question — “Where is work waiting and what should we investigate?” — can be applied to any existing ONE-PRS/2 process. Select process, activity, site, case opening year and case revision. The default revision is the current model revision if present; otherwise the user sees all revisions. The activity diagram always displays the current model and flags historical scope.
+
+1. Join the existing `<ledger>_cases` and `<ledger>_events` on an unambiguous case ID within the named process. Exclude unmatched/ambiguous cases and start/end markers. Keep repeated visits. Do not infer an event-to-asset link except from its joined case.
+2. For each step, valid ordered arrival/start timestamps provide wait hours; valid ordered start/finish timestamps provide active hours. Report median, timed-visit count and total waiting visit-hours. Missing/invalid dates and unstarted waits are excluded, not treated as zero. Plant-local timestamps are compared as wall-clock time, without assuming timezone. Cases are selected by opening year; event arrival range is separately shown. Do not compare summed wait-hours to elapsed process lead time or convert them to profit without an explicit allocation model.
+3. Rank step medians for the cohort without asserting a bottleneck cause. Partition measured waiting by logged reason (retain missing reason) and compare by recorded site. Show longest timed visits by case ID for examination. Reason codes are reported observations, not causal proof.
+4. Reuse the Illustration Standard activity context and exact incident transfers. Expose risk paths via the explicit control register links; distinguish process-level risks. Include objectives and exact step-targeted CI records, their status, baseline/target/reported actual, verification date and linked MOC. Do not equate CI-register values with the presently selected cohort.
+5. Propose a next *investigation*, not an approved action. Re-run the same map after authorized changes for comparable periods and scopes, considering control assurance and operational outcomes, not speed alone.
+
+This read-only pilot uses the existing case ledger as its evidence source; it is not a generic root-cause engine, automatic diagnosis, new approval process or live plant monitoring. Simulated packs are prominently labelled. No controlled Word file or process definition needs to be revised for this feature.
