@@ -302,6 +302,7 @@ route(/^\/process\/(ACE-[A-Z]{3}-PRS-\d{3})(?:\/(S\d\d))?$/, (pid, sel) => {
   page(els, head(`${ico("mo.process", 34)} ${esc(m.title)}`, esc(m.summary || ""), `<a href="#/process">Processes</a> / ${esc(m.apqc?.l1 || "")} / ${esc(m.apqc?.l2 || "")}`,
     `<div class="ownerbox"><div class="small muted">Process owner</div><div>${owner ? personLink(owner.person, owner.name) : esc(m.owner)}</div><div class="small">${owner?.role ? roleLink(owner.role, owner.title) : ""}</div>
      <div class="small muted" style="margin-top:6px">${esc(m.function)} · ${esc(m.id)} Rev ${esc(m.revision)} · maturity ${esc(reg.maturity || "–")}</div><div class="chips" style="margin-top:6px">${(m.oms_tags || []).map((t) => elIconTag(t)).join("")}</div></div>`) + `
+  <div class="om-risk-jump"><a class="btn" href="#/operating-model/process%3A${esc(pid)}">Explore connected business objects →</a></div>
   <div class="thread panel">
     <div class="tcol"><h4>${ico("oms.element.1", 20, { tip: "Values" })} Values</h4>${vals.map(valueChip).join("") || `<span class="muted small">–</span>`}</div><div class="tarrow">→</div>
     <div class="tcol"><h4>${ico("doc.POL", 20)} Policy commitments</h4>${commits.map((c) => `<div class="small">${commitLink(c.ref)}</div>`).join("")}</div><div class="tarrow">→</div>

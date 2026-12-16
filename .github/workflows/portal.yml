@@ -4,7 +4,7 @@ name: Build and publish the ONE portal
 on:
   push:
     branches: [main]
-    paths: ["finals/**", "manuals/**", "packs/**", "one.config.json", "company/**", "processes/**", "protocol/**", "portal/src/**", "portal/build/**"]
+    paths: ["finals/**", "manuals/**", "packs/**", "one.config.json", "company/**", "processes/**", "protocol/**", "standards/**", "portal/src/**", "portal/build/**"]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,8 @@ jobs:
         run: node protocol/engine/cli.js . finals manuals
       - name: Build the portal from the repository
         run: node portal/build/build.js .
+      - name: Test semantic operating model
+        run: node portal/build/tests/operating-model.test.js
       - name: Add the custom domain
         run: echo "oms.cynmark.app" > portal/dist/CNAME
       - uses: actions/upload-pages-artifact@v3
