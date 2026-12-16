@@ -32,3 +32,8 @@ No approved Word revisions were modified. No new mandatory document gateway was 
 ## 16 December 2026 — ODNA product language proposal
 
 ODNA is the proposed missing connection between prescribed operational knowledge and real operational execution. Record the generic DNA analogy and a proposed controlled vocabulary of operational elements, connections, instructions, pathways, evidence, outcomes and reusable patterns in [06](06_ODNA_Language_and_DNA_Analogy.md). Define sourced operational statements with typed verbs and context; do not force customers to learn graph notation. This is a proposal, with no change to active standards or the published site.
+
+
+## 16 December 2026 — ODNA illustration framework implementation
+
+Implemented the common ODNA visual grammar in the existing Illustration Standard v1.1 and theme, aligned registry use, extended the semantic model to include all declared process transfers (78 in the current ACE definitions), and integrated reusable activity context and transfer maps. The portal route is labelled ODNA Operations Map in this review branch. See [07](07_ODNA_Illustration_Framework_Implementation.md) for changes, build/test results and remaining limitations. No process definitions, controlled Word documents, or publication requirements changed. Full visual browser verification and deployment are pending.

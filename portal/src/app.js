@@ -125,7 +125,7 @@ const spark = (pts, col = "#0B5563", W = 240, H = 46) => {
 const NAV = [
   ["#/", "OMS wheel"], ["#/library", "Library", DOCS.length], ["#/review", "Comments and edits", ""], ["sep"],
   ["#/barriers", "Barriers"], ["#/risk", "Risks", RISKS.length], ["#/controls", "Controls", CTLS.length], ["sep"],
-  ["#/operating-model", "Operating model"], ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
+  ["#/operating-model", "ODNA Operations Map"], ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
   ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/scenarios", "Company realities", PACKS.length || ""], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
 ];
 $("#nav").innerHTML = NAV.map(([h, l, c]) => h === "sep" ? `<li class="sep" aria-hidden="true"></li>` : h === "head" ? `<li class="navhead">${l}</li>` : `<li><a href="${h}">${l}<span class="count" ${h === "#/review" ? 'id="navNotes"' : ""}>${c ?? ""}</span></a></li>`).join("");

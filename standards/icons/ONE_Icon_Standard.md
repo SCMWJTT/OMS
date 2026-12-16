@@ -89,6 +89,12 @@ Energy work needs pictures the free sets do not have. Keys marked *custom wanted
 - New family: add it to `FAMILIES` with its shape and colour rule; it needs a shape already in section 2, or an update to this standard.
 - Room for sister standards sits beside this folder in `standards/` (for example diagrams, charts, colour), each with its own folder.
 
+## 9A ODNA map usage
+
+ODNA uses this registry as the common vocabulary of recognisable visual symbols. The [Illustration Standard](../illustrations/ONE_Illustration_Standard.md) defines the activity and transfer grammar; its shared theme references existing keys (`odna.nodeIcons`, `odna.connections`). A registered icon keeps its prescribed shape/glyph/badge; the enclosing process card is an activity container, not a new icon family. A declared step's icon takes precedence over the generic activity key.
+
+On focused ODNA operational diagrams, **primary activity and endpoint labels are visible alongside the icon** so work and transfer routes are understandable without hovering. The no-label rule in section 4 still applies to dense icon-only views. Provide labels/legend for transfer or context connectors, use one colour dimension per view, and keep risk/health colours meaningful. Use the existing upstream/downstream, material, personnel, systems, records, risk and control keys. Custom industrial equipment icons remain a separate completion task; fallback symbols must not be interpreted as equipment schematics. Future financial/utility transfer notation is defined in the illustration theme but is only shown when supported by explicit source data.
+
 ## 10 Catalogue
 
 Generated from `one-icons.json` by `build_icons.py`. Do not edit by hand.

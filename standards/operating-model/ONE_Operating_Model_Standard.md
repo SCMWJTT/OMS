@@ -1,4 +1,4 @@
-# ONE Operating Model — semantic projection standard (pilot, v0.1)
+# ONE Operating Model (ODNA) — semantic projection standard (pilot, v0.2)
 
 ## Design principle
 
@@ -49,6 +49,14 @@ Future evaluation may compare these layers with explicit evidence and time windo
 | Registers, organisation and news explicit IDs and owner fields | Searchable typed relationships | Keep original register and record keys, do not infer causality or compliance |
 
 The visualization framework consists of a reusable semantic graph and multiple projections: directional typed relationship explorer, local sequential flow, activity/role table, process stage view and risk pathway. A focused subgraph exports JSON using schema `ONE-OM/1`; the explorer is deliberately not a single unbounded graph.
+
+## ODNA illustrations and declared operational transfers (v0.2)
+
+ODNA (Operations DNA) is the user-facing name for this connected operational knowledge. The [ONE Illustration Standard](../illustrations/ONE_Illustration_Standard.md), shared diagram theme and icon registry define how its elements are presented. The semantic model owns no duplicated master records.
+
+Project the existing ONE-PRS/2 `flows` array into typed transfer relationships, with from/to canonical step or process IDs, original category, carried item text, process ID, source field and array index. Preserve distinct transfers between the same pair. Do not synthesize an artefact ID from a name or equate transfer edges with next/branch edges. Reject unresolved endpoints from diagram generation and report the issue. The model's transfer collection preserves declared rows even if identical relationship edges are deduplicated.
+
+The reusable activity view reads the declared inputs, outputs, lane, listed controls, document references, artefact CRUD, applications, constraints, modelled target and explicit next/branches. These fields describe prescribed context, not actual execution. Use the existing source IDs, retain unresolved listed references explicitly, and leave unknowns unknown. Transfer and activity projections are computationally derived from the same process data and graph as the explorer. Neither the process schema nor the publication gateway changes.
 
 ## Authoring changes: optional pilot, not a new publication gate
 

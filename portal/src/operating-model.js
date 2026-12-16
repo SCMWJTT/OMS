@@ -23,7 +23,7 @@
   const ref = (type,id) => type + ":" + id;
   const idText = x => String(x || "").trim();
   function build(d) {
-    const pending = [], nodes = new Map(), edges = [], edgeKeys = new Set(), views = new Map(), sectionIds = new Map(), issues = [];
+    const transfers = new Map(), pending = [], nodes = new Map(), edges = [], edgeKeys = new Set(), views = new Map(), sectionIds = new Map(), issues = [];
     const reg = d.registers || {}, company = d.company || {}, roles = new Map();
     function add(type, key, label, data, source) {
       if (!key) return null;
@@ -31,10 +31,10 @@
       if (!nodes.has(id)) nodes.set(id,{id,type,key,label:label || key,data:data || {},source});
       return id;
     }
-    function link(from, relation, to, source, detail="") {
+    function link(from, relation, to, source, detail="", meta={}) {
       if (!nodes.has(from) || !nodes.has(to)) return;
       const k = JSON.stringify([from,relation,to,detail]);
-      if (!edgeKeys.has(k)) { edgeKeys.add(k); edges.push({from,relation,to,source,detail}); }
+      if (!edgeKeys.has(k)) { edgeKeys.add(k); edges.push({from,relation,to,source,detail,...meta}); }
     }
     function links(from, relation, type, ids, source) {
       split(ids).forEach(id=>link(from,relation,ref(type,id),source));
@@ -207,6 +207,23 @@
         for(const a of s.systems||[]) link(sid,"uses listed application",ref("application",a),ss);
       }
       for(const a of p.artefacts||[]) {const aid=ref("artefact",p.id+"/"+a.id);link(pid,"uses artefact",aid,ps);if(a.doc)link(aid,"backed by document",ref("document",a.doc),ps);if(a.system)link(aid,"in application",ref("application",a.system),ps);}
+      // A declared transfer is not a next step. Retain its exact endpoints, category, payload,
+      // and process field/index. Do not merge payload names into canonical artefact IDs.
+      const endpoint = raw => {
+        const local=ref("step",p.id+"/"+raw), other=ref("process",raw);
+        return nodes.has(local)?local:nodes.has(other)?other:null;
+      };
+      const tx=[];
+      for(const [index,f] of (p.flows||[]).entries()) {
+        const from=endpoint(f.from),to=endpoint(f.to);
+        const source={...ps,field:"flows",index};
+        if(!from||!to) {issues.push({kind:"Unresolved transfer endpoint",process:p.id,from:f.from,to:f.to,source});continue;}
+        const type=String(f.type||"unknown"), carries=String(f.carries||"");
+        const item={from,to,type,carries,source};
+        tx.push(item);
+        link(from,"declared transfer: "+type,to,source,carries,{transfer:true,transferType:type});
+      }
+      transfers.set(p.id,tx);
     }
     for(const [type,register,key] of registers) for(const x of reg[register]||[]) {
       const id=ref(type,x[key]),src=structured(register,x[key]);
@@ -237,7 +254,7 @@
       const matched=new Set(threats.flatMap(t=>match(t).map(c=>c.id)));
       return {risk:n,threats:threats.map(text=>({text,controls:match(text)})),consequences,controls,unallocated:controls.filter(c=>!matched.has(c.id))};
     }
-    return {nodes,edges,adjacency,views,sectionIds,issues,count,riskView};
+    return {nodes,edges,adjacency,views,sectionIds,issues,count,riskView,transfers};
   }
   return {TYPES,BLOCKS,build,ref,normalize};
 });
