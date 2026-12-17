@@ -125,7 +125,7 @@ const spark = (pts, col = "#0B5563", W = 240, H = 46) => {
 const NAV = [
   ["#/", "OMS wheel"], ["#/library", "Library", DOCS.length], ["#/review", "Comments and edits", ""], ["sep"],
   ["#/barriers", "Barriers"], ["#/risk", "Risks", RISKS.length], ["#/controls", "Controls", CTLS.length], ["sep"],
-  ["#/operating-model", "ODNA Operations Map"], ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
+  ["#/odna-map", "ODNA Operations Map"], ["#/explore", "Requirements", WORK.length], ["#/gaps", "Gaps"], ["#/process", "Processes", (D.processes || []).length + " mapped"], ["#/ci", "Improvement", (REG["CI-REG-001"] || []).filter((c) => !["Closed", "Parked"].includes(c.stage)).length], ["#/performance", "Performance"], ["#/authority", "Technical authority"], ["head", "Company"],
   ["#/news", "News", (D.news || []).filter((n) => n.date <= "2026-11-24").length], ["#/company", "About ACE"], ["#/scenarios", "Company realities", PACKS.length || ""], ["#/model", "The ONE model"], ["#/org", "Organisation"], ["#/roles", "Roles"], ["#/people", "People", (D.people || []).filter((p) => p.st !== "Left").length],
 ];
 $("#nav").innerHTML = NAV.map(([h, l, c]) => h === "sep" ? `<li class="sep" aria-hidden="true"></li>` : h === "head" ? `<li class="navhead">${l}</li>` : `<li><a href="${h}">${l}<span class="count" ${h === "#/review" ? 'id="navNotes"' : ""}>${c ?? ""}</span></a></li>`).join("");
@@ -137,7 +137,7 @@ const timers = []; const stopAll = () => { while (timers.length) clearInterval(t
 function go() {
   const h = decodeURIComponent(location.hash.slice(1) || "/");
   const top = "#" + (h === "/" ? "/" : "/" + h.split("/")[1]);
-  const alias = { "#/wheel": "#/", "#/kpi": "#/performance", "#/kpis": "#/performance", "#/el": "#/", "#/exp": "#/", "#/doc": "#/library", "#/control": "#/controls", "#/site": "#/company", "#/role": "#/roles", "#/duty": "#/roles", "#/person": "#/people", "#/value": "#/process" };
+  const alias = { "#/operating-model": "#/odna-map", "#/odna-investigate": "#/odna-map", "#/wheel": "#/", "#/kpi": "#/performance", "#/kpis": "#/performance", "#/el": "#/", "#/exp": "#/", "#/doc": "#/library", "#/control": "#/controls", "#/site": "#/company", "#/role": "#/roles", "#/duty": "#/roles", "#/person": "#/people", "#/value": "#/process" };
   for (const a of $$("#nav a")) { if (a.getAttribute("href") === (alias[top] || top)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   for (const [re, fn] of ROUTES) { const m = h.match(re); if (m) { stopAll(); $("#main").innerHTML = ""; fn(...m.slice(1)); $("#main").focus({ preventScroll: true }); if (!/^\/doc\/[^/]+\/./.test(h)) window.scrollTo(0, 0); return; } }
   go404();

@@ -1,7 +1,7 @@
 {
   "schema": "ONE-ILL/1",
-  "version": "1.1",
-  "updated": "2026-12-16",
+  "version": "1.2",
+  "updated": "2026-12-17",
   "standard": "standards/illustrations/ONE_Illustration_Standard.md",
   "canvas": {
     "width": 1600,
@@ -199,6 +199,28 @@
         "description": "Issue, action, changed activity and verified outcome"
       }
     },
-    "note": "The registry supplies glyphs/shapes. The theme supplies connector semantics and colours; use only one colour dimension per view. Financial and utility notation are reserved until explicitly supported source data exists."
+    "note": "The registry supplies glyphs/shapes. The theme supplies connector semantics and colours; use only one colour dimension per view. Financial and utility notation are reserved until explicitly supported source data exists.",
+    "familyColors": {
+      "work": "#0B5563",
+      "resources": "#7A4FA0",
+      "information": "#2F7FB8",
+      "risk": "#A64E31",
+      "value": "#96741D",
+      "feedback": "#39815C"
+    },
+    "atlas": {
+      "schema": "ONE-ODNA-ATLAS/1",
+      "views": [
+        "interfaces",
+        "activities",
+        "relationships"
+      ],
+      "layers": [
+        "documented model",
+        "observations"
+      ],
+      "motion": "Illustrative direction of exact declared transfer only. No measured frequency, speed or quantity implied.",
+      "observationFormat": "ONE-ODNA-OBS/1"
+    }
   }
 }

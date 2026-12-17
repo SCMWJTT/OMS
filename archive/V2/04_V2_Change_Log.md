@@ -42,3 +42,8 @@ Implemented the common ODNA visual grammar in the existing Illustration Standard
 ## 16 December 2026 — ODNA problem-led investigation pilot
 
 Added machine-readable `ONE-ODNA-TYPES/1` (six families, all current graph types and their relevant features) and a generic investigation in the ODNA Operations Map. It joins the existing process case/event evidence, ranks median waiting, distinguishes reported reason from causal proof, reuses activity/transfer maps, separates step control links from process-level risks, and exposes explicitly targeted CI and MOC. Default example: inspection mobilisation. Any mapped process, step, site, case opening year and revision can be selected. See [08](08_ODNA_Investigation_Pilot.md). No controlled documents, source ledgers, mandatory schema or publication gateway changed.
+
+
+## 17 December 2026 — ODNA operational atlas
+
+Implemented the documentation-first operational atlas in ONE, with process interfaces, activity pathways, element relationships, perspectives, exact source links, and opt-in transfer motion. Optional numeric observations use the same topology under `ONE-ODNA-OBS/1`, including simulated example values and session-only CSV/XLSX/JSON import/export. The original source explorer and problem investigation remain available. See [09](09_ODNA_Operational_Atlas.md). No controlled Word document, process definition, business register or gateway requirement was changed.
