@@ -1,8 +1,8 @@
 # ONE Illustration Standard
 
-**Version 1.1 · 16 December 2026 · Owner: Information Management Lead (ACE-DOC system)**
+**Version 1.2 · 17 December 2026 · Owner: Information Management Lead (ACE-DOC system)**
 
-How ONE documents carry diagrams, charts, tables and photographs: what goes inside the Word file, what lives beside it, how every figure and table is numbered and captioned, and the visual theme all diagrams share. It applies to every controlled document in `finals/` and `manuals/`, and to every new document written to the ONE Document Standard. Version 1.1 also defines source-driven interactive ODNA operational illustrations in the portal; existing Word rules remain unchanged.
+How ONE documents carry diagrams, charts, tables and photographs: what goes inside the Word file, what lives beside it, how every figure and table is numbered and captioned, and the visual theme all diagrams share. It applies to every controlled document in `finals/` and `manuals/`, and to every new document written to the ONE Document Standard. Versions 1.1–1.2 also define source-driven interactive ODNA operational illustrations in the portal; existing Word rules remain unchanged.
 
 Sister standards: **ONE Icon Standard** (`standards/icons/`, the colour of each OMS element and function), **ONE Data Standard** (`standards/data/`, data behind charts), **ONE Document Standard** (`protocol/`, the publishing rules).
 
@@ -78,6 +78,15 @@ White text on dark fills, ink on light fills (the kit chooses automatically).
 **Inside the figure, never:** a title (the caption is the title), logos, real company names, people's names, page furniture, or text smaller than 22 units.
 
 ## 5A ODNA — the source-driven illustration framework
+
+### 5A.1 Operational atlas (v1.2)
+
+The atlas offers three navigable projections of the same documented topology: **process interfaces** (collapse the exact cross-process transfer endpoints to named processes; retain source step and payload when selected), **activity pathways** (source-defined stage grouping, workflow transitions, branches and explicit transfers), and **element relationships** (focused neighbours grouped by the six ODNA type families, with the exact directed relationship available in the inspector). Select any element or transfer, then refocus or follow the original source. Limit visible nodes; show how many were omitted. A connection-level position is a layout aid, not a causal ranking.
+
+The documented model includes explicit links from controlled documents, process definitions and protocol. An optional reference-register switch adds named risk, control, asset, objective and other reference relationships; operational event/action/change/CI/news instances never create topology in this projection. The map uses family accent colours for node identity, existing connector colours/styles for relationship semantics, and labelled amber observation chips for the separate evidence layer. Lenses select relevant relationships; an empty view means no available explicit connections in scope, not that no such work occurs.
+
+Motion is opt-in and indicates only the direction of a declared information, people, material, utility or financial transfer. It must never be animated on mere governance/context or workflow sequence connections; speed/frequency are illustrative, not observed. Stop motion and respect reduced-motion preferences. No financial or utility arrows are invented where they are not declared. An observation can annotate a node or exact transfer; it cannot insert new topology or imply causality. Display source, basis, unit, period, evidence kind and revision in the inspector. Do not sum or compare unlike measures, or present simulated values as real performance. See the [ODNA Observation Standard](../data/ONE_ODNA_Observation_Standard.md).
+
 
 **ODNA (Operations DNA)** connects the published description of an operation to the company's process models, assets, resources, controls, roles, registers and performance data. A diagram is a view of those operational elements and explicit connections, not a new master copy of them. The OMS wheel explains the management system; the ODNA Operations Map explains how the work and assets relate to that system.
 

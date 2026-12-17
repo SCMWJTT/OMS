@@ -86,3 +86,7 @@ Open the Operations Map and choose **Start investigation** (`#/odna-investigate`
 5. Propose a next *investigation*, not an approved action. Re-run the same map after authorized changes for comparable periods and scopes, considering control assurance and operational outcomes, not speed alone.
 
 This read-only pilot uses the existing case ledger as its evidence source; it is not a generic root-cause engine, automatic diagnosis, new approval process or live plant monitoring. Simulated packs are prominently labelled. No controlled Word file or process definition needs to be revised for this feature.
+
+## Operational atlas (V2)
+
+The same six ODNA families and the existing source-defined graph support documentation-first system visualization. A company needs no event-log or KPI uploads to explore a process, its immediate or multi-level interfaces, its activities and typed direct relationships. The atlas preserves actual source direction, endpoint, declared payload and revision; it does not construct links between similar names. Reference registers are optional context and operational instance records are excluded from its documented topology. Numeric operational observations are a separate, validated layer following [ONE-ODNA-OBS/1](../data/ONE_ODNA_Observation_Standard.md). The existing case investigation stays a separate application of operational evidence.

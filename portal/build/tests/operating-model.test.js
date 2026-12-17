@@ -137,3 +137,73 @@ for(const p of D.processes.filter(p=>p.steps.some(s=>!["start","end"].includes(s
  investigate(p.id);const h=$test("#odna-study").innerHTML;assert(h.includes("Locate the waiting"));assert(h.includes("Learn and decide what to improve"));
 }
 console.log("ODNA investigation render smoke tests passed.");
+
+// ODNA operational atlas: documents and declared transfer topology, separate observations.
+const Atlas=require("../../src/odna-map");
+const across=Atlas.allTransfers(m);
+assert.equal(across.length,[...m.transfers.values()].flat().length);
+assert.equal(new Set(across.map(t=>t.id)).size,across.length);
+for(const p of D.processes){
+ const v=Atlas.interfaces(m,p.id,99),a=Atlas.activities(m,p.id);
+ assert(v.nodes.some(n=>n.node.key===p.id));assert.equal(v.nodes.length,D.processes.length);
+ const ids=new Set(v.nodes.map(n=>n.node.id));
+ for(const t of v.edges){assert(ids.has(t.from)&&ids.has(t.to));assert(t.actualFrom&&t.actualTo);assert(t.source.field==="flows");assert.notEqual(t.from,t.to);}
+ for(const t of a.edges)assert(a.nodes.some(n=>n.node.id===t.from)&&a.nodes.some(n=>n.node.id===t.to));
+ const c=Atlas.connections(m,D.odnaTypes,"process:"+p.id,"all",false,5);
+ for(const g of c.groups)for(const peer of g.peers)for(const edge of peer.edges)assert(Atlas.isDesign(edge,m,false));
+}
+const obs=Atlas.demoRows(m,D,Study),valid=Atlas.validateRows(m,obs);
+assert.equal(valid.errors.length,0);assert.equal(valid.rows.length,obs.length);
+assert.deepEqual(Atlas.validateRows(m,Atlas.parseCSV(Atlas.csv(valid.rows.slice(0,8)))).rows,valid.rows.slice(0,8));
+if(valid.rows.length){
+ const x=valid.rows[0];
+ assert.equal(Atlas.validateRows(m,[{...x,odna_id:"nonexistent"}]).errors.length,1);
+ assert.equal(Atlas.validateRows(m,[{...x,value:""}]).errors.length,1);
+ assert.equal(Atlas.validateRows(m,[{...x,period_start:"2026-02-30"}]).errors.length,1);
+ assert.equal(Atlas.validateRows(m,[x,x]).errors.length,1);
+ assert.equal(Atlas.validateRows(m,[{...x,value:0}]).rows[0].value,0);
+}
+if(process.argv.includes("--ace-baseline")){
+ const v=Atlas.interfaces(m,"ACE-AIM-PRS-001",2);
+ assert(v.nodes.some(n=>n.node.key==="ACE-AIM-PRS-002"));assert(v.nodes.some(n=>n.node.key==="ACE-MNT-PRS-001"));
+ assert(v.edges.some(t=>t.carries==="Repair work order"));assert.equal(v.total,23);
+ const a=Atlas.activities(m,"ACE-AIM-PRS-001","resources");
+ assert(a.edges.every(t=>["material","people","utility"].includes(t.kind)));
+ assert(a.edges.some(t=>t.kind==="people")&&a.edges.some(t=>t.kind==="material"));
+ const tx=valid.rows.find(r=>r.odna_id.startsWith("transfer:"));
+ assert(tx&&tx.kind==="simulated");assert.equal(Atlas.validateRows(m,[{...tx,revision:"wrong"}]).errors.length,1);
+ const c=Atlas.connections(m,D.odnaTypes,"step:ACE-AIM-PRS-001/S06","all",false,12);
+ assert(c.groups.some(g=>g.id==="resources"&&g.peers.some(x=>x.node.key==="SCM-11")));
+ assert(c.groups.some(g=>g.id==="information"&&g.peers.some(x=>x.node.type==="artefact")));
+ assert(!c.groups.some(g=>g.peers.some(x=>x.node.type==="improvement")));
+}
+console.log("ODNA atlas tests passed:",across.length,"declared transfers,",valid.rows.length,"valid demo observations.");
+
+// UI route and state render checks, plus local CSV and XLSX example validation.
+for(const f of ["odna-map.js","odna-map-ui.js"])vm.runInContext(fs.readFileSync(path.join(__dirname,"../../src",f),"utf8"),ctx,{filename:f});
+const atlasRoute=routes.find(([r])=>r.test("/odna-map"))[1];
+const atlasHtml=()=>$test("#odna-atlas").innerHTML;
+const atlasClick=async(dataset)=>{const atlas=$test("#odna-atlas");atlas.contains=()=>true;await atlas.onclick({target:{closest:()=>({dataset})}});};
+(async()=>{
+ if(process.argv.includes("--ace-baseline")){
+  atlasRoute();let h=atlasHtml();
+  for(const t of ["Anomaly Management Process","Maintenance Planning and Scheduling Process","Repair work order","Documented model","23 across company"])assert(h.includes(t),t);
+  await atlasClick({mapAction:"play"});assert(atlasHtml().includes("animateMotion"));
+  await atlasClick({mapAction:"activities"});$test("#odm-lens").onchange({target:{value:"resources"}});
+  assert(atlasHtml().includes("NDT crew by helicopter")&&atlasHtml().includes("NDT equipment by supply boat"));
+  await atlasClick({mapNode:"step:ACE-AIM-PRS-001/S06"});await atlasClick({mapAction:"explore"});
+  assert(atlasHtml().includes("Logistics booking")&&atlasHtml().includes("Element relationships"));
+  await atlasClick({mapAction:"demo"});assert(atlasHtml().includes("odm-observation")&&atlasHtml().includes("Scenario activity cost"));
+  $test("#odm-metric").onchange({target:{value:Atlas.metricKey(valid.rows.find(r=>r.metric==="Scenario activity cost"))}});
+  assert(atlasHtml().includes("6,500 USD"));
+  const sample=valid.rows.slice(0,3),file={name:"test.csv",size:100,text:async()=>Atlas.csv(sample)};
+  await $test("#odm-file").onchange({target:{files:[file]}});assert(atlasHtml().includes("Loaded 3 observations"));
+  await $test("#odm-file").onchange({target:{files:[{...file,text:async()=>"bad header"}]}});assert(atlasHtml().includes("Import rejected"));
+ }
+ for(const p of D.processes){atlasRoute("process:"+p.id);assert(atlasHtml().includes(p.title.replace(/&/g,"&amp;")));await atlasClick({mapAction:"activities"});assert(atlasHtml().includes("mapped activities / interfaces"));}
+ ctx.JSZip=require("jszip");
+ const bytes=await vm.runInContext("ODNAMapUI.xlsx",ctx)(valid.rows.slice(0,3));
+ const zip=await ctx.JSZip.loadAsync(bytes);
+ assert(zip.file("xl/workbook.xml"));const sheet=await zip.file("xl/worksheets/sheet1.xml").async("string");assert(sheet.includes("odna_id")&&sheet.includes("period_start"));assert(!sheet.includes("<f>"));
+ console.log("ODNA atlas route, overlay, CSV import and XLSX template generation smoke tests passed.");
+})().catch(err=>{console.error(err);process.exitCode=1;});
